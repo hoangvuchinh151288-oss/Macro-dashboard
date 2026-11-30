@@ -322,7 +322,8 @@
         "omo.lailo_ngoaihoi_9t",
         "fx.tg_cucqlnh",
         "fx.vcb_tienmat",
-        "omo.co_cau_ky_han_omo"
+        "omo.co_cau_ky_han_omo",
+        "omo.dao_han_t12"
       ],
       "output": [
         "omo.bom_du_test"
@@ -353,7 +354,8 @@
         "bop.tong_xnk_2t",
         "bop.iip_banle",
         "bop.deferred_demand",
-        "bop.fx_flow_vs_trade"
+        "bop.fx_flow_vs_trade",
+        "bop.moodys_ba1"
       ],
       "output": [
         "bop.bop_vs_trade",

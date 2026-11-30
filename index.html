@@ -683,6 +683,8 @@ document.getElementById('panel-omo').innerHTML=`
   ${drow('OMO lưu hành (trước đó)',fmt(v(D.omo.luu_hanh_truoc))+' tỷ','d',u(D.omo.luu_hanh_truoc))}
   ${drow('Trạng thái',v(D.omo.trang_thai),'g',u(D.omo.trang_thai))}
   ${drow('LS OMO',v(D.omo.ls_omo)+'%/năm','b',n(D.omo.ls_omo))}
+  ${drow('⭐ Cơ cấu kỳ hạn OMO',v(D.omo.co_cau_ky_han_omo),'y',u(D.omo.co_cau_ky_han_omo)+' · '+n(D.omo.co_cau_ky_han_omo))}
+  ${drow('⚠️ Vách đá đáo hạn T12',v(D.omo.dao_han_t12),'r',u(D.omo.dao_han_t12)+' · '+n(D.omo.dao_han_t12))}
   ${drow('⭐ Test "bơm đủ"',v(D.omo.bom_du_test),'y',u(D.omo.bom_du_test)+' · '+n(D.omo.bom_du_test))}
   ${drow('Gap swap thị trường',v(D.omo.gap_swap_mkt),'b',u(D.omo.gap_swap_mkt)+' · '+n(D.omo.gap_swap_mkt))}
   ${drow('Hoán đổi NT 182 ngày',v(D.omo.fx_swap_182d),'g',u(D.omo.fx_swap_182d)+' · '+n(D.omo.fx_swap_182d))}
@@ -1050,6 +1052,7 @@ document.getElementById('panel-bop').innerHTML=`
     ${mbox('FDI đăng ký Q1',fmt(v(D.bop.fdi_dang_ky),2)+' tỷ',n(D.bop.fdi_dang_ky),'y')}
     ${mbox('Kiều hối 2025',v(D.bop.kieu_hoi_2025)+' tỷ USD',n(D.bop.kieu_hoi_2025),'')}
     ${mbox('DTNH',fmt(v(D.bop.du_tru))+' tỷ USD',n(D.bop.du_tru),'g')}
+    ${drow('⭐ Moody\'s xếp hạng',v(D.bop.moodys_ba1),'g',u(D.bop.moodys_ba1)+' · '+n(D.bop.moodys_ba1))}
   </div>
   <div style="margin-top:10px;padding:8px 12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:3px">
     <div style="font-size:11px;font-weight:700;color:var(--yellow);margin-bottom:4px">⚡ GOODS FLOW ≠ CASH FLOW (framework 13/7)</div>
@@ -1807,9 +1810,7 @@ checkAutoTrigger();
 // không ai nhìn thấy (gặp 13/11: bốn field khuất một tuần). Giờ chúng rơi xuống
 // đây. Thẻ này trống khi mọi field đã có chỗ đúng — trống là trạng thái mong muốn.
 // ═══ AUTO-GEN tu tools/models.json — KHONG SUA TAY ═══
-const FIELD_CHUA_RENDER = [
-  'omo.co_cau_ky_han_omo',
-];
+const FIELD_CHUA_RENDER = [];
 // ═══ /AUTO-GEN ═══
 (()=>{
   const el=document.getElementById('panel-luoi-antoan');
@@ -1858,18 +1859,18 @@ const TIER_MAP = {
              'fx.tg_cucqlnh','fx.vcb_tienmat','m2.abs_2025','m2.fed_framework','m2.global_bond','m2.net_money_flow','m2.nfa_dtnh',
              'm2.outside_money_flow','m2.room_tindung','m2.tga_tgkb','m2.yoy_2025','nsnn.chi_2t','nsnn.co_che','nsnn.dong_kbnn',
              'nsnn.thu_2t','oil.brent_baseline','oil.hormuz_tau','oil.iea_release','oil.spread_futures','oil.wti','oil.xang_e5ron92',
-             'oil.xang_ron95','omo.co_cau_ky_han_omo','omo.co_che','omo.lailo_ngoaihoi_9t','omo.luu_hanh_truoc','omo.trangthai_usd_q3',
-             'ppp_war.iea_offset','rates_tt1.cv9608','rates_tt1.cv9736','rates_tt1.lc_noidia','rates_tt1.ldr','rates_tt1.ldr_big4',
-             'rates_tt1.ldr_tu_nhan','rates_tt1.nhan_xet','rates_tt1.vpbank_0611','transmission.usd_shift','trump.fed_signal',
-             'trump.hormuz_plan','trump.iran_policy','trump.market_risk','trump.oil_action','trump.tariff_status','trump.vector',
-             'trump.watch_next','yield_curve.shape','yield_curve.tpcp_10y','yield_curve.w2']
+             'oil.xang_ron95','omo.co_cau_ky_han_omo','omo.co_che','omo.dao_han_t12','omo.lailo_ngoaihoi_9t','omo.luu_hanh_truoc',
+             'omo.trangthai_usd_q3','ppp_war.iea_offset','rates_tt1.cv9608','rates_tt1.cv9736','rates_tt1.lc_noidia','rates_tt1.ldr',
+             'rates_tt1.ldr_big4','rates_tt1.ldr_tu_nhan','rates_tt1.nhan_xet','rates_tt1.vpbank_0611','transmission.usd_shift',
+             'trump.fed_signal','trump.hormuz_plan','trump.iran_policy','trump.market_risk','trump.oil_action','trump.tariff_status',
+             'trump.vector','trump.watch_next','yield_curve.shape','yield_curve.tpcp_10y','yield_curve.w2']
   },
   QUARTERLY: {  // nguong 100 ngay — cong bo theo quy
     days: 100,
     fields: ['bop.bop_q1','bop.bop_vs_trade','bop.can_can_2t','bop.deferred_demand','bop.du_tru','bop.fdi_dang_ky','bop.fdi_giai_ngan',
-             'bop.flow_proxies','bop.fx_flow_vs_trade','bop.iip_banle','bop.nk_2t','bop.tong_xnk_2t','bop.xk_2t','cpi_trans.brent_avg_t3',
-             'cpi_trans.chain','dtc.ke_hoach_2026','irp.reer_canhbao','m2.asset_driven','m2.bds_co_cau','m2.co_che','m2.lcr_nsfr',
-             'm2.multi_mismatch','m2.tt50_dunno','m2.wf_gtcg','oil.booxd_status','oil.ky_tiep','rates_tt1.time_to_impact']
+             'bop.flow_proxies','bop.fx_flow_vs_trade','bop.iip_banle','bop.moodys_ba1','bop.nk_2t','bop.tong_xnk_2t','bop.xk_2t',
+             'cpi_trans.brent_avg_t3','cpi_trans.chain','dtc.ke_hoach_2026','irp.reer_canhbao','m2.asset_driven','m2.bds_co_cau',
+             'm2.co_che','m2.lcr_nsfr','m2.multi_mismatch','m2.tt50_dunno','m2.wf_gtcg','oil.booxd_status','oil.ky_tiep','rates_tt1.time_to_impact']
   }
   // tham_so, lich_su, doi_chieu = KHONG kiem tuoi (xem tools/models.json)
 };
