@@ -1,52 +1,52 @@
 {
-  "run_at_ict": "2026-12-09 19:54:07",
+  "run_at_ict": "2026-12-10 22:26:21",
   "ok": {
     "fx.vcb_mua": {
-      "old": 25850.0,
-      "new": 25760.0,
+      "old": 25760.0,
+      "new": 25800.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "09/12/2026",
+      "ngay_quan_sat": "10/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_ban": {
-      "old": 26230.0,
-      "new": 26140.0,
+      "old": 26140.0,
+      "new": 26180.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "09/12/2026",
+      "ngay_quan_sat": "10/12/2026",
       "ngay_tu": "nguon"
     },
     "oil.brent": {
-      "old": 98.28,
-      "new": 90.92,
-      "src": "CNBC @LCO.1 [TUONG LAI]",
-      "tier": "MARKET",
-      "ngay_quan_sat": "09/12/2026",
+      "old": 90.92,
+      "new": 101.36,
+      "src": "EIA RBRTE giao ngay",
+      "tier": "PRIMARY",
+      "ngay_quan_sat": "08/12/2026",
       "ngay_tu": "nguon"
     },
     "oil.wti": {
-      "old": 86.72,
-      "new": 82.49,
-      "src": "CNBC @CL.1 [TUONG LAI]",
-      "tier": "MARKET",
-      "ngay_quan_sat": "09/12/2026",
+      "old": 82.49,
+      "new": 84.21,
+      "src": "EIA RWTC giao ngay",
+      "tier": "PRIMARY",
+      "ngay_quan_sat": "08/12/2026",
       "ngay_tu": "nguon"
     },
     "gold.tg_usd": {
-      "old": 3783.99,
-      "new": 3775.790039,
-      "src": "api.gold-api.com XAU giao ngay",
+      "old": 3775.79,
+      "new": 3774.2,
+      "src": "CNBC @GC.1 [TUONG LAI]",
       "tier": "MARKET",
-      "ngay_quan_sat": "09/12/2026",
+      "ngay_quan_sat": "10/12/2026",
       "ngay_tu": "nguon"
     },
     "dxy.value": {
-      "old": 104.92,
-      "new": 104.687,
+      "old": 104.69,
+      "new": 105.363,
       "src": "CNBC .DXY (ICE)",
       "tier": "MARKET",
-      "ngay_quan_sat": "09/12/2026",
+      "ngay_quan_sat": "10/12/2026",
       "ngay_tu": "nguon"
     }
   },
@@ -67,25 +67,22 @@
       "VCB XML: OK"
     ],
     "oil.brent": [
-      "EIA RBRTE giao ngay: BO QUA, ngay quan sat 2026-12-01 da 8 ngay",
-      "datasets/oil-prices: BO QUA, ngay quan sat 2026-12-01 da 8 ngay",
-      "CNBC @LCO.1 [TUONG LAI]: OK"
+      "EIA RBRTE giao ngay: OK"
     ],
     "oil.wti": [
-      "EIA RWTC giao ngay: BO QUA, ngay quan sat 2026-12-01 da 8 ngay",
-      "datasets/oil-prices: BO QUA, ngay quan sat 2026-12-01 da 8 ngay",
-      "CNBC @CL.1 [TUONG LAI]: OK"
+      "EIA RWTC giao ngay: OK"
     ],
     "gold.tg_usd": [
-      "api.gold-api.com XAU giao ngay: OK"
+      "api.gold-api.com XAU giao ngay: URLError <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "CNBC @GC.1 [TUONG LAI]: OK"
     ],
     "dxy.value": [
       "CNBC .DXY (ICE): OK"
     ]
   },
   "meta_date": {
-    "cu": "08/12/2026",
-    "moi": "09/12/2026"
+    "cu": "09/12/2026",
+    "moi": "10/12/2026"
   },
   "summary": "6 ghi / 0 bo qua"
 }
