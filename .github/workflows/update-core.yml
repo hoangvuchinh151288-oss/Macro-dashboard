@@ -57,7 +57,7 @@ jobs:
           # models_report.json cung phai vao: no la ban chup trang thai mo hinh,
           # check_models.py sinh lai moi lan chay. Khong commit thi ban trong repo
           # cu dan va noi sai ve tinh trang hien tai.
-          git add data.js tools/last_run.json tools/models_report.json
+          git add data.js history.js tools/last_run.json tools/models_report.json
           if git diff --cached --quiet; then
             echo "Khong co thay doi, bo qua commit."
             exit 0
