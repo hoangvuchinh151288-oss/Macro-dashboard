@@ -987,6 +987,7 @@ document.getElementById('panel-tt1').innerHTML=`
     <tbody>
       <tr><td>&lt;6T</td><td class="y">&lt;${v(D.rates_tt1.tran_ngan_han)}%</td><td class="y">&lt;${v(D.rates_tt1.tran_ngan_han)}%</td><td class="y">&lt;${v(D.rates_tt1.tran_ngan_han)}%</td></tr>
       <tr><td>6–12T</td><td class="y">${v(D.rates_tt1.big4_6_12t)}%</td><td class="r">${v(D.rates_tt1.tn_lon_6_12t)}%</td><td class="r">${v(D.rates_tt1.tn_vua_6_12t)}%</td></tr>
+      <tr><td>6–12T thực tế</td><td class="r" colspan="3">${v(D.rates_tt1.thuc_te_6_12t)}% <span style="color:var(--dim2)">(${u(D.rates_tt1.thuc_te_6_12t)}, không có nguồn công khai)</span></td></tr>
       <tr style="background:rgba(239,68,68,.04)"><td>12T đỉnh</td><td class="r">~7,5%</td><td class="r" colspan="2">${v(D.rates_tt1.tn_12t_dinh)}%</td></tr>
     </tbody>
   </table>
@@ -1919,9 +1920,10 @@ const TIER_MAP = {
              'irp.gap_1m','irp.gap_tt1','irp.gap_vnd_usd','irp.thuc_te','oil.brent','oil.price_path_kba','oil.price_path_kbb',
              'oil.price_path_kbc','oil.price_path_kbd','omo.bom_du_test','omo.fx_swap_182d','omo.gap_swap_mkt','omo.luu_hanh_moi',
              'omo.mua_spot_25500','omo.trang_thai','ppp_war.war_premium','rates_tt1.big4_6_12t','rates_tt1.nm_1_3t','rates_tt1.nm_3_6t',
-             'rates_tt1.real_rate','rates_tt1.tn_12t_dinh','rates_tt1.tn_lon_6_12t','rates_tt1.tn_vua_6_12t','signals.khung_scorecard',
-             'signals.signal_b','signals.tuan_nay','transmission.chuoi','transmission.doanh_so','transmission.he_so','transmission.ty_trong',
-             'transmission.vs_omo','yield_curve.m1','yield_curve.m3','yield_curve.m6','yield_curve.on','yield_curve.w1']
+             'rates_tt1.real_rate','rates_tt1.thuc_te_6_12t','rates_tt1.tn_12t_dinh','rates_tt1.tn_lon_6_12t','rates_tt1.tn_vua_6_12t',
+             'signals.khung_scorecard','signals.signal_b','signals.tuan_nay','transmission.chuoi','transmission.doanh_so','transmission.he_so',
+             'transmission.ty_trong','transmission.vs_omo','yield_curve.m1','yield_curve.m3','yield_curve.m6','yield_curve.on',
+             'yield_curve.w1']
   },
   MONTHLY: {  // nguong 35 ngay — cong bo hang thang
     days: 35,

@@ -377,12 +377,13 @@
     "cof_4tang": {
       "ten": "Bon tang lai suat huy dong - cau truc chi phi von",
       "nhom": "dung_thuong",
-      "cong_thuc": "phan tang Big4 / tu nhan lon / tu nhan vua / nhom dinh thi truong",
+      "cong_thuc": "phan tang Big4 / tu nhan lon / tu nhan vua / nhom dinh thi truong; tang 3 = lai suat giao dich thuc te 6-12T (rates_tt1.thuc_te_6_12t), tach khoi niem yet",
       "input": [
         "rates_tt1.big4_6_12t",
         "rates_tt1.tn_lon_6_12t",
         "rates_tt1.tn_vua_6_12t",
         "rates_tt1.tn_12t_dinh",
+        "rates_tt1.thuc_te_6_12t",
         "rates_tt1.nm_1_3t",
         "rates_tt1.nm_3_6t"
       ],
