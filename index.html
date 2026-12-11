@@ -172,19 +172,19 @@ a{color:var(--free)}
 {
 /* ── Phần viết tay: tóm tắt tuần. Sửa tay mỗi tuần ngay tại đây (không nằm trong data.js) ── */
 const TOM_TAT = {
-  updated: "05/12/2026",
-  headline: "Giá USD ở ngân hàng đã hạ sau mốc 26.500 ngày 4/12, nhưng lãi suất liên ngân hàng vẫn cao hơn lãi suất OMO",
+  updated: "11/12/2026",
+  headline: "CPI tháng 11 giảm 1,41% so với tháng trước; Fed tăng lãi suất lên 4,00–4,25%",
   tin: [
-    ["Giá USD bán ra tại Vietcombank lên 26.500 đồng ngày 4/12, rồi hạ dần về {vcb} đồng ngày {vcbd}.", "04–10/12"],
-    ["NHNN bơm thêm tiền đồng bằng hoán đổi ngoại tệ: đợt 2 ngày 3/12 là 2 tỷ USD, kỳ hạn 180 ngày. Cộng đợt 9/11, tổng 4 tỷ USD, tương đương 97.694 tỷ đồng. Cùng tuần, kênh OMO hút về ròng 11.218 tỷ đồng.", "30/11–04/12"],
-    ["Lãi suất vay qua đêm giữa các ngân hàng dao động mạnh: 7,16% ngày 30/11, 4,00% ngày 2/12, 5,30% ngày 3/12.", "30/11–03/12"],
-    ["Giá USD chợ tự do (26.340 đồng) thấp hơn giá ngân hàng 160 đồng, lần đầu kể từ giữa tháng 10.", "04/12"],
-    ["Theo báo chí, Moody's nâng xếp hạng tín nhiệm Việt Nam lên Ba1, triển vọng Ổn định.", "27/11"]
+    ["Cục Thống kê: CPI tháng 11 giảm 1,41% so với tháng trước, tăng 3,14% so với cùng kỳ. Bình quân 11 tháng tăng 4,44%, lạm phát cơ bản bình quân 4,19%.", "03/12"],
+    ["Fed tăng lãi suất 0,25 điểm lên 4,00–4,25% (12 phiếu thuận). Dự phóng trung vị của Fed cho cuối 2027 là 4,6%.", "09/12"],
+    ["Tỷ giá trung tâm 25.689 đồng. Vietcombank bán {vcb} đồng ngày {vcbd}. Giá USD tự do bán 26.250 đồng (sáng 11/12), cao hơn giá bán Vietcombank ngày 10/12 (26.180 đồng) 70 đồng.", "11/12"],
+    ["Lãi suất qua đêm liên ngân hàng 4,00% ngày 7/12; kỳ hạn 1 tháng 7,20%. NHNN hút ròng qua OMO 8.269 tỷ đồng phiên 8/12.", "07–08/12"],
+    ["Giá xăng kỳ 10/12: E5 RON92 17.928 đồng/lít, E10 RON95-III 18.733 đồng/lít; diesel 23.805 đồng/lít. Vàng SJC 131,3–135,3 triệu đồng/lượng ngày 11/12.", "10–11/12"]
   ],
-  cho: "Chưa có trong bảng: kết quả họp Fed 8–9/12 và CPI tháng 11. Giá vàng SJC và giá chợ tự do nhập tay, đang dừng ở 27/11 và 04/12."
+  cho: "Lãi suất liên ngân hàng kỳ hạn 3 và 6 tháng chưa có số mới. Lãi suất niêm yết Big4 lấy từ bảng tổng hợp báo chí, chưa đối chiếu website ngân hàng. Giá vàng SJC và giá chợ tự do vẫn nhập tay."
 };
 const CPI_THANG = [ /* % so cùng kỳ, Cục Thống kê; nguồn: cpi.t1_2026, cpi.t2_2026, cpi.moi_nhat */
-  ["T1",2.53],["T2",3.0,"xấp xỉ"],["T3",4.65],["T4",5.46],["T5",5.6],["T6",4.69],["T7",4.45],["T8",4.89],["T9",5.08],["T10",5.09]];
+  ["T1",2.53],["T2",3.0,"xấp xỉ"],["T3",4.65],["T4",5.46],["T5",5.6],["T6",4.69],["T7",4.45],["T8",4.89],["T9",5.08],["T10",5.09],["T11",3.14]];
 const NGUONG_TUOI = {"fx.vcb_ban":2,"fx.spread_emp":2,"fx.tg_tu_do_ban":2,"fx.nhnn_tc":8,"yield_curve.on":8,"dxy.value":8,"oil.brent":8,"gold.sjc_ban":2,"cpi.bq_2t":35,"bop.du_tru":100,"rates_tt1.tn_lon_6_12t":8,"fed.rate_range":35,"m2.yoy_2025":35};
 
 const $=s=>document.querySelector(s);
@@ -239,15 +239,15 @@ const LAMPS=[
   n:"Ổn khi còn cách trần từ 2% trở lên, theo dõi khi 1–2%, căng khi dưới 1%. Ngưỡng này em đề xuất, chưa có trong mô hình."},
  {f:"fx.spread_emp",t:"Chênh giá USD chợ tự do so với ngân hàng",v:sg(emp),u:"đồng/USD",
   st:Math.abs(emp)<50?"ok":Math.abs(emp)<=200?"wa":"er",h:"emp",ch:"prev",
-  m:"Chợ tự do đang rẻ hơn ngân hàng. Ghi chép ngày 5/12 lưu ý: số âm không có nghĩa là hết sức ép, mà sức ép đang dồn vào chính kênh ngân hàng.",
+  m:emp<0?"Chợ tự do đang rẻ hơn ngân hàng. Ghi chép ngày 5/12 lưu ý: số âm không có nghĩa là hết sức ép, mà sức ép đang dồn vào chính kênh ngân hàng.":emp>0?"Chợ tự do đang đắt hơn ngân hàng.":"Giá chợ tự do bằng giá ngân hàng.",
   n:"Theo mô hình chênh lệch tự do: dưới ±50 là cân bằng, trên ±200 là căng."},
  {f:"yield_curve.on",t:"Lãi suất vay qua đêm giữa các ngân hàng",v:fm(on,2),u:"%/năm",
   st:L(on,4.5,5.5,true),h:"on",ch:"prev",
-  m:`Cao hơn lãi suất OMO của NHNN (${fm(omo,1)}%) ${fm(on-omo,2)} điểm %. Lãi suất này cao là dấu hiệu thiếu tiền đồng ngắn hạn.`,
+  m:on>omo?`Cao hơn lãi suất OMO của NHNN (${fm(omo,1)}%) ${fm(on-omo,2)} điểm %. Lãi suất này cao là dấu hiệu thiếu tiền đồng ngắn hạn.`:on<omo?`Thấp hơn lãi suất OMO của NHNN (${fm(omo,1)}%) ${fm(omo-on,2)} điểm %.`:`Bằng lãi suất OMO của NHNN (${fm(omo,1)}%).`,
   n:"Theo mô hình bơm đủ: dưới 4,5% đạt, trên 5,0% không đạt, trên 5,5% thất bại rõ."},
- {f:"cpi.bq_2t",t:"Lạm phát bình quân 10 tháng",v:fm(cpi,2),u:"% so cùng kỳ",
+ {f:"cpi.bq_2t",t:`Lạm phát bình quân ${CPI_THANG.length} tháng`,v:fm(cpi,2),u:"% so cùng kỳ",
   st:L(cpi,4.0,cpiT,true),
-  m:`Mục tiêu Quốc hội đặt cho cả năm 2026 là ${fm(cpiT,1)}%. Riêng tháng 10: +5,09% so cùng kỳ.`,
+  m:`Mục tiêu Quốc hội đặt cho cả năm 2026 là ${fm(cpiT,1)}%. Riêng tháng ${CPI_THANG.length}: ${sg(CPI_THANG[CPI_THANG.length-1][1],2)}% so cùng kỳ.`,
   n:"Ổn khi từ 4,0% trở xuống (giả định nền A1), căng khi vượt mục tiêu 4,5%."},
  {f:"dxy.value",t:"Sức mạnh đồng USD thế giới (DXY)",v:fm(dxy,2),u:"điểm",
   st:dxy<103?"ok":"wa",h:"dxy",ch:"week",
@@ -303,7 +303,7 @@ $("#stale").innerHTML=[...LAMPS,...INFO].map(c=>{const u=c.date||get(c.f+".updat
 /* ── Biểu đồ lạm phát ── */
 {const mx=6.5;$("#cpi").innerHTML=CPI_THANG.map(([m,v,x])=>{const c=v>cpiT?"var(--er)":v>4?"var(--wa)":"var(--ok)";return `<div class="bar" title="${m}: ${fm(v,2)}%"><span style="height:${v/mx*100}%;background:${c};${x?"opacity:.45":""}"></span><em style="bottom:calc(${v/mx*100}% + 2px)">${x?"~":""}${fm(v,1)}</em></div>`;}).join("")+`<div class="tgt" style="bottom:${cpiT/mx*100}%"><b>Mục tiêu ${fm(cpiT,1)}%</b></div>`;
  $("#cpim").innerHTML=CPI_THANG.map(r=>`<span>${r[0]}</span>`).join("");
- $("#cpicap").textContent="Cục Thống kê. Tháng 2 là số xấp xỉ (~3,0%). Tháng 11 chưa cập nhật. Bình quân 10 tháng: "+fm(cpi,2)+"%.";}
+ $("#cpicap").textContent="Cục Thống kê. Tháng 2 là số xấp xỉ (~3,0%). Bình quân 11 tháng: "+fm(cpi,2)+"%.";}
 
 /* ── Biểu đồ đường dùng chung ── */
 const chart=(sel,series,opt)=>{const box=$(sel),s=box.querySelector("svg");

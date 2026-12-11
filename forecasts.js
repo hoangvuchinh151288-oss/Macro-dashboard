@@ -161,6 +161,8 @@ ket_qua: [
  {"id":"bf_brent_2026-08-03","gia_tri":79.26,"ngay":"2026-08-09","trung_ghi_nhan":false,"nguon":"so dai dien em doc tu cot actual cua bang cham diem; trung_ghi_nhan la ket qua cham tay luc do"},
  {"id":"bf_brent_2026-08-10","gia_tri":88.55,"ngay":"2026-08-16","trung_ghi_nhan":true,"nguon":"so dai dien em doc tu cot actual cua bang cham diem; trung_ghi_nhan la ket qua cham tay luc do"},
  {"id":"fed_0912","phuong_an":"TANG","ngay":"2026-12-09","nguon":"Thong cao FOMC 09/12/2026 (federalreserve.gov): tang 25bp len 4,00-4,25%, 12 phieu thuan, 0 chong"},
- {"id":"fed_0912_REV","phuong_an":"TANG","ngay":"2026-12-09","nguon":"Thong cao FOMC 09/12/2026 (federalreserve.gov): tang 25bp len 4,00-4,25%, 12 phieu thuan, 0 chong"}
+ {"id":"fed_0912_REV","phuong_an":"TANG","ngay":"2026-12-09","nguon":"Thong cao FOMC 09/12/2026 (federalreserve.gov): tang 25bp len 4,00-4,25%, 12 phieu thuan, 0 chong"},
+ {"id":"cpi_t11","gia_tri":3.14,"ngay":"2026-12-03","nguon":"Cuc Thong ke (nso.gov.vn) cong bo 03/12/2026: CPI T11/2026 tang 3,14% so cung ky"},
+ {"id":"cpi_t11_REV","gia_tri":3.14,"ngay":"2026-12-03","nguon":"Cuc Thong ke (nso.gov.vn) cong bo 03/12/2026: CPI T11/2026 tang 3,14% so cung ky"}
 ]
 };
