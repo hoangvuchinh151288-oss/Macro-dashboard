@@ -130,8 +130,15 @@ for m in re.finditer(r"(CORE|WEEKLY|MONTHLY|QUARTERLY):\s*\{[^}]*?days:\s*(\d+),
         a = (TODAY - datetime.datetime.strptime(dt, '%d/%m/%Y').date()).days
         if a > days: over.append((nm, f, dt, a))
 over.sort(key=lambda o: -o[3])
+# Bon field CORE nay chi nhap tay (tools/README.md): runner khong goi duoc nguon nao.
+# Nguong 2 ngay cua CORE danh cho field tu dong. Field tay chi FAIL khi cu hon
+# CORE_TAY_DAYS ngay, truoc do la WARN. Nho vay dau X do chi con hai nghia:
+# fetch tu dong hong, hoac so nhap tay da cu hon mot tuan.
+CORE_TAY = {'fx.tg_tu_do_ban', 'fx.spread_emp', 'gold.sjc_mua', 'gold.sjc_ban'}
+CORE_TAY_DAYS = 7
 for o in over:
-    (fail if o[0] == 'CORE' else warn).append('[5] QUA HAN %s %s (%s, %sd)' % (o[0], o[1], o[2], o[3]))
+    nang = o[0] == 'CORE' and not (o[1] in CORE_TAY and o[3] <= CORE_TAY_DAYS)
+    (fail if nang else warn).append('[5] QUA HAN %s %s (%s, %sd)' % (o[0], o[1], o[2], o[3]))
 print('[5] Tier age: %d qua han (%d CORE)' % (len(over), len([o for o in over if o[0] == 'CORE'])))
 
 # Field CORE khong duoc lay tu bao chi tong hop. Nguon tong hop da tung ghi sai
