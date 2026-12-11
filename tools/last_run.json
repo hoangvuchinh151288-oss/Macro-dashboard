@@ -1,24 +1,32 @@
 {
-  "run_at_ict": "2026-12-10 22:26:21",
+  "run_at_ict": "2026-12-11 23:29:26",
   "ok": {
     "fx.vcb_mua": {
-      "old": 25760.0,
-      "new": 25800.0,
+      "old": 25870.0,
+      "new": 25870.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "10/12/2026",
+      "ngay_quan_sat": "11/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_ban": {
-      "old": 26140.0,
-      "new": 26180.0,
+      "old": 26250.0,
+      "new": 26250.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "10/12/2026",
+      "ngay_quan_sat": "11/12/2026",
+      "ngay_tu": "nguon"
+    },
+    "fx.vcb_tienmat": {
+      "old": 25840.0,
+      "new": 25840.0,
+      "src": "VCB XML",
+      "tier": "MARKET",
+      "ngay_quan_sat": "11/12/2026",
       "ngay_tu": "nguon"
     },
     "oil.brent": {
-      "old": 90.92,
+      "old": 101.36,
       "new": 101.36,
       "src": "EIA RBRTE giao ngay",
       "tier": "PRIMARY",
@@ -26,7 +34,7 @@
       "ngay_tu": "nguon"
     },
     "oil.wti": {
-      "old": 82.49,
+      "old": 84.21,
       "new": 84.21,
       "src": "EIA RWTC giao ngay",
       "tier": "PRIMARY",
@@ -34,19 +42,19 @@
       "ngay_tu": "nguon"
     },
     "gold.tg_usd": {
-      "old": 3775.79,
-      "new": 3774.2,
-      "src": "CNBC @GC.1 [TUONG LAI]",
+      "old": 3774.2,
+      "new": 3719.090088,
+      "src": "api.gold-api.com XAU giao ngay",
       "tier": "MARKET",
-      "ngay_quan_sat": "10/12/2026",
+      "ngay_quan_sat": "11/12/2026",
       "ngay_tu": "nguon"
     },
     "dxy.value": {
-      "old": 104.69,
-      "new": 105.363,
+      "old": 105.36,
+      "new": 105.46,
       "src": "CNBC .DXY (ICE)",
       "tier": "MARKET",
-      "ngay_quan_sat": "10/12/2026",
+      "ngay_quan_sat": "11/12/2026",
       "ngay_tu": "nguon"
     }
   },
@@ -54,6 +62,7 @@
   "written": [
     "fx.vcb_mua",
     "fx.vcb_ban",
+    "fx.vcb_tienmat",
     "oil.brent",
     "oil.wti",
     "gold.tg_usd",
@@ -66,6 +75,9 @@
     "fx.vcb_ban": [
       "VCB XML: OK"
     ],
+    "fx.vcb_tienmat": [
+      "VCB XML: OK"
+    ],
     "oil.brent": [
       "EIA RBRTE giao ngay: OK"
     ],
@@ -73,16 +85,16 @@
       "EIA RWTC giao ngay: OK"
     ],
     "gold.tg_usd": [
-      "api.gold-api.com XAU giao ngay: URLError <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "CNBC @GC.1 [TUONG LAI]: OK"
+      "api.gold-api.com XAU giao ngay: OK"
     ],
     "dxy.value": [
       "CNBC .DXY (ICE): OK"
     ]
   },
+  "derived": {},
   "meta_date": {
-    "cu": "09/12/2026",
-    "moi": "10/12/2026"
+    "cu": "11/12/2026",
+    "moi": "11/12/2026"
   },
-  "summary": "6 ghi / 0 bo qua"
+  "summary": "7 ghi / 0 bo qua"
 }
