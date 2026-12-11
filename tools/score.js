@@ -65,16 +65,22 @@ soSanh(head, FC, 'chua commit so voi HEAD');
 soSanh(tai('HEAD~1'), head, 'commit HEAD so voi HEAD~1');
 
 // ---- 3. Bang diem
+// ---- 2b. Quy tac chon loc khai mot noi: models.json -> scorecard.quy_tac_chon_loc phai trung score.js
+const qtc = (models.scorecard || {}).quy_tac_chon_loc;
+if (!qtc) loi.push('tools/models.json: thieu models.scorecard.quy_tac_chon_loc');
+else for (const k of Object.keys(S.CHON_LOC)) if (qtc[k] !== S.CHON_LOC[k]) loi.push(`quy_tac_chon_loc.${k}: models.json ${qtc[k]} khac score.js ${S.CHON_LOC[k]}`);
+
 const r = S.cham(FC, H);
 const f = (x, d) => x == null ? '-' : x.toFixed(d);
+const kl = (k, x) => { if (k === 'TONG') return ''; const c = S.chonLoc(x); return c.ket_luan + (c.can ? ` ${c.n}/${c.can}` : '') + (c.ly_do ? ` (${c.ly_do})` : ''); };
 console.log(`BANG DIEM SO DU BAO (${r.ngay}) — ${FC.du_bao.length} du bao, ${FC.ket_qua.length} ket qua`);
-console.log('nhom'.padEnd(22) + 'n  cho thieu | khoang trung  phu   MAE      MAE_nen  U     IS      hep | xs Brier chuan');
+console.log('nhom'.padEnd(22) + 'n  cho thieu | khoang trung  phu   MAE      MAE_nen  U     IS      hep | xs Brier chuan | ket luan');
 // Dong TONG khong cong MAE/IS vi moi bien mot don vi (dong, USD, %)
 const tong = Object.assign({}, r.tong, { mae: null, mae_nen: null, u: null, is_tb: null });
 for (const [k, x] of Object.entries(r.nhom).concat([['TONG', tong]]))
   console.log(k.padEnd(22) + String(x.n).padEnd(3) + String(x.cho).padEnd(4) + String(x.thieu).padEnd(6) + '| ' +
     String(x.n_khoang).padEnd(7) + String(x.trung).padEnd(6) + f(x.phu, 2).padEnd(6) + f(x.mae, 2).padEnd(9) + f(x.mae_nen, 2).padEnd(9) +
-    f(x.u, 2).padEnd(6) + f(x.is_tb, 1).padEnd(8) + String(x.hep).padEnd(4) + '| ' + String(x.n_xs).padEnd(3) + f(x.brier_tb, 3).padEnd(6) + f(x.brier_chuan_tb, 3));
+    f(x.u, 2).padEnd(6) + f(x.is_tb, 1).padEnd(8) + String(x.hep).padEnd(4) + '| ' + String(x.n_xs).padEnd(3) + f(x.brier_tb, 3).padEnd(6) + f(x.brier_chuan_tb, 3).padEnd(6) + '| ' + kl(k, x));
 const lech = r.tung_dong.filter(d => d.trung_so != null && d.trung !== d.trung_so).map(d => d.id);
 if (lech.length) canh.push(`${lech.length} dong cham tay khac so dai dien (dung ket qua cham tay): ${lech.join(', ')}`);
 

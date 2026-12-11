@@ -206,6 +206,8 @@ Lớp 6 bỏ qua value chứa các dấu hiệu bản ghi lịch sử có chủ 
 
 **Sàn độ rộng** (`meta.san_1_tuan`): nửa độ rộng ≥ sàn × √(số ngày/7), áp từ `meta.hieu_luc`. Sàn = phân vị 80% của |thay đổi 1 tuần| trên lịch sử git 03–12/2026.
 
-**Chuẩn so sánh** của từng mô hình khai ở `models.json` (`chuan_so_sanh`, giải thích ở `_chuan_so_sanh`). Hiện chỉ `giu_nguyen` và `cme_fedwatch` tính được; các chuẩn khác cần chuỗi chưa có trong `history.js` nên tạm dùng giữ nguyên.
+**Chuẩn so sánh** của từng mô hình khai ở `models.json` (`chuan_so_sanh`, giải thích ở `_chuan_so_sanh`). Hiện `giu_nguyen` và `cme_fedwatch` tính được; `mom_cung_ky_nam_truoc` tương đương YoY giữ nguyên (xem `_chuan_so_sanh`); `duong_cong_tuong_lai` và `cung_ky_nam_truoc` cần chuỗi chưa có trong `history.js` nên tạm dùng giữ nguyên.
 
 **Dữ liệu ban đầu:** 49 dự báo tuần ghi bù từ bảng chấm điểm (04–08/2026, id `bf_*`, dùng kết quả chấm tay lúc đó) và 13 dự báo đặt 05–13/11 cho 31/12 và các mốc tháng 12.
+
+**Chọn lọc mô hình (giai đoạn 4):** `score.js` → `chonLoc` cho mỗi nhóm một kết luận: chưa đủ mẫu (dưới 20 dự báo đã chấm), giữ (U < 1 và trúng khoảng ≥ 50%; xác suất: Brier thấp hơn chuẩn), hoặc xem xét chuyển sang trang chuyên sâu / bỏ. Số ngưỡng khai một nơi ở `models.json` → `scorecard.quy_tac_chon_loc`; `score.js --check` báo lỗi nếu `CHON_LOC` trong `score.js` lệch. Kết luận chỉ là đề xuất: chuyển hay bỏ mô hình vẫn sửa tay vào `da_bo` kèm số liệu.

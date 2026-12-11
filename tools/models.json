@@ -601,17 +601,23 @@
         "signals.khung_scorecard"
       ],
       "chieu_dau": "ty le dung theo mo hinh quyet dinh mo hinh nao o lai ban 2027",
-      "nguong": "mo hinh duoi 50% dung sau 20 muc cham = dua ra xem xet bo",
+      "nguong": "Sau it nhat 20 du bao da cham cua mot nhom: giu o trang chinh neu U < 1 va trung khoang tu 50%; nguoc lai dua ra xem xet chuyen sang trang chuyen sau hoac bo (ghi vao da_bo kem so lieu). Du bao xac suat: giu neu Brier thap hon chuan. Duoi 20 = chua du mau, chua ket luan.",
       "tan_suat": "WEEKLY",
       "cham_diem": "tu no la co che cham",
-      "ghi_chu": "CAN BO SUNG: moi muc du bao phai mang model_id de quy ty le dung ve tung mo hinh",
+      "ghi_chu": "[GD4 11/12] Ket luan tung nhom tinh tu dong trong score.js (chonLoc) va hien o bang diem so du bao tren chuyen-sau.html. Ngay 11/12 chua nhom nao du 20 du bao da cham nen chua chuyen hay bo mo hinh nao. Cac nhom field:* la dong ghi bu chua gan model_id; ket luan ap cho bien, khong cho mo hinh.",
       "doi_chieu": [
         "oil.goldman_q1",
         "oil.goldman_q2",
         "oil.eia_q3_base",
         "fx.uob_q2"
       ],
-      "chuan_so_sanh": "khong_ap_dung"
+      "chuan_so_sanh": "khong_ap_dung",
+      "quy_tac_chon_loc": {
+        "_doc": "Giai doan 4 (11/12/2026). Noi duy nhat khai so; score.js CHON_LOC phai trung, tools/score.js --check bao loi neu lech.",
+        "n_toi_thieu": 20,
+        "u_toi_da": 1,
+        "trung_toi_thieu": 0.5
+      }
     },
     "reer": {
       "ten": "Ty gia thuc hieu luc theo ro thuong mai",

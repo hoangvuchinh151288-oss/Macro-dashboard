@@ -91,5 +91,25 @@
     return g;
   }
 
-  return { cham: cham, sanKhoang: sanKhoang, soNgay: soNgay };
+  // Quy tac chon loc (giai doan 4). Phai trung voi tools/models.json -> models.scorecard.quy_tac_chon_loc;
+  // tools/score.js --check bao loi neu lech.
+  var CHON_LOC = { n_toi_thieu: 20, u_toi_da: 1, trung_toi_thieu: 0.5 };
+
+  // Ket luan cho mot nhom: 'chua_du_mau' | 'giu' | 'xem_xet' | 'chua_co_chuan'
+  function chonLoc(x, q) {
+    q = q || CHON_LOC;
+    if (x.n_xs > 0 && x.n_khoang === 0) {
+      if (x.n_xs < q.n_toi_thieu) return { ket_luan: 'chua_du_mau', n: x.n_xs, can: q.n_toi_thieu };
+      if (x.brier_chuan_tb == null) return { ket_luan: 'chua_co_chuan', n: x.n_xs };
+      return x.brier_tb < x.brier_chuan_tb ? { ket_luan: 'giu', n: x.n_xs } : { ket_luan: 'xem_xet', n: x.n_xs, ly_do: 'Brier khong thap hon chuan' };
+    }
+    if (x.n_khoang < q.n_toi_thieu) return { ket_luan: 'chua_du_mau', n: x.n_khoang, can: q.n_toi_thieu };
+    if (x.u == null || x.n_nen < x.n_khoang) return { ket_luan: 'chua_co_chuan', n: x.n_khoang };
+    var lyDo = [];
+    if (!(x.u < q.u_toi_da)) lyDo.push('U khong duoi ' + q.u_toi_da);
+    if (x.phu < q.trung_toi_thieu) lyDo.push('trung duoi ' + Math.round(q.trung_toi_thieu * 100) + '%');
+    return lyDo.length ? { ket_luan: 'xem_xet', n: x.n_khoang, ly_do: lyDo.join(', ') } : { ket_luan: 'giu', n: x.n_khoang };
+  }
+
+  return { cham: cham, sanKhoang: sanKhoang, soNgay: soNgay, chonLoc: chonLoc, CHON_LOC: CHON_LOC };
 });
