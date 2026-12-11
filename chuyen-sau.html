@@ -196,7 +196,7 @@ body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-ser
 </div>
 
 <div class="page">
-<div class="sec"><span class="sec-n">I</span> Tỷ Giá USD/VND · DXY · EMP Index <span class="theory">IRP · EMP · PPP</span></div>
+<div class="sec"><span class="sec-n">I</span> Tỷ Giá USD/VND · DXY · Chênh tự do − ngân hàng <span class="theory">CIP · PPP</span></div>
 <div class="g3">
   <div class="card" style="grid-column:span 2">
     <div class="ctitle">TỶ GIÁ GIAO DỊCH THỰC TẾ <span id="fx-ts" class="d mono" style="font-size:12px"></span></div>
@@ -204,7 +204,7 @@ body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-ser
     <div id="fx-bottom" style="margin-top:8px"></div>
   </div>
   <div class="card">
-    <div class="ctitle">TG TỰ DO & EMP INDEX <span class="theory">EMP</span></div>
+    <div class="ctitle">TG TỰ DO & CHÊNH TỰ DO − VCB <span class="theory">chênh lệch</span></div>
     <div id="fx-tudo"></div>
   </div>
 </div>
@@ -456,17 +456,18 @@ document.getElementById('f-ver').textContent=D.meta.version;
 document.getElementById('f-date').textContent=D.meta.date;
 
 // EMP calculation (moved up before kpi-strip)
-const empStr_=String(v(D.fx.spread_emp));
-const empInverted=empStr_.includes('INVERTED');
-const empMatchInv_=empStr_.match(/INVERTED[\s-]*(\d+)/i);
-const empMatchPos_=empStr_.match(/(?:^|[~\s])(\d{1,3}(?:[.,]\d+)?)[đd]/);
-const empSign_=empInverted?-1:1;
-const empNum_=empMatchInv_?parseFloat(empMatchInv_[1]):empMatchPos_?parseFloat(empMatchPos_[1].replace(',','.')):0;
-const emp=empSign_*empNum_;
-const empPct=empInverted?0:Math.min(100,Math.abs(emp)/2000*100);
-const empC=empInverted?'b':emp>1500?'r':emp>800?'r':emp>600?'y':'g';
-const empColor=empInverted?'var(--blue)':emp>800?'var(--red)':emp>600?'var(--yellow)':'var(--ok)';
-const empLbl=empInverted?'🔵 INVERTED':emp>1500?'🔴🔴 EXTREME':emp>1000?'🔴 CRITICAL':emp>600?'🟡 ALERT':'🟢 Normal';
+// [GD3] Chenh lech thi truong tu do = cho tu do ban - VCB ban (mo hinh emp trong tools/models.json).
+// Nguong khai mot cho: |x| < 50d can bang · 50-200d theo doi · > 200d cang. Dau am = cho tu do thap hon ngan hang.
+const EMP_NGUONG={can_bang:50,cang:200};
+const empStr_=String(v(D.fx.spread_emp)).replace(/[\u2212\u2013]/g,'-');
+const empM_=empStr_.match(/^\s*([+-]?\d+(?:[.,]\d+)?)/);
+const emp=empM_?parseFloat(empM_[1].replace(',','.')):null;
+const empAbs_=Math.abs(emp);
+const empInverted=false;
+const empPct=emp==null?0:Math.min(100,empAbs_/(2*EMP_NGUONG.cang)*100);
+const empC=emp==null?'b':empAbs_>EMP_NGUONG.cang?'r':empAbs_>=EMP_NGUONG.can_bang?'y':'g';
+const empColor=empC==='r'?'var(--red)':empC==='y'?'var(--yellow)':empC==='g'?'var(--ok)':'var(--blue)';
+const empLbl=emp==null?'Không đọc được số':empC==='r'?'🔴 Căng':empC==='y'?'🟡 Theo dõi':'🟢 Cân bằng';
 
 // FIX JS #5: KPI strip — kb_now truncated
 const kbShort=v(D.hormuz.kb_now).split('·')[0].trim();
@@ -474,12 +475,10 @@ document.getElementById('kpi-strip').innerHTML=(()=>{
   // [v4.06] KPI extractors: số ngắn thay vì narrative dài bị cắt cụt
   const numFrom = (s, re_) => { const m = String(s).match(re_); return m ? m[0] : null; };
   // EMP: dùng biến emp đã parse sẵn ở trên (hỗ trợ cả âm)
-  const empStr2 = String(v(D.fx.spread_emp));
-  const empNeg = /AM NHAT|EMP am|-\d+d/i.test(empStr2) && !empInverted;
-  const empNegNum = empStr2.match(/\(?-(\d+)[đd]/);
-  const empDisplay = empInverted ? 'INV '+emp+'đ ↓' : empNeg && empNegNum ? '−'+empNegNum[1]+'đ' : '+'+emp+'đ';
-  const empClass = empInverted ? 'b' : (empNeg ? 'g' : (emp>300?'r':emp>150?'y':'g'));
-  const empSub = empNeg ? 'Chợ đen DƯỚI VCB · chưa phản ánh Brent $79' : 'Chợ đen − VCB bán';
+  const empNeg = emp<0;
+  const empDisplay = emp==null ? '—' : (emp<0?'−':'+')+fmt(empAbs_)+'đ';
+  const empClass = empC;
+  const empSub = empNeg ? 'Chợ tự do thấp hơn VCB bán' : 'Chợ tự do − VCB bán';
   // Brent: extract $XX.XX
   const brentNum = numFrom(v(D.oil.brent), /\$[\d.]+/) || '—';
   // LS HĐV: NHNN avg 6.01% (thay cho LS đỉnh 12T stale từ T4)
@@ -489,7 +488,7 @@ document.getElementById('kpi-strip').innerHTML=(()=>{
   return `
   <div class="kpi"><div class="kpi-lbl">NHNN TC</div><div class="kpi-val y">${fmt(v(D.fx.nhnn_tc))}</div><div class="kpi-sub">Trần ±5%: ${fmt(v(D.fx.nhnn_tran))}</div></div>
   <div class="kpi"><div class="kpi-lbl">VCB Bán ra</div><div class="kpi-val r">${fmt(v(D.fx.vcb_ban))}</div><div class="kpi-sub">${Math.round(v(D.fx.vcb_ban)/v(D.fx.nhnn_tran)*1000)/10}% trần · ${u(D.fx.vcb_ban)}</div></div>
-  <div class="kpi"><div class="kpi-lbl">EMP Spread</div><div class="kpi-val ${empClass}">${empDisplay}</div><div class="kpi-sub">${empSub}</div></div>
+  <div class="kpi"><div class="kpi-lbl">Chênh tự do − VCB</div><div class="kpi-val ${empClass}">${empDisplay}</div><div class="kpi-sub">${empSub}</div></div>
   <div class="kpi"><div class="kpi-lbl">Brent Crude</div><div class="kpi-val y">${brentNum}</div><div class="kpi-sub">Hormuz đóng · +10% tuần · kỳ xăng 17/7</div></div>
   <div class="kpi"><div class="kpi-lbl">LS HĐV thực tế 6-12T</div><div class="kpi-val r">8–9%</div><div class="kpi-sub">Thỏa thuận T7 · niêm yết 7-7,8% · NHNN avg 6,01% (blended)</div></div>
   <div class="kpi"><div class="kpi-lbl">KB Dominant</div><div class="kpi-val r">KB-D 50%</div><div class="kpi-sub">Escalation · Brent Q3 $80-95</div></div>
@@ -529,13 +528,14 @@ document.getElementById('fx-bottom').innerHTML=`
   <div class="co co-b" style="margin-top:6px;font-size:11px;line-height:1.6"><strong>🏛️ Tỷ giá tham khảo Cục QLNH:</strong> ${v(D.fx.tg_cucqlnh)}<br><span style="color:var(--dim2);font-size:10px">${n(D.fx.tg_cucqlnh)}</span></div>`;
 
 // EMP vars computed above (moved before kpi-strip)
+const empDisplayFx_=emp==null?'—':(emp<0?'−':'+')+fmt(empAbs_)+'đ';
 document.getElementById('fx-tudo').innerHTML=`
   ${drow('TG tự do mua',fmt(v(D.fx.tg_tu_do_mua))+'đ','g',u(D.fx.tg_tu_do_mua))}
   ${drow('TG tự do bán',fmt(v(D.fx.tg_tu_do_ban))+'đ','r',n(D.fx.tg_tu_do_ban))}
-  ${drow('EMP Spread',fmt(emp)+'đ',empC,'Ngưỡng: >600đ ALERT · >800đ CRITICAL')}
+  ${drow('Chênh tự do − VCB bán',empDisplayFx_,empC,'Ngưỡng: dưới ±'+EMP_NGUONG.can_bang+'đ cân bằng · trên ±'+EMP_NGUONG.cang+'đ căng')}
   <div class="emp-bar"><div class="emp-fill" style="width:${empInverted?'100':empPct.toFixed(1)}%;background:${empInverted?'linear-gradient(90deg,var(--blue),rgba(59,130,246,0.3))':empColor};opacity:${empInverted?'0.5':'1'}"></div></div>
-  <div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--dim)"><span>0</span><span>600đ</span><span>800đ</span><span>1.000đ</span></div>
-  <div class="co co-${empC}" style="margin-top:8px"><strong>EMP: ${empLbl} (${fmt(emp)}đ)</strong><br>${n(D.fx.spread_emp)}</div>`;
+  <div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--dim)"><span>0</span><span>${EMP_NGUONG.cang}đ (căng)</span><span>${2*EMP_NGUONG.cang}đ</span></div>
+  <div class="co co-${empC}" style="margin-top:8px"><strong>Chênh tự do − VCB: ${empLbl} (${empDisplayFx_})</strong><br>${n(D.fx.spread_emp)}</div>`;
 
 document.getElementById('panel-dxy').innerHTML=`
   ${drow('DXY Index',v(D.dxy.value),'y',u(D.dxy.value)+' · '+n(D.dxy.value))}
@@ -667,10 +667,10 @@ document.getElementById('panel-yc').innerHTML=`
       <div class="ctitle" style="border:none;padding-bottom:4px">GAP IRP VND–USD</div>
       ${drow('LS TT2 O/N VND',v(D.yield_curve.on),'y',u(D.yield_curve.on))}
       ${drow('Fed funds rate',v(D.irp.ls_usd_fed)+'%','b',u(D.irp.ls_usd_fed))}
-      ${drow('GAP CCS 1M (liên NH)','+'+v(D.irp.gap_vnd_usd)+'%','y','TT2 1M − Fed funds')}
-      ${drow('GAP CCS TT1 (huy động)','+'+v(D.irp.gap_tt1)+'%','r',n(D.irp.gap_tt1).substring(0,90))}
+      ${drow('Gap CCS O/N (liên NH)','+'+v(D.irp.gap_vnd_usd)+'%','y','LS VND O/N − LS USD O/N liên ngân hàng · '+u(D.irp.gap_vnd_usd))}
+      ${drow('Chênh LS huy động TT1 − Fed funds (không phải Gap CCS)','+'+v(D.irp.gap_tt1)+'%','r',n(D.irp.gap_tt1).substring(0,90))}
       ${drow('Thực tế',v(D.irp.thuc_te),'g',n(D.irp.thuc_te))}
-      ${drow('Dự báo IRP',v(D.irp.du_bao_irp),'b',n(D.irp.du_bao_irp))}
+      ${drow('Độ lệch CIP (gap swap − gap LNH cùng kỳ hạn)',v(D.irp.du_bao_irp),'b',n(D.irp.du_bao_irp))}
       ${drow('⚠️ Cảnh báo REER',v(D.irp.reer_canhbao),'r',u(D.irp.reer_canhbao)+' · '+n(D.irp.reer_canhbao))}
     </div>
   </div>
@@ -784,27 +784,27 @@ document.getElementById('panel-omo').innerHTML=`
     <!-- TẦNG 1: ĐIỀU KIỆN TIÊN QUYẾT -->
     <div style="margin-bottom:8px">
       <div style="font-size:10px;letter-spacing:1.5px;color:var(--amber);font-weight:600;margin-bottom:5px;padding:3px 8px;background:rgba(245,158,11,.08);border-radius:2px;display:inline-block">
-        TẦNG 1 — ĐIỀU KIỆN TIÊN QUYẾT (cần đủ cả 3 để NHNN hành động)
+        TẦNG 1 — ĐIỀU KIỆN TIÊN QUYẾT (đạt từ 2/3 thì xác suất nới tăng · ngưỡng khai tại tools/models.json → signal_a)
       </div>
       <table class="tbl" style="font-size:11px">
         <thead><tr><th style="width:32px">#</th><th>Chỉ tiêu</th><th style="width:42px">Ngưỡng</th><th>Trạng thái 27/7</th></tr></thead>
         <tbody>
           <tr>
             <td style="font-weight:700;color:var(--ok)">A1</td>
-            <td><strong>CPI ≤4,0%</strong> trong ≥2 tháng liên tiếp · Không phải dự báo — phải là số thực tế GSO</td>
-            <td class="r" style="text-align:center;font-weight:700">&lt;4,0%</td>
+            <td><strong>CPI YoY ≤4,0%</strong> trong ≥2 tháng liên tiếp · Không phải dự báo — phải là số thực tế GSO · 4,5% là mục tiêu năm, không phải ngưỡng tín hiệu</td>
+            <td class="r" style="text-align:center;font-weight:700">≤4,0%</td>
             <td class="r">❌ Chưa đổi: CPI vẫn 4,69% YoY (GSO T7 ra ~3/8) · Brent đã đảo chiều giảm về $90,28 (27/7, từ đỉnh $97-100+ giữa tuần) — áp lực giao thông CPI giảm bớt so 23/7, nhưng chưa đủ để đổi trạng thái</td>
           </tr>
           <tr>
             <td style="font-weight:700;color:var(--ok)">A2</td>
-            <td><strong>Fed không tăng LS</strong> trong kỳ họp gần nhất · DXY &lt;103 · EMP ổn định</td>
-            <td class="r" style="text-align:center;font-weight:700">&lt;103</td>
+            <td><strong>Fed không tăng LS</strong> trong kỳ họp gần nhất · DXY &lt;103 · chênh tự do − VCB bán trong ±200đ suốt 2 tuần</td>
+            <td class="r" style="text-align:center;font-weight:700">&lt;103 · ±200đ</td>
             <td class="r">❌ XẤU ĐI RÕ RỆT: DXY 101,2 vẫn &lt;103 ✓ · EMP −100đ bớt âm nhẹ ✓ · NHƯNG <strong>CME Fed T9 hike prob VỌT lên 82,4%</strong> (từ 62,8% ngày 21/7, 52,4% ngày 16/7) — leo gần 30 điểm % trong 11 ngày do Iran leo thang + core PCE dai dẳng + AI boom · FOMC tuần này (28-29/7) vẫn kỳ vọng Hold (61,3%) nhưng xác suất hike đã leo 16,6%→36-39%</td>
           </tr>
           <tr>
             <td style="font-weight:700;color:var(--ok)">A3</td>
-            <td><strong>TT2 O/N &lt;6% ổn định</strong> ≥2 tuần (không spike đầu tuần/kỳ thuế) · Signal thanh khoản hệ thống thực sự tốt</td>
-            <td class="g" style="text-align:center;font-weight:700">&lt;6%</td>
+            <td><strong>TT2 O/N bình quân 2 tuần ≤ LS OMO</strong> (hiện 4,5%) · Signal thanh khoản hệ thống thực sự tốt</td>
+            <td class="g" style="text-align:center;font-weight:700">≤OMO</td>
             <td class="g">✅ XÁC NHẬN LẦN ĐẦU: TT2 O/N giảm sâu — 3,33% (22/7) → 3,65% (24/7), dưới ngưỡng 6% ổn định 2+ tuần liên tiếp (từ ~5,21% tuần 6-10/7) · Đáng chú ý: ở kỳ hạn O/N, Gap CCS với Fed funds (3,50-3,75%) đã GẦN BẰNG 0 hoặc ÂM — hiện tượng chưa từng thấy</td>
           </tr>
         </tbody>
@@ -1820,7 +1820,7 @@ function renderLedger(){
   const r=SCORE.cham(FC,H);
   const vn=iso=>iso?iso.split('-').reverse().join('/'):'';
   const so=(x,d)=>x==null?'—':x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
-  const ten={emp:'EMP (mô hình emp)',kb_hormuz:'Brent (khung KB Hormuz)',turn_basis:'O/N 31/12 (hiệu ứng chuyển năm)',cpi_passthrough:'CPI (truyền dẫn giá dầu)'};
+  const ten={emp:'Chênh tự do − VCB (mô hình emp)',kb_hormuz:'Brent (khung KB Hormuz)',turn_basis:'O/N 31/12 (hiệu ứng chuyển năm)',cpi_passthrough:'CPI (truyền dẫn giá dầu)'};
   const nhan=k=>ten[k]||(k.indexOf('field:')===0?k.slice(6)+' (chưa gắn mô hình)':k);
   const mauU=u=>u==null?'var(--dim2)':u<1?'var(--ok)':'var(--red)';
   const mauPhu=p=>p==null?'var(--dim2)':(p>=0.7&&p<=0.9)?'var(--ok)':'var(--amber)';
@@ -1895,25 +1895,25 @@ const TIER_MAP = {
   },
   WEEKLY: {  // nguong 8 ngay — chu ky tuan
     days: 8,
-    fields: ['cpi.moi_nhat','dxy.value','fed.prob_hold','fx.nhnn_san','fx.nhnn_tc','fx.nhnn_tran','fx.tg_tu_do_mua','fx.vcb_mua',
-             'hormuz.kb_now','irp.du_bao_irp','irp.gap_tt1','irp.gap_vnd_usd','irp.thuc_te','oil.brent','oil.price_path_kba',
-             'oil.price_path_kbb','oil.price_path_kbc','oil.price_path_kbd','omo.bom_du_test','omo.fx_swap_182d','omo.gap_swap_mkt',
-             'omo.luu_hanh_moi','omo.mua_spot_25500','omo.trang_thai','ppp_war.fair_brent','ppp_war.war_premium','rates_tt1.big4_6_12t',
-             'rates_tt1.nm_1_3t','rates_tt1.nm_3_6t','rates_tt1.real_rate','rates_tt1.tn_12t_dinh','rates_tt1.tn_lon_6_12t','rates_tt1.tn_vua_6_12t',
+    fields: ['cpi.moi_nhat','dxy.value','fed.rate_range','fx.nhnn_san','fx.nhnn_tran','fx.tg_tu_do_mua','fx.vcb_mua','hormuz.kb_now',
+             'irp.du_bao_irp','irp.gap_tt1','irp.gap_vnd_usd','irp.thuc_te','oil.brent','oil.price_path_kba','oil.price_path_kbb',
+             'oil.price_path_kbc','oil.price_path_kbd','omo.bom_du_test','omo.fx_swap_182d','omo.gap_swap_mkt','omo.luu_hanh_moi',
+             'omo.mua_spot_25500','omo.trang_thai','ppp_war.fair_brent','ppp_war.war_premium','rates_tt1.big4_6_12t','rates_tt1.nm_1_3t',
+             'rates_tt1.nm_3_6t','rates_tt1.real_rate','rates_tt1.tn_12t_dinh','rates_tt1.tn_lon_6_12t','rates_tt1.tn_vua_6_12t',
              'signals.khung_scorecard','signals.q2_du_bao_cpi','signals.q2_du_bao_ls','signals.q2_du_bao_ty_gia','signals.q4_q1_forecast',
              'signals.trump_watch','signals.tuan_nay','transmission.chuoi','transmission.doanh_so','transmission.he_so','transmission.ty_trong',
              'transmission.vs_omo','yield_curve.m1','yield_curve.m3','yield_curve.m6','yield_curve.on','yield_curve.w1']
   },
   MONTHLY: {  // nguong 35 ngay — cong bo hang thang
     days: 35,
-    fields: ['cpi_trans.cpi_impact_t5','dtc.du_bao_q2','dtc.giai_ngan_2t','fed.dot_plot','fed.meeting_now','fed.next_cut','fed.rate_range',
+    fields: ['cpi_trans.cpi_impact_t5','dtc.du_bao_q2','dtc.giai_ngan_2t','fed.dot_plot','fed.meeting_now','fed.next_cut','fed.prob_hold',
              'freight.cpi_impact','freight.houthi','freight.hp_rotterdam','freight.route','fx.forecast_ban','fx.forecast_mua',
-             'fx.tg_cucqlnh','fx.vcb_tienmat','m2.abs_2025','m2.fed_framework','m2.global_bond','m2.net_money_flow','m2.nfa_dtnh',
-             'm2.outside_money_flow','m2.room_tindung','m2.tga_tgkb','m2.yoy_2025','nsnn.chi_2t','nsnn.co_che','nsnn.dong_kbnn',
-             'nsnn.thu_2t','oil.brent_baseline','oil.hormuz_tau','oil.iea_release','oil.spread_futures','oil.wti','oil.xang_e5ron92',
-             'oil.xang_ron95','omo.co_cau_ky_han_omo','omo.co_che','omo.dao_han_t12','omo.lailo_ngoaihoi_9t','omo.luu_hanh_truoc',
-             'omo.trangthai_usd_q3','ppp_war.iea_offset','rates_tt1.cv9608','rates_tt1.cv9736','rates_tt1.lc_noidia','rates_tt1.ldr',
-             'rates_tt1.ldr_big4','rates_tt1.ldr_tu_nhan','rates_tt1.nhan_xet','rates_tt1.vpbank_0611','transmission.usd_shift',
+             'fx.nhnn_tc','fx.tg_cucqlnh','fx.vcb_tienmat','m2.abs_2025','m2.fed_framework','m2.global_bond','m2.net_money_flow',
+             'm2.nfa_dtnh','m2.outside_money_flow','m2.room_tindung','m2.tga_tgkb','m2.yoy_2025','nsnn.chi_2t','nsnn.co_che',
+             'nsnn.dong_kbnn','nsnn.thu_2t','oil.brent_baseline','oil.hormuz_tau','oil.iea_release','oil.spread_futures','oil.wti',
+             'oil.xang_e5ron92','oil.xang_ron95','omo.co_cau_ky_han_omo','omo.co_che','omo.dao_han_t12','omo.lailo_ngoaihoi_9t',
+             'omo.luu_hanh_truoc','omo.trangthai_usd_q3','ppp_war.iea_offset','rates_tt1.cv9608','rates_tt1.cv9736','rates_tt1.lc_noidia',
+             'rates_tt1.ldr','rates_tt1.ldr_big4','rates_tt1.ldr_tu_nhan','rates_tt1.nhan_xet','rates_tt1.vpbank_0611','transmission.usd_shift',
              'trump.fed_signal','trump.hormuz_plan','trump.iran_policy','trump.market_risk','trump.oil_action','trump.tariff_status',
              'trump.vector','trump.watch_next','yield_curve.shape','yield_curve.tpcp_10y','yield_curve.w2']
   },

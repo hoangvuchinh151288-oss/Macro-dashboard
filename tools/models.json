@@ -1,7 +1,7 @@
 {
   "_doc": "Ban khai hop dong mo hinh. Field chi ton tai neu it nhat mot mo hinh goi ten no trong input/input_phu/output/doi_chieu. Xem tools/README.md muc 'Hop dong mo hinh'.",
   "version": "2027.0-draft",
-  "cap_nhat": "23/11/2026",
+  "cap_nhat": "11/12/2026",
   "thang_do_tin_cay": [
     "do_duoc",
     "suy_ra",
@@ -24,7 +24,7 @@
   },
   "models": {
     "emp": {
-      "ten": "Exchange Market Pressure",
+      "ten": "Chenh lech thi truong tu do (cho tu do ban - VCB ban)",
       "nhom": "truc_chinh",
       "cong_thuc": "fx.tg_tu_do_ban - fx.vcb_ban",
       "input": [
@@ -47,12 +47,13 @@
       "nguong": "cang khi |EMP| > 200d; can bang khi < 50d",
       "tan_suat": "CORE",
       "cham_diem": "so bien dong fx.nhnn_tc 5 phien sau dau hieu EMP",
-      "chuan_so_sanh": "giu_nguyen"
+      "chuan_so_sanh": "giu_nguyen",
+      "ghi_chu": "[GD3 11/12] Doi ten tu \"Exchange Market Pressure\". Day la chenh gia, khong phai chi so EMP hoc thuat (Girton-Roper 1977: % thay doi ty gia + % thay doi du tru ngoai hoi). Chua dung chi so hoc thuat vi NHNN khong cong bo du tru ngoai hoi hang thang. Giu id emp va field fx.spread_emp de khong vo forecasts.js va history.js."
     },
     "gap_ccs": {
-      "ten": "Gap CCS - chenh lai suat VND/USD theo ky han",
+      "ten": "Gap CCS - chenh lai suat lien ngan hang VND/USD cung ky han",
       "nhom": "truc_chinh",
-      "cong_thuc": "lai suat VND ky han t - lai suat USD lien ngan hang ky han t",
+      "cong_thuc": "Gap CCS(t) = LS VND lien ngan hang ky han t (yield_curve) - LS USD lien ngan hang ky han t (irp.thuc_te). Chi mot dinh nghia nay; khong dung Fed funds hay lai suat huy dong lam chan.",
       "input": [
         "yield_curve.on",
         "yield_curve.w1",
@@ -67,17 +68,13 @@
       ],
       "output": [
         "irp.gap_vnd_usd",
-        "irp.gap_tt1",
         "omo.gap_swap_mkt"
       ],
       "chieu_dau": "Fed tang -> leg USD len -> gap hep; bom VND -> leg VND xuong -> gap hep",
       "nguong": "gap 1M duoi 1,0 = ap luc chuyen sang ty gia; tren 3,0 = carry hap dan",
       "tan_suat": "WEEKLY",
       "cham_diem": "so gap du bao voi quote desk phien ke tiep",
-      "tham_so": [
-        "irp.ls_usd_fed"
-      ],
-      "ghi_chu": "Tan suat theo input cham nhat: duong cong 3M/6M chi co quote tuan, du O/N co hang ngay. Muon theo doi O/N hang ngay thi tach mo hinh gap_ccs_on rieng.",
+      "ghi_chu": "Tan suat theo input cham nhat: duong cong 3M/6M chi co quote tuan, du O/N co hang ngay. Muon theo doi O/N hang ngay thi tach mo hinh gap_ccs_on rieng. [GD3 11/12] Bo irp.gap_tt1 va tham so irp.ls_usd_fed khoi mo hinh nay: chenh TT1 - Fed funds la chi phi von, chuyen sang cof_4tang. irp.thuc_te chi co USD O/N, 1 tuan, 2 tuan, 1M nen Gap CCS chi tinh duoc den 1M.",
       "chuan_so_sanh": "giu_nguyen"
     },
     "cd_macro": {
@@ -107,7 +104,7 @@
     "kb_hormuz": {
       "ten": "Khung kich ban Iran - Hormuz (KB-A/B/C/D)",
       "nhom": "truc_chinh",
-      "cong_thuc": "bon nhanh xac suat, moi nhanh neo mot dai Brent va mot dai ty gia",
+      "cong_thuc": "bon nhanh xac suat, tong 100%; moi nhanh neo mot dai Brent KHONG CHONG LAN (cat tai trung diem phan chong) va mot dai ty gia",
       "input": [
         "oil.brent"
       ],
@@ -136,15 +133,55 @@
       "chieu_dau": "xac suat dich sang KB-C/D -> Brent len -> war premium len",
       "nguong": "tai dinh vi kich ban khi Brent ra khoi dai cua KB hien hanh 5 phien lien tiep",
       "tan_suat": "WEEKLY",
-      "cham_diem": "Brent thuc te roi vao dai nao so voi KB dang dat",
+      "cham_diem": "Brier nhieu hang: so xac suat bon KB voi KB chua Brent binh quan quy thuc te theo phan_vung_brent; so voi chuan duong cong tuong lai khi co",
       "tham_so": [
         "hormuz.kba",
         "hormuz.kbb",
         "hormuz.kbc",
         "hormuz.kbd"
       ],
-      "ghi_chu": "hormuz.tau_ngay va oil.hormuz_tau la hai ban ghi cua cung mot so UKMTO (122 ra / 155 vao, 31/10) voi hai chuoi source khac nhau. Gop ve oil.hormuz_tau ngay 23/11.",
-      "chuan_so_sanh": "duong_cong_tuong_lai"
+      "ghi_chu": "hormuz.tau_ngay va oil.hormuz_tau la hai ban ghi cua cung mot so UKMTO (122 ra / 155 vao, 31/10) voi hai chuoi source khac nhau. Gop ve oil.hormuz_tau ngay 23/11. [GD3 11/12] Xac suat 12/30/40/18 dat 22/09, chua dat lai tu do. Ghi vao forecasts.js (kb_hormuz_q4_2209) de cham Brier khi het Q4.",
+      "chuan_so_sanh": "duong_cong_tuong_lai",
+      "phan_vung_brent": {
+        "_doc": "Cat tai trung diem cua phan chong giua hai dai lien ke trong oil.price_path_kb*. Moi muc Brent thuoc dung mot KB. Dung de cham Brier.",
+        "Q4_2026": {
+          "A": [
+            null,
+            85
+          ],
+          "B": [
+            85,
+            99
+          ],
+          "C": [
+            99,
+            111
+          ],
+          "D": [
+            111,
+            null
+          ]
+        },
+        "Q1_2027": {
+          "A": [
+            null,
+            81.5
+          ],
+          "B": [
+            81.5,
+            96.5
+          ],
+          "C": [
+            96.5,
+            106.5
+          ],
+          "D": [
+            106.5,
+            null
+          ]
+        },
+        "quy_uoc": "can duoi tinh vao, can tren khong tinh vao; Brent binh quan quy"
+      }
     },
     "war_premium": {
       "ten": "Phan bu chien tranh tren gia dau",
@@ -173,9 +210,9 @@
       "chuan_so_sanh": "duong_cong_tuong_lai"
     },
     "cpi_passthrough": {
-      "ten": "Truyen dan gia dau va cuoc van tai sang CPI (mo hinh BCT 2 kenh)",
+      "ten": "CPI - truyen dan gia dau, cuoc van tai va hieu ung nen",
       "nhom": "dung_thuong",
-      "cong_thuc": "kenh cost-push qua MOPS Singapore va kenh cuoc container",
+      "cong_thuc": "Du bao MoM thang dich (kenh xang dau qua MOPS + kenh cuoc container), roi tinh YoY bang chuoi chi so: YoY(t) = (1+YoY(t-1)) x (1+MoM(t)) / (1+MoM(t-12)) - 1. Hieu ung nen la so hang MoM(t-12) trong cong thuc, khong la mo hinh rieng.",
       "input": [
         "oil.brent",
         "oil.xang_ron95",
@@ -197,14 +234,20 @@
         "cpi.muc_tieu"
       ],
       "chieu_dau": "Brent len -> xang len sau 1-2 ky dieu hanh -> CPI len sau 1-2 thang",
-      "nguong": "muc tieu CPI 4,5%; vuot 2 thang lien tiep = pha dieu kien A1",
+      "nguong": "Khong khai nguong rieng. Nguong tin hieu A1 (CPI YoY <= 4,0% hai thang) khai tai signal_a. cpi.muc_tieu 4,5% la muc tieu binh quan nam, dung de doi chieu.",
       "tan_suat": "MONTHLY",
       "cham_diem": "so CPI du bao voi so Cuc Thong ke cong bo thang sau",
       "tham_so": [
         "cpi_trans.sensitivity",
         "freight.vs_2025"
       ],
-      "chuan_so_sanh": "mom_cung_ky_nam_truoc"
+      "chuan_so_sanh": "giu_nguyen",
+      "lich_su": [
+        "cpi.t1_2026",
+        "cpi.t2_2026",
+        "cpi.bq_2t"
+      ],
+      "ghi_chu": "[GD3 11/12] Gop hieu_ung_nen vao day. Du bao theo nhom hang voi quyen so ro GSO chua lam duoc: data.js chua co MoM theo 11 nhom va quyen so ro hang. Chuan so sanh mom_cung_ky_nam_truoc tuong duong YoY giu nguyen (xem _chuan_so_sanh)."
     },
     "cof_4tang": {
       "ten": "Bon tang lai suat huy dong - cau truc chi phi von",
@@ -226,16 +269,19 @@
         "rates_tt1.nhan_xet"
       ],
       "output": [
-        "rates_tt1.real_rate"
+        "rates_tt1.real_rate",
+        "irp.gap_tt1"
       ],
       "chieu_dau": "gian cach Big4 - nhom dinh noi rong -> ap luc huy dong phan tan",
       "nguong": "CV 9736: cat 0,5dpt tren lai suat binh quan khoan moi tu 6 thang so nen 11-20/10",
       "tan_suat": "WEEKLY",
       "cham_diem": "so lai suat niem yet thuc te voi du bao dau ky",
       "tham_so": [
-        "rates_tt1.tran_ngan_han"
+        "rates_tt1.tran_ngan_han",
+        "irp.ls_usd_fed"
       ],
-      "chuan_so_sanh": "giu_nguyen"
+      "chuan_so_sanh": "giu_nguyen",
+      "ghi_chu": "[GD3 11/12] irp.gap_tt1 = TT1 thoa thuan - Fed funds: do chi phi von huy dong so voi lai suat chinh sach My, KHONG phai Gap CCS. Can tinh lai sau FOMC 09/12 (Fed funds 4,00-4,25)."
     },
     "nsfr_lcr": {
       "ten": "NSFR / LCR theo TT 50/2026",
@@ -261,21 +307,23 @@
     "signal_a": {
       "ten": "Signal A1/A2/A3 - dieu kien noi chinh sach",
       "nhom": "dung_thuong",
-      "cong_thuc": "A1: CPI duoi 4% hai thang. A2: Fed khong tang VA DXY duoi 103 VA EMP on. A3: O/N duoi 6% qua hai tuan. Can dat tu hai tren ba.",
+      "cong_thuc": "A1, A2, A3 nhu khai o nguong_cau_truc. Dat tu hai tren ba -> xac suat noi tang. A0 (cong cu hanh chinh) ghi nhan rieng, khong tinh vao 2/3.",
       "input": [
         "cpi.moi_nhat",
-        "fed.prob_hold",
+        "fed.rate_range",
         "dxy.value",
         "fx.spread_emp",
         "yield_curve.on"
       ],
       "input_phu": [
-        "fed.rate_range",
+        "fed.prob_hold",
         "fed.meeting_now",
         "fed.dot_plot",
         "fed.next_cut",
         "m2.fed_framework",
-        "m2.global_bond"
+        "m2.global_bond",
+        "rates_tt1.cv9736",
+        "rates_tt1.cv9608"
       ],
       "output": [
         "signals.tuan_nay",
@@ -283,37 +331,94 @@
         "signals.trump_watch"
       ],
       "chieu_dau": "dat tu 2/3 -> xac suat noi tang",
-      "nguong": "A1 CPI <= 4,0% hai thang lien tiep; A2 DXY < 103; A3 O/N < 6,0% hai tuan",
+      "nguong": "A1 CPI YoY <= 4,0% hai thang lien tiep; A2 Fed khong tang ky hop gan nhat VA DXY < 103 VA |cho tu do ban - VCB ban| <= 200d suot 2 tuan; A3 O/N binh quan 2 tuan <= LS OMO (omo.ls_omo, hien 4,5%)",
       "tan_suat": "WEEKLY",
       "cham_diem": "so trang thai tin hieu voi hanh dong thuc te cua NHNN trong 30 ngay",
       "tham_so": [
-        "cpi.muc_tieu"
+        "cpi.muc_tieu",
+        "omo.ls_omo"
       ],
-      "chuan_so_sanh": "giu_nguyen"
+      "chuan_so_sanh": "giu_nguyen",
+      "nguong_cau_truc": {
+        "_doc": "Noi duy nhat khai nguong Signal A. Trang chuyen-sau.html va cac mo hinh khac dan ve day, khong chep lai so.",
+        "A1": {
+          "bien": "cpi.moi_nhat",
+          "phep": "<=",
+          "gia_tri": 4.0,
+          "don_vi": "% YoY",
+          "so_ky": 2,
+          "ky": "thang",
+          "ghi_chu": "so chinh thuc GSO, khong dung du bao"
+        },
+        "A2": {
+          "dieu_kien": [
+            {
+              "bien": "fed.rate_range",
+              "phep": "khong_tang",
+              "ky": "ky hop FOMC gan nhat"
+            },
+            {
+              "bien": "dxy.value",
+              "phep": "<",
+              "gia_tri": 103
+            },
+            {
+              "bien": "fx.spread_emp",
+              "phep": "abs<=",
+              "gia_tri": 200,
+              "don_vi": "dong",
+              "so_ky": 2,
+              "ky": "tuan",
+              "ghi_chu": "200d = nguong cang cua mo hinh emp"
+            }
+          ]
+        },
+        "A3": {
+          "bien": "yield_curve.on",
+          "phep": "binh_quan<=",
+          "gia_tri_tu": "omo.ls_omo",
+          "don_vi": "%",
+          "so_ky": 2,
+          "ky": "tuan",
+          "ghi_chu": "cung moc DAT cua hqla_transform"
+        },
+        "A0": {
+          "loai": "ghi_nhan",
+          "mo_ta": "co van ban chi dao hanh chinh ve lai suat hoac room tin dung trong 30 ngay (vd CV 9736, CV 9608)",
+          "bien": [
+            "rates_tt1.cv9736",
+            "rates_tt1.cv9608"
+          ],
+          "tinh_vao_2_3": false
+        }
+      },
+      "ghi_chu": "[GD3 11/12] Thong nhat: A1 4,0% (signal_a va trang chuyen sau da dung; 4,5% cu trong cpi_passthrough la muc tieu nam). A3 doi tu O/N < 6% sang <= LS OMO. A2 luong hoa \"EMP on\" = trong +-200d. Them A0. Cot trang thai cua bang Tang 1 tren chuyen-sau.html viet tay tu 27/7, chua cap nhat."
     },
     "irp_covered": {
-      "ten": "Interest Rate Parity co bao hiem",
+      "ten": "Do lech CIP - gap swap thi truong so voi gap lai suat lien ngan hang cung ky han",
       "nhom": "dung_thuong",
-      "cong_thuc": "forward/spot = (1 + i_VND) / (1 + i_USD)",
+      "cong_thuc": "Do lech CIP(t) = gap ham y tu diem swap (omo.gap_swap_mkt, ky han t) - Gap CCS ky han t (LS VND LNH - LS USD LNH). Tinh o O/N, 1 tuan, 1M (ky han co ca hai chan).",
       "input": [
-        "fx.nhnn_tc",
-        "yield_curve.m6",
-        "omo.fx_swap_182d"
+        "omo.gap_swap_mkt",
+        "yield_curve.on",
+        "yield_curve.w1",
+        "yield_curve.m1",
+        "irp.thuc_te"
       ],
       "input_phu": [
-        "irp.gap_vnd_usd"
+        "irp.gap_vnd_usd",
+        "omo.fx_swap_182d",
+        "fx.nhnn_tc"
       ],
       "output": [
         "irp.du_bao_irp"
       ],
-      "chieu_dau": "gap lai suat rong -> diem forward len",
-      "nguong": "lech gia swap NHNN so voi IRP ly thuyet tren 0,5dpt = co tro cap hoac phat",
+      "chieu_dau": "do lech duong = diem swap dat hon chenh lai suat -> cau USD ky han/thieu USD qua kenh swap; am = nguoc lai",
+      "nguong": "|do lech| tren 0,5dpt = lech dang ke; duoi 0,1dpt = khop CIP",
       "tan_suat": "WEEKLY",
-      "cham_diem": "so gia swap du bao voi gia NHNN chao phien ke tiep",
-      "tham_so": [
-        "irp.ls_usd_fed"
-      ],
-      "chuan_so_sanh": "giu_nguyen"
+      "cham_diem": "so do lech du bao voi do lech tinh tu quote desk va duong cong LNH phien ke tiep",
+      "chuan_so_sanh": "giu_nguyen",
+      "ghi_chu": "[GD3 11/12] Bo cach tinh cu: forward ly thuyet 1 nam tu Fed funds va LS VND tuy chon (6,01% / 4,83% / 9,0-9,6%) roi goi phan con lai la risk premium. Ba mau so cho ba ket qua 26.350-27.600 nen khong kiem dinh duoc. CIP chi so hai gia cung ky han, cung thi truong. Moc 13/11: 1M gap swap desk 1,80 vs gap tien mat 1,44 = +0,36dpt (04-05/11 lech 0,01-0,06). Chua co LS USD LNH 3M/6M nen chua tinh ky han dai."
     },
     "hqla_transform": {
       "ten": "HQLA transformation - swap va OMO cung ho",
@@ -339,7 +444,7 @@
         "omo.bom_du_test"
       ],
       "chieu_dau": "bom du -> O/N ve duoi tran OMO; bom thieu -> O/N vuot tran du co swap",
-      "nguong": "DAT khi O/N binh quan duoi 4,50%; KHONG DAT khi vuot 5,0%; that bai ro khi vuot 5,5%",
+      "nguong": "DAT khi O/N binh quan <= LS OMO (4,5%, cung moc A3 cua signal_a); KHONG DAT khi vuot OMO + 0,5dpt (5,0%); that bai ro khi vuot OMO + 1,0dpt (5,5%)",
       "tan_suat": "WEEKLY",
       "cham_diem": "O/N binh quan ky thue so voi nguong tren",
       "tham_so": [
@@ -476,26 +581,6 @@
       "cham_diem": "chua co quy tac cham - can bo sung",
       "chuan_so_sanh": "cung_ky_nam_truoc"
     },
-    "hieu_ung_nen": {
-      "ten": "Hieu ung nen trong so sanh CPI",
-      "nhom": "it_dung",
-      "cong_thuc": "so sanh CPI YoY theo nen cung ky nam truoc",
-      "input": [],
-      "input_phu": [],
-      "output": [
-        "cpi.moi_nhat"
-      ],
-      "chieu_dau": "nen thap -> YoY phong len du MoM khong doi",
-      "nguong": "khong co nguong - la hieu chinh doc so",
-      "tan_suat": "MONTHLY",
-      "cham_diem": "khong cham rieng - di kem cpi_passthrough",
-      "lich_su": [
-        "cpi.t1_2026",
-        "cpi.t2_2026",
-        "cpi.bq_2t"
-      ],
-      "chuan_so_sanh": "mom_cung_ky_nam_truoc"
-    },
     "scorecard": {
       "ten": "Vong phan hoi - cham diem du bao",
       "nhom": "vong_phan_hoi",
@@ -590,6 +675,14 @@
     "liquidity_paradox": {
       "ly_do": "field m2.liquidity_paradox va m2.paradox_implication da bi xoa khoi data.js, chi con muc mo trong TIER_MAP",
       "field_lien_quan": []
+    },
+    "hieu_ung_nen": {
+      "ly_do": "gop vao cpi_passthrough ngay 11/12/2026: hieu ung nen la so hang MoM(t-12) trong cong thuc chuoi chi so YoY, khong co input hay output rieng",
+      "field_lien_quan": [
+        "cpi.t1_2026",
+        "cpi.t2_2026",
+        "cpi.bq_2t"
+      ]
     }
   },
   "_quy_tac_tan_suat": "Tan suat cua mo hinh = tan suat cong bo cua input CHAM NHAT trong nhom 'input'. Khong dat theo mong muon cap nhat. Neu mot input nhanh hon han phan con lai, tach thanh mo hinh rieng thay vi ha nguong ca cum.",
@@ -597,7 +690,7 @@
     "_doc": "Moi mo hinh khai mot chuan so sanh. Du bao chi co gia tri neu tot hon chuan. tools/score.js va score.js tinh U = MAE du bao / MAE chuan.",
     "giu_nguyen": "So tai ngay dat giu nguyen den ngay dich (truong nen trong forecasts.js). Tinh duoc ngay.",
     "duong_cong_tuong_lai": "Gia hop dong tuong lai Brent cung ky han tai ngay dat. Chua co chuoi trong history.js; tam dung giu_nguyen.",
-    "mom_cung_ky_nam_truoc": "CPI YoY thang dich = YoY thang truoc + (MoM cung thang nam truoc - MoM thang dich nam truoc) theo hieu ung nen. Chua co chuoi MoM trong history.js; tam dung giu_nguyen.",
+    "mom_cung_ky_nam_truoc": "Gia dinh MoM thang dich bang MoM cung thang nam truoc. Theo dong nhat thuc YoY(t) = (1+YoY(t-1)) x (1+MoM(t)) / (1+MoM(t-12)) - 1, gia dinh nay cho YoY(t) = YoY(t-1), tuc trung voi giu_nguyen tren YoY. Tinh duoc ngay, khong can chuoi MoM.",
     "cung_ky_nam_truoc": "Gia tri cung ky nam truoc (vd O/N ngay 31/12/2025 cho du bao O/N 31/12/2026). Nhap vao truong chuan_gia_tri cua du bao khi co; neu khong, tam dung giu_nguyen.",
     "cme_fedwatch": "Xac suat CME FedWatch cung ngay dat, ghi o truong chuan_xs cua du bao Fed (khong co mo hinh Fed rieng trong danh sach).",
     "khong_ap_dung": "Mo hinh cau truc hoac khung cham diem, khong ra so du bao de so."

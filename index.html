@@ -149,7 +149,7 @@ a{color:var(--free)}
    <dl>
     <dt>Tỷ giá trung tâm</dt><dd>Mức NHNN công bố mỗi sáng làm gốc. Ngân hàng thương mại được mua bán USD trong khoảng ±5% quanh mức này.</dd>
     <dt>Chợ tự do</dt><dd>Giá USD mua bán ngoài hệ thống ngân hàng. Không có nguồn công bố chính thức, số được tổng hợp từ báo chí.</dd>
-    <dt>Chênh chợ tự do – ngân hàng</dt><dd>Giá bán chợ tự do trừ giá bán Vietcombank. Trong bản chuyên sâu gọi là EMP (áp lực thị trường ngoại hối).</dd>
+    <dt>Chênh chợ tự do – ngân hàng</dt><dd>Giá bán chợ tự do trừ giá bán Vietcombank. Bản chuyên sâu trước đây gọi là EMP; đây là chênh lệch giá, không phải chỉ số áp lực thị trường ngoại hối theo nghĩa học thuật.</dd>
     <dt>Lãi suất qua đêm liên ngân hàng</dt><dd>Giá các ngân hàng vay tiền đồng của nhau trong một đêm. Tăng mạnh nghĩa là hệ thống đang thiếu tiền đồng ngắn hạn.</dd>
     <dt>OMO (nghiệp vụ thị trường mở)</dt><dd>Kênh NHNN cho ngân hàng vay ngắn hạn có cầm cố giấy tờ có giá, lãi suất 4,5%/năm. Bơm ròng là đưa thêm tiền vào hệ thống, hút ròng là rút bớt.</dd>
     <dt>Hoán đổi ngoại tệ (swap)</dt><dd>NHNN mua USD của ngân hàng và hẹn bán lại sau một kỳ hạn (ví dụ 180 ngày). Trong thời gian đó ngân hàng có thêm tiền đồng.</dd>
@@ -240,7 +240,7 @@ const LAMPS=[
  {f:"fx.spread_emp",t:"Chênh giá USD chợ tự do so với ngân hàng",v:sg(emp),u:"đồng/USD",
   st:Math.abs(emp)<50?"ok":Math.abs(emp)<=200?"wa":"er",h:"emp",ch:"prev",
   m:"Chợ tự do đang rẻ hơn ngân hàng. Ghi chép ngày 5/12 lưu ý: số âm không có nghĩa là hết sức ép, mà sức ép đang dồn vào chính kênh ngân hàng.",
-  n:"Theo mô hình EMP: dưới ±50 là cân bằng, trên ±200 là căng."},
+  n:"Theo mô hình chênh lệch tự do: dưới ±50 là cân bằng, trên ±200 là căng."},
  {f:"yield_curve.on",t:"Lãi suất vay qua đêm giữa các ngân hàng",v:fm(on,2),u:"%/năm",
   st:L(on,4.5,5.5,true),h:"on",ch:"prev",
   m:`Cao hơn lãi suất OMO của NHNN (${fm(omo,1)}%) ${fm(on-omo,2)} điểm %. Lãi suất này cao là dấu hiệu thiếu tiền đồng ngắn hạn.`,
