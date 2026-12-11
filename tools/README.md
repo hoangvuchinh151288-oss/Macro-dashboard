@@ -156,7 +156,7 @@ Từ **v5.82 (01/11/2026)** dữ liệu tách khỏi render:
 
 Lý do tách: cập nhật trước đây là phẫu thuật regex trên file 326 KB, `git diff` không đọc được, và dữ liệu lẫn trong code render thì không tự động hoá được.
 
-## Bảy lớp kiểm tra
+## Các lớp kiểm tra
 
 | # | Kiểm tra | Bắt được gì |
 |---|---|---|
@@ -167,6 +167,8 @@ Lý do tách: cập nhật trước đây là phẫu thuật regex trên file 32
 | 5 | **Tier age** | Field quá ngưỡng tuổi của tier theo `TIER_MAP`. Quá hạn CORE = FAIL, các tier khác = WARN |
 | 5b | **Nguồn của CORE** | Field CORE dùng `[PRESS]`. Nguồn tổng hợp đã từng ghi sai lãi suất Big4 6,60–6,80% trong khi VCB thực tế 3,00/5,40 |
 | 6 | **Mâu thuẫn chéo** | Một chỉ tiêu được nhắc ở nhiều field với giá trị khác nhau — tức một nơi đã cập nhật, nơi kia chưa. Hiện đối chiếu **11 chỉ tiêu** |
+| 7 | **Field dẫn xuất** | `fx.nhnn_tran`, `fx.spread_emp`, `ppp_war.war_premium` khớp phép tính từ input (giai đoạn 1, 11/12/2026) |
+| 8 | **Sổ dự báo** — `node tools/score.js --check` | `forecasts.js` bị sửa hoặc xoá dòng cũ, thiếu trường bắt buộc, khoảng hẹp hơn sàn lịch sử mà không ghi lý do |
 
 ## Ghi chú thiết kế
 
@@ -186,3 +188,24 @@ Lớp 6 bỏ qua value chứa các dấu hiệu bản ghi lịch sử có chủ 
 - **Field mới phải thêm `drow(...)` vào panel trong `index.html`, KHÔNG chỉ thêm vào `TIER_MAP`.** `TIER_MAP` chỉ bật kiểm tra tuổi; nó **không** làm field hiện trên trang. Gặp 13/11: bốn field thêm trong một tuần (`gap_swap_mkt`, `bom_du_test`, `mua_spot_25500`, `trangthai_usd_q3`) đều có trong `data.js` và qua đủ 7 lớp kiểm tra, nhưng **không hiện trên dashboard** vì panel `omo` render bằng danh sách `drow` cố định. Bảy lớp kiểm tra không bắt được lỗi này — chỉ render check bằng Chromium mới thấy. **Sau khi thêm field, luôn mở trang và tìm chuỗi trong `value` để xác nhận nó hiện.**
 - Field cần theo dõi độ tươi → thêm vào `TIER_MAP` trong `index.html`. **Field không nằm trong `TIER_MAP` sẽ không bao giờ bị kiểm tra tuổi** — đây là nguồn điểm mù đã gặp nhiều lần. Ví dụ đã làm đúng: `omo.fx_swap_182d` (thêm 05/11) được đăng ký ngay vào `WEEKLY`.
 - Chỉ tiêu hay bị nhắc lại ở nhiều panel → thêm vào `CANON` (lớp 6).
+
+# Sổ dự báo — `forecasts.js` + `score.js` (giai đoạn 2, 11/12/2026)
+
+**Mục đích:** mỗi dự báo là một dòng cố định, chấm tự động, so với cách "giữ nguyên".
+
+| File | Vai trò |
+|---|---|
+| `forecasts.js` | `const FC = {meta, du_bao, ket_qua}`. **Chỉ ghi thêm.** Đặt lại dự báo = thêm dòng mới với id mới |
+| `score.js` | Hàm chấm dùng chung cho trình duyệt (`SCORE.cham`) và node |
+| `tools/score.js` | In bảng điểm; `--check` kiểm tra sổ (lớp 8 của check_all) |
+
+**Một dòng khoảng** cần: `id, model_id (null nếu chưa gắn), bien (khoá trong history.js hoặc null), field, loai:"khoang", ngay_dat, ngay_dich, diem, thap, cao, nen, nen_ngay, nguon_goc`. Tuỳ chọn: `sai_lech_ngay` (mặc định 3), `ly_do_hep`, `ghi_chu`.
+**Một dòng xác suất** (Fed, kịch bản): `loai:"xac_suat", phuong_an:{A:p,...}`, chuẩn thị trường ở `chuan_xs`.
+
+**Chấm:** lấy `ket_qua` cùng id; nếu không có thì lấy số `history.js` trong `[ngay_dich − sai_lech_ngay, ngay_dich]`. Chỉ số: trúng khoảng, MAE điểm giữa, MAE giữ nguyên, U = tỷ số hai MAE, interval score α = 0,2, Brier cho xác suất.
+
+**Sàn độ rộng** (`meta.san_1_tuan`): nửa độ rộng ≥ sàn × √(số ngày/7), áp từ `meta.hieu_luc`. Sàn = phân vị 80% của |thay đổi 1 tuần| trên lịch sử git 03–12/2026.
+
+**Chuẩn so sánh** của từng mô hình khai ở `models.json` (`chuan_so_sanh`, giải thích ở `_chuan_so_sanh`). Hiện chỉ `giu_nguyen` và `cme_fedwatch` tính được; các chuẩn khác cần chuỗi chưa có trong `history.js` nên tạm dùng giữ nguyên.
+
+**Dữ liệu ban đầu:** 49 dự báo tuần ghi bù từ bảng chấm điểm (04–08/2026, id `bf_*`, dùng kết quả chấm tay lúc đó) và 13 dự báo đặt 05–13/11 cho 31/12 và các mốc tháng 12.

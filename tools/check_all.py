@@ -14,8 +14,8 @@ HAI PHA (--pha truoc-commit | sau-commit)
   nhung lop nao duoc tinh vao ma thoat.
     truoc-commit : chi lop 1,2,3,4 (cu phap, runtime, NaN, kieu du lieu)
                    — nhung lop bao ve TRANG DANG CHAY. Chan commit.
-    sau-commit   : chi lop 5,5b,6,7 (tuoi, nguon CORE, mau thuan cheo,
-                   field dan xuat khop phep tinh)
+    sau-commit   : chi lop 5,5b,6,7,8 (tuoi, nguon CORE, mau thuan cheo,
+                   field dan xuat khop phep tinh, so du bao forecasts.js)
                    — chuong bao du lieu cu. Chay SAU commit.
     khong co co  : tinh tat ca, nhu truoc. Dung khi push tay.
 Ly do tach: workflow cu chay fetch -> check_all -> commit. Du lieu cu lam
@@ -35,7 +35,7 @@ if '--pha' in sys.argv:
 if _pha not in (None, 'truoc-commit', 'sau-commit'):
     print('--pha chi nhan: truoc-commit | sau-commit'); sys.exit(2)
 LOP_CHAN = {'truoc-commit': ('[1]', '[2]', '[3]', '[4]'),
-            'sau-commit': ('[5]', '[6]', '[7]')}.get(_pha)
+            'sau-commit': ('[5]', '[6]', '[7]', '[8]')}.get(_pha)
 
 ROOT = _args[0] if _args else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IDX = os.path.join(ROOT, 'chuyen-sau.html')   # trang chuyen sau; index.html la trang de doc
@@ -54,7 +54,15 @@ print('index.html %d KB · data.js %d KB' % (len(html) // 1024, len(data) // 102
 # ---------------------------------------------------------------- [1] SYNTAX
 # Phai ghi ra FILE roi node --check. `node --check /dev/stdin` cho ket qua sai.
 inline = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', html, re.S)
-units = [('data.js', data)] + [('index.html script[%d]' % i, s) for i, s in enumerate(inline) if s.strip()]
+# File JS cuc bo ma trang nap bang <script src>, theo dung thu tu trong trang
+# (data.js, history.js, forecasts.js, score.js). Runtime test nap y nhu trinh duyet.
+SRC = []
+for _s in re.findall(r'<script[^>]*\bsrc="([^"]+)"', html):
+    _p = os.path.join(ROOT, _s)
+    if '//' not in _s and os.path.isfile(_p):
+        SRC.append((_s, io.open(_p, encoding='utf-8').read()))
+if not any(n == 'data.js' for n, _ in SRC): SRC.insert(0, ('data.js', data))
+units = SRC + [('index.html script[%d]' % i, s) for i, s in enumerate(inline) if s.strip()]
 for name, src in units:
     fn = os.path.join(TMP, re.sub(r'\W+', '_', name) + '.js')
     io.open(fn, 'w', encoding='utf-8').write(src)
@@ -72,7 +80,7 @@ global.window={addEventListener:()=>{},location:{href:''},matchMedia:()=>({match
 global.alert=()=>{}; global.console=console; global.navigator={userAgent:''};
 '''
 rt = os.path.join(TMP, 'runtime.js')
-io.open(rt, 'w', encoding='utf-8').write(mock + '\n' + data + '\n' + '\n'.join(inline))
+io.open(rt, 'w', encoding='utf-8').write(mock + '\n' + '\n'.join(t for _, t in SRC) + '\n' + '\n'.join(inline))
 r = subprocess.run(['node', rt], capture_output=True, text=True, timeout=60)
 if r.returncode != 0: fail.append('[2] RUNTIME: ' + r.stderr.strip()[:500])
 print('[2] Runtime render: %s' % ('FAIL' if r.returncode != 0 else 'OK'))
@@ -261,6 +269,22 @@ if _free and _emp is not None:
     if _de and _df and _de != _df:
         warn.append('[7] spread_emp ghi ngay %s, khac ngay cho tu do %s' % (_de, _df))
 print('[7] Field dan xuat: %d loi' % len([f for f in fail if f.startswith('[7]')]))
+
+# ------------------------------------------------------ [8] SO DU BAO
+# forecasts.js chi duoc ghi them; moi du bao du truong; khoang khong hep hon
+# san lich su (tu ngay hieu_luc). Logic nam o tools/score.js de trinh duyet
+# va CI dung chung mot cach cham.
+if os.path.isfile(os.path.join(ROOT, 'forecasts.js')):
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'score.js'), ROOT, '--check'],
+                       capture_output=True, text=True, timeout=60)
+    for ln in r.stdout.splitlines():
+        if ln.startswith('LOI '): fail.append('[8] ' + ln[4:])
+        elif ln.startswith('WARN '): warn.append('[8] ' + ln[5:])
+    if r.returncode != 0 and not any(f.startswith('[8]') for f in fail):
+        fail.append('[8] tools/score.js loi: ' + (r.stderr.strip() or r.stdout.strip())[:300])
+    print('[8] So du bao: %d loi' % len([f for f in fail if f.startswith('[8]')]))
+else:
+    print('[8] So du bao: khong co forecasts.js, bo qua')
 
 print('\n' + '=' * 60)
 # `fail` giu moi loi tim duoc; `chan` la nhung loi duoc tinh vao ma thoat cua

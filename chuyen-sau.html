@@ -182,6 +182,9 @@ body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-ser
   [NEW] Browser title auto-update từ D.meta
 ════════════════════════════════════════════════════════════════ -->
 <script src="data.js"></script>
+<script src="history.js"></script>
+<script src="forecasts.js"></script>
+<script src="score.js"></script>
 
 <body>
 <div class="hdr">
@@ -354,6 +357,7 @@ body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-ser
   <div class="ctitle">TỔNG QUAN HIỆU SUẤT <span class="theory">AI tự động · Thứ Hai · web_search</span></div>
   <div id="scorecard-overview"></div>
   <div id="scorecard-calibration" style="margin-top:12px"></div>
+  <div id="scoreboard-ledger" style="margin-top:12px"></div>
 </div>
 <div id="scorecard-weeks"></div>
 </div>
@@ -1808,7 +1812,41 @@ function checkAutoTrigger(){
     statusEl.textContent+=` · Auto-review sau ${d} ngày (Thứ Hai)`;
   }
 }
+// ═══ BANG DIEM SO DU BAO — tinh tu forecasts.js + history.js qua score.js, khong co so viet tay ═══
+function renderLedger(){
+  const el=document.getElementById('scoreboard-ledger');
+  if(!el)return;
+  if(typeof FC==='undefined'||typeof SCORE==='undefined'||typeof H==='undefined'){el.innerHTML='<div style="font-size:11px;color:var(--dim2)">Chưa nạp được sổ dự báo (forecasts.js / score.js / history.js).</div>';return;}
+  const r=SCORE.cham(FC,H);
+  const vn=iso=>iso?iso.split('-').reverse().join('/'):'';
+  const so=(x,d)=>x==null?'—':x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const ten={emp:'EMP (mô hình emp)',kb_hormuz:'Brent (khung KB Hormuz)',turn_basis:'O/N 31/12 (hiệu ứng chuyển năm)',cpi_passthrough:'CPI (truyền dẫn giá dầu)'};
+  const nhan=k=>ten[k]||(k.indexOf('field:')===0?k.slice(6)+' (chưa gắn mô hình)':k);
+  const mauU=u=>u==null?'var(--dim2)':u<1?'var(--ok)':'var(--red)';
+  const mauPhu=p=>p==null?'var(--dim2)':(p>=0.7&&p<=0.9)?'var(--ok)':'var(--amber)';
+  const rows=Object.entries(r.nhom).filter(([k,x])=>x.n_khoang>0||x.cho>0||x.thieu>0).filter(([k,x])=>x.n_xs===0).map(([k,x])=>`<tr>
+    <td style="padding:4px 6px">${nhan(k)}</td>
+    <td style="padding:4px 6px;text-align:right">${x.n_khoang}${x.cho?` <span style="color:var(--dim2)">+${x.cho} chờ</span>`:''}${x.thieu?` <span style="color:var(--amber)">+${x.thieu} thiếu số</span>`:''}</td>
+    <td style="padding:4px 6px;text-align:right;color:${mauPhu(x.phu)}">${x.phu==null?'—':so(x.phu*100,0)+'%'}</td>
+    <td style="padding:4px 6px;text-align:right">${so(x.mae,2)}</td>
+    <td style="padding:4px 6px;text-align:right">${so(x.mae_nen,2)}</td>
+    <td style="padding:4px 6px;text-align:right;font-weight:600;color:${mauU(x.u)}">${so(x.u,2)}</td>
+    <td style="padding:4px 6px;text-align:right">${so(x.is_tb,1)}</td>
+    <td style="padding:4px 6px;text-align:right">${x.n_khoang?x.hep+'/'+x.n_khoang:'—'}</td></tr>`).join('');
+  const xs=Object.entries(r.nhom).filter(([k,x])=>x.n_xs>0).map(([k,x])=>`${nhan(k)}: Brier ${so(x.brier_tb,3)} trên ${x.n_xs} dự báo · chuẩn CME cùng thời điểm ${so(x.brier_chuan_tb,3)} (thấp hơn là tốt hơn)`).join('<br>');
+  el.innerHTML=`<div style="background:var(--card2);border-radius:4px;padding:10px 14px;border-left:2px solid var(--blue)">
+  <div style="font-size:11px;color:var(--dim2);letter-spacing:1px;margin-bottom:8px">📒 BẢNG ĐIỂM SỔ DỰ BÁO — tự tính ${vn(r.ngay)} · ${FC.du_bao.length} dự báo, ${r.tong.n_khoang} khoảng đã chấm, ${r.tong.cho} đang chờ</div>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">
+    <tr style="color:var(--dim2);font-size:11px;border-bottom:1px solid var(--border)"><th style="text-align:left;padding:4px 6px">Nhóm</th><th style="text-align:right;padding:4px 6px">Đã chấm</th><th style="text-align:right;padding:4px 6px">Trúng khoảng</th><th style="text-align:right;padding:4px 6px">MAE</th><th style="text-align:right;padding:4px 6px">MAE giữ nguyên</th><th style="text-align:right;padding:4px 6px">U</th><th style="text-align:right;padding:4px 6px">Interval score</th><th style="text-align:right;padding:4px 6px">Hẹp hơn sàn</th></tr>
+    ${rows}
+  </table></div>
+  ${xs?`<div style="font-size:11px;color:var(--dim);margin-top:8px">${xs}</div>`:''}
+  <div style="font-size:11px;color:var(--dim2);margin-top:8px;line-height:1.6">U = MAE của điểm giữa dự báo / MAE của cách giữ nguyên số tại ngày đặt; U dưới 1 là tốt hơn giữ nguyên. Trúng khoảng mục tiêu 70–90% cho khoảng 80%. Interval score (Gneiting–Raftery 2007) cộng độ rộng và phạt phần trượt ra ngoài; cùng biến thì thấp hơn là tốt hơn. Sàn độ rộng áp cho dự báo đặt từ ${vn(FC.meta.hieu_luc)}; các dòng cũ chỉ đếm để tham khảo. Dòng ghi bù dùng kết quả chấm tay lúc đó cho cột Trúng khoảng.</div>
+</div>`;
+}
+
 checkAutoTrigger();
+renderLedger();
 
 // ── TRUMP POLICY TRACKER — da bo 23/11/2026 ──
 // Ly do: ba trong sau field da chet (cnh_usd va gas_price_us deu 'N/A',

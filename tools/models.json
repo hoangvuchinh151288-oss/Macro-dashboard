@@ -46,7 +46,8 @@
       "chieu_dau": "EMP > 0 = cau USD vuot cung chinh thuc; EMP am = suc ep nguoc",
       "nguong": "cang khi |EMP| > 200d; can bang khi < 50d",
       "tan_suat": "CORE",
-      "cham_diem": "so bien dong fx.nhnn_tc 5 phien sau dau hieu EMP"
+      "cham_diem": "so bien dong fx.nhnn_tc 5 phien sau dau hieu EMP",
+      "chuan_so_sanh": "giu_nguyen"
     },
     "gap_ccs": {
       "ten": "Gap CCS - chenh lai suat VND/USD theo ky han",
@@ -76,7 +77,8 @@
       "tham_so": [
         "irp.ls_usd_fed"
       ],
-      "ghi_chu": "Tan suat theo input cham nhat: duong cong 3M/6M chi co quote tuan, du O/N co hang ngay. Muon theo doi O/N hang ngay thi tach mo hinh gap_ccs_on rieng."
+      "ghi_chu": "Tan suat theo input cham nhat: duong cong 3M/6M chi co quote tuan, du O/N co hang ngay. Muon theo doi O/N hang ngay thi tach mo hinh gap_ccs_on rieng.",
+      "chuan_so_sanh": "giu_nguyen"
     },
     "cd_macro": {
       "ten": "C/D Macro - ty le tin dung tren huy dong cap he thong",
@@ -99,7 +101,8 @@
       "chieu_dau": "C/D tang -> ap luc huy dong -> COF len",
       "nguong": "KHONG dong nhat voi LDR phap ly TT22 (85%); C/D macro tren 100% la binh thuong",
       "tan_suat": "MONTHLY",
-      "cham_diem": "so uoc tinh voi so NHNN cong bo quy sau"
+      "cham_diem": "so uoc tinh voi so NHNN cong bo quy sau",
+      "chuan_so_sanh": "giu_nguyen"
     },
     "kb_hormuz": {
       "ten": "Khung kich ban Iran - Hormuz (KB-A/B/C/D)",
@@ -140,7 +143,8 @@
         "hormuz.kbc",
         "hormuz.kbd"
       ],
-      "ghi_chu": "hormuz.tau_ngay va oil.hormuz_tau la hai ban ghi cua cung mot so UKMTO (122 ra / 155 vao, 31/10) voi hai chuoi source khac nhau. Gop ve oil.hormuz_tau ngay 23/11."
+      "ghi_chu": "hormuz.tau_ngay va oil.hormuz_tau la hai ban ghi cua cung mot so UKMTO (122 ra / 155 vao, 31/10) voi hai chuoi source khac nhau. Gop ve oil.hormuz_tau ngay 23/11.",
+      "chuan_so_sanh": "duong_cong_tuong_lai"
     },
     "war_premium": {
       "ten": "Phan bu chien tranh tren gia dau",
@@ -165,7 +169,8 @@
       "tham_so": [
         "ppp_war.base_brent"
       ],
-      "ghi_chu": "Ha tu CORE xuong WEEKLY ngay 26/11 theo dung quy tac 'tan suat = tan suat cong bo cua input cham nhat'. oil.brent lay tu chuoi gia GIAO NGAY cua EIA, cong bo tre 2-4 ngay (do 26/11: quan sat moi nhat la 24/11). Co the giu CORE neu doi sang hop dong tuong lai cua CNBC — co hang ngay — nhung do la CONG CU KHAC, lech 2-3% so gia giao ngay va se tao mot buoc nhay gia khong phai bien dong thi truong. Chon giu nguyen chuoi so."
+      "ghi_chu": "Ha tu CORE xuong WEEKLY ngay 26/11 theo dung quy tac 'tan suat = tan suat cong bo cua input cham nhat'. oil.brent lay tu chuoi gia GIAO NGAY cua EIA, cong bo tre 2-4 ngay (do 26/11: quan sat moi nhat la 24/11). Co the giu CORE neu doi sang hop dong tuong lai cua CNBC — co hang ngay — nhung do la CONG CU KHAC, lech 2-3% so gia giao ngay va se tao mot buoc nhay gia khong phai bien dong thi truong. Chon giu nguyen chuoi so.",
+      "chuan_so_sanh": "duong_cong_tuong_lai"
     },
     "cpi_passthrough": {
       "ten": "Truyen dan gia dau va cuoc van tai sang CPI (mo hinh BCT 2 kenh)",
@@ -198,7 +203,8 @@
       "tham_so": [
         "cpi_trans.sensitivity",
         "freight.vs_2025"
-      ]
+      ],
+      "chuan_so_sanh": "mom_cung_ky_nam_truoc"
     },
     "cof_4tang": {
       "ten": "Bon tang lai suat huy dong - cau truc chi phi von",
@@ -228,7 +234,8 @@
       "cham_diem": "so lai suat niem yet thuc te voi du bao dau ky",
       "tham_so": [
         "rates_tt1.tran_ngan_han"
-      ]
+      ],
+      "chuan_so_sanh": "giu_nguyen"
     },
     "nsfr_lcr": {
       "ten": "NSFR / LCR theo TT 50/2026",
@@ -248,7 +255,8 @@
       "chieu_dau": "siet NSFR -> cau von trung dai han -> lai suat tu 6 thang len",
       "nguong": "hieu luc 01/12/2026; co che dang ky tu nguyen theo Dieu 13",
       "tan_suat": "QUARTERLY",
-      "cham_diem": "so du bao dich chuyen duong cong huy dong voi thuc te sau 01/12"
+      "cham_diem": "so du bao dich chuyen duong cong huy dong voi thuc te sau 01/12",
+      "chuan_so_sanh": "khong_ap_dung"
     },
     "signal_a": {
       "ten": "Signal A1/A2/A3 - dieu kien noi chinh sach",
@@ -280,7 +288,8 @@
       "cham_diem": "so trang thai tin hieu voi hanh dong thuc te cua NHNN trong 30 ngay",
       "tham_so": [
         "cpi.muc_tieu"
-      ]
+      ],
+      "chuan_so_sanh": "giu_nguyen"
     },
     "irp_covered": {
       "ten": "Interest Rate Parity co bao hiem",
@@ -303,7 +312,8 @@
       "cham_diem": "so gia swap du bao voi gia NHNN chao phien ke tiep",
       "tham_so": [
         "irp.ls_usd_fed"
-      ]
+      ],
+      "chuan_so_sanh": "giu_nguyen"
     },
     "hqla_transform": {
       "ten": "HQLA transformation - swap va OMO cung ho",
@@ -335,7 +345,8 @@
       "tham_so": [
         "omo.ls_omo"
       ],
-      "ghi_chu": "Tan suat theo input cham nhat: omo.trang_thai la so tuan va omo.fx_swap_182d la su kien, du O/N va OMO luu hanh co hang ngay. Dat CORE o ban khai dau la sai quy tac chinh minh dat ra."
+      "ghi_chu": "Tan suat theo input cham nhat: omo.trang_thai la so tuan va omo.fx_swap_182d la su kien, du O/N va OMO luu hanh co hang ngay. Dat CORE o ban khai dau la sai quy tac chinh minh dat ra.",
+      "chuan_so_sanh": "khong_ap_dung"
     },
     "bop_fx": {
       "ten": "Can can thanh toan thay can can thuong mai de du bao ty gia",
@@ -367,7 +378,8 @@
       "cham_diem": "so huong BOP du bao voi so NHNN cong bo quy sau",
       "lich_su": [
         "bop.kieu_hoi_2025"
-      ]
+      ],
+      "chuan_so_sanh": "cung_ky_nam_truoc"
     },
     "kbnn_liquidity": {
       "ten": "Co che ngan quy nha nuoc - tac dong len thanh khoan he thong",
@@ -390,7 +402,8 @@
       "chieu_dau": "chenh thu-chi noi rong -> O/N len",
       "nguong": "dong tren 250k ty = ap luc thay duoc tren duong cong TT2",
       "tan_suat": "MONTHLY",
-      "cham_diem": "so du bao huong O/N voi thuc te thang sau"
+      "cham_diem": "so du bao huong O/N voi thuc te thang sau",
+      "chuan_so_sanh": "giu_nguyen"
     },
     "transmission_tt1": {
       "ten": "Truyen dan tren thi truong lien ngan hang",
@@ -419,7 +432,8 @@
       "cham_diem": "theo quy tac trong transmission.cham_tuan",
       "tham_so": [
         "omo.ls_omo"
-      ]
+      ],
+      "chuan_so_sanh": "giu_nguyen"
     },
     "dong_tien_rong": {
       "ten": "Inside/outside money - dong tien rong vao he thong",
@@ -442,7 +456,8 @@
       "nguong": "tham hut tren 1.000k ty luy ke = can bom bu qua OMO hoac mua ngoai te",
       "tan_suat": "MONTHLY",
       "cham_diem": "so huong du bao thanh khoan voi O/N thang sau",
-      "ghi_chu": "GIOI HAN DU LIEU (chuyen tu field m2.data_limit, bo 23/11): NHNN cong bo M2 va co cau tien gui theo QUY, khong real-time. So chinh thuc gan nhat T3/2026 (dan cu 10.560k + TCKT 6.010k = 16.570k ty). Moi so M2 trong ky hien hanh deu la uoc tinh."
+      "ghi_chu": "GIOI HAN DU LIEU (chuyen tu field m2.data_limit, bo 23/11): NHNN cong bo M2 va co cau tien gui theo QUY, khong real-time. So chinh thuc gan nhat T3/2026 (dan cu 10.560k + TCKT 6.010k = 16.570k ty). Moi so M2 trong ky hien hanh deu la uoc tinh.",
+      "chuan_so_sanh": "giu_nguyen"
     },
     "turn_basis": {
       "ten": "Hieu ung chuyen nam tren duong cong ky han",
@@ -458,7 +473,8 @@
       "chieu_dau": "turn di chuyen vao bac ngan hon khi gan cuoi nam",
       "nguong": "theo doi bac 1M tu 01/12",
       "tan_suat": "WEEKLY",
-      "cham_diem": "chua co quy tac cham - can bo sung"
+      "cham_diem": "chua co quy tac cham - can bo sung",
+      "chuan_so_sanh": "cung_ky_nam_truoc"
     },
     "hieu_ung_nen": {
       "ten": "Hieu ung nen trong so sanh CPI",
@@ -477,7 +493,8 @@
         "cpi.t1_2026",
         "cpi.t2_2026",
         "cpi.bq_2t"
-      ]
+      ],
+      "chuan_so_sanh": "mom_cung_ky_nam_truoc"
     },
     "scorecard": {
       "ten": "Vong phan hoi - cham diem du bao",
@@ -508,7 +525,8 @@
         "oil.goldman_q2",
         "oil.eia_q3_base",
         "fx.uob_q2"
-      ]
+      ],
+      "chuan_so_sanh": "khong_ap_dung"
     },
     "reer": {
       "ten": "Ty gia thuc hieu luc theo ro thuong mai",
@@ -528,7 +546,8 @@
       "nguong": "chua dat - can dung xong moi dat",
       "tan_suat": "MONTHLY",
       "cham_diem": "chua co",
-      "trang_thai": "THIEU NGUON - da hai lan phai dung ty gia song phuong VND/USD thay the va phai tu dinh chinh"
+      "trang_thai": "THIEU NGUON - da hai lan phai dung ty gia song phuong VND/USD thay the va phai tu dinh chinh",
+      "chuan_so_sanh": "giu_nguyen"
     },
     "gold_premium": {
       "ten": "Chenh lech vang SJC so voi gia the gioi quy doi",
@@ -551,7 +570,8 @@
       "nguong": "premium tren 15 trieu dong/luong = cau tru an bat thuong",
       "tan_suat": "CORE",
       "cham_diem": "so huong premium voi huong EMP trong 10 phien",
-      "ghi_chu": "CAN BO SUNG: chua co field luu ket qua premium, hien phai tinh tay"
+      "ghi_chu": "CAN BO SUNG: chua co field luu ket qua premium, hien phai tinh tay",
+      "chuan_so_sanh": "giu_nguyen"
     }
   },
   "da_bo": {
@@ -572,5 +592,14 @@
       "field_lien_quan": []
     }
   },
-  "_quy_tac_tan_suat": "Tan suat cua mo hinh = tan suat cong bo cua input CHAM NHAT trong nhom 'input'. Khong dat theo mong muon cap nhat. Neu mot input nhanh hon han phan con lai, tach thanh mo hinh rieng thay vi ha nguong ca cum."
+  "_quy_tac_tan_suat": "Tan suat cua mo hinh = tan suat cong bo cua input CHAM NHAT trong nhom 'input'. Khong dat theo mong muon cap nhat. Neu mot input nhanh hon han phan con lai, tach thanh mo hinh rieng thay vi ha nguong ca cum.",
+  "_chuan_so_sanh": {
+    "_doc": "Moi mo hinh khai mot chuan so sanh. Du bao chi co gia tri neu tot hon chuan. tools/score.js va score.js tinh U = MAE du bao / MAE chuan.",
+    "giu_nguyen": "So tai ngay dat giu nguyen den ngay dich (truong nen trong forecasts.js). Tinh duoc ngay.",
+    "duong_cong_tuong_lai": "Gia hop dong tuong lai Brent cung ky han tai ngay dat. Chua co chuoi trong history.js; tam dung giu_nguyen.",
+    "mom_cung_ky_nam_truoc": "CPI YoY thang dich = YoY thang truoc + (MoM cung thang nam truoc - MoM thang dich nam truoc) theo hieu ung nen. Chua co chuoi MoM trong history.js; tam dung giu_nguyen.",
+    "cung_ky_nam_truoc": "Gia tri cung ky nam truoc (vd O/N ngay 31/12/2025 cho du bao O/N 31/12/2026). Nhap vao truong chuan_gia_tri cua du bao khi co; neu khong, tam dung giu_nguyen.",
+    "cme_fedwatch": "Xac suat CME FedWatch cung ngay dat, ghi o truong chuan_xs cua du bao Fed (khong co mo hinh Fed rieng trong danh sach).",
+    "khong_ap_dung": "Mo hinh cau truc hoac khung cham diem, khong ra so du bao de so."
+  }
 }
