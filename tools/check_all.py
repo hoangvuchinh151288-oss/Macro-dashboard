@@ -14,7 +14,8 @@ HAI PHA (--pha truoc-commit | sau-commit)
   nhung lop nao duoc tinh vao ma thoat.
     truoc-commit : chi lop 1,2,3,4 (cu phap, runtime, NaN, kieu du lieu)
                    — nhung lop bao ve TRANG DANG CHAY. Chan commit.
-    sau-commit   : chi lop 5,5b,6 (tuoi, nguon CORE, mau thuan cheo)
+    sau-commit   : chi lop 5,5b,6,7 (tuoi, nguon CORE, mau thuan cheo,
+                   field dan xuat khop phep tinh)
                    — chuong bao du lieu cu. Chay SAU commit.
     khong co co  : tinh tat ca, nhu truoc. Dung khi push tay.
 Ly do tach: workflow cu chay fetch -> check_all -> commit. Du lieu cu lam
@@ -34,7 +35,7 @@ if '--pha' in sys.argv:
 if _pha not in (None, 'truoc-commit', 'sau-commit'):
     print('--pha chi nhan: truoc-commit | sau-commit'); sys.exit(2)
 LOP_CHAN = {'truoc-commit': ('[1]', '[2]', '[3]', '[4]'),
-            'sau-commit': ('[5]', '[6]')}.get(_pha)
+            'sau-commit': ('[5]', '[6]', '[7]')}.get(_pha)
 
 ROOT = _args[0] if _args else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IDX = os.path.join(ROOT, 'chuyen-sau.html')   # trang chuyen sau; index.html la trang de doc
@@ -215,6 +216,51 @@ for label, dom, fn, pat in CANON:
                     % (label, dom, fn, canon, sorted(bad)[:6]))
 print('[6] Mau thuan cheo: %d canh bao (%d chi tieu doi chieu)'
       % (len([w for w in warn if w.startswith('[6]')]), len(CANON)))
+
+# --------------------------------------------- [7] FIELD DAN XUAT KHOP PHEP TINH
+# fetch_core.py tinh lai ba field nay moi lan chay (xem derive()). Lop nay bat
+# truong hop sua tay mot input ma quen field dan xuat, hoac sua tay field dan
+# xuat. Truoc 11/12/2026: nhnn_tran tinh tu TC cu, spread_emp lech 5/24 ngay.
+def _upd(dom, fn):
+    dm = re.search(r'\n  ' + dom + r':\s*\{', data)
+    if not dm: return None
+    m = re.search(r'\b' + fn + r':\s*\{[^{}]*?updated:\s*"(\d{2}/\d{2}/\d{4})"', data[dm.start():])
+    return datetime.datetime.strptime(m.group(1), '%d/%m/%Y').date() if m else None
+
+def _num(t):
+    if t is None: return None
+    s = str(t).strip().replace('−', '-')
+    m = re.match(r'([+-]?)\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?', s)
+    if not m: return None
+    v = float(m.group(2).replace('.', '') + ('.' + m.group(3) if m.group(3) else ''))
+    return -v if m.group(1) == '-' else v
+
+_tc, _tran = _num(_field_value('fx', 'nhnn_tc')), _num(_field_value('fx', 'nhnn_tran'))
+if _tc and _tran is not None and round(_tc * 1.05) != _tran:
+    fail.append('[7] fx.nhnn_tran = %s nhung TC %s x 1,05 = %s' % (_tran, _tc, round(_tc * 1.05)))
+_br, _base, _wp = (_num(_field_value('oil', 'brent')), _num(_field_value('ppp_war', 'base_brent')),
+                   _num(_field_value('ppp_war', 'war_premium')))
+if _br and _base and _wp is not None and abs(round(_br - _base, 1) - _wp) > 0.051:
+    fail.append('[7] ppp_war.war_premium = %s nhung Brent %s - base %s = %.1f' % (_wp, _br, _base, _br - _base))
+_free, _vcb, _emp = (_num(_field_value('fx', 'tg_tu_do_ban')), _num(_field_value('fx', 'vcb_ban')),
+                     _num(_field_value('fx', 'spread_emp')))
+_df, _dv, _de = _upd('fx', 'tg_tu_do_ban'), _upd('fx', 'vcb_ban'), _upd('fx', 'spread_emp')
+if _free and _emp is not None:
+    _vcb_ngay = None
+    _hp = os.path.join(ROOT, 'history.js')
+    if os.path.isfile(_hp):
+        for _m in re.finditer(r'\["(\d{4}-\d{2}-\d{2})",(-?[\d.]+),', re.search(
+                r'"vcb_ban": (\[.*\])', io.open(_hp, encoding='utf-8').read()).group(1)):
+            if _df and _m.group(1) == _df.isoformat(): _vcb_ngay = float(_m.group(2))
+    if _vcb_ngay is None and _dv == _df: _vcb_ngay = _vcb
+    if _vcb_ngay is None:
+        warn.append('[7] spread_emp: khong co gia VCB cung ngay cho tu do %s de doi chieu' % _df)
+    elif round(_free - _vcb_ngay) != _emp:
+        fail.append('[7] fx.spread_emp = %s nhung cho tu do %s - VCB %s (%s) = %s'
+                    % (_emp, _free, _vcb_ngay, _df, round(_free - _vcb_ngay)))
+    if _de and _df and _de != _df:
+        warn.append('[7] spread_emp ghi ngay %s, khac ngay cho tu do %s' % (_de, _df))
+print('[7] Field dan xuat: %d loi' % len([f for f in fail if f.startswith('[7]')]))
 
 print('\n' + '=' * 60)
 # `fail` giu moi loi tim duoc; `chan` la nhung loi duoc tinh vao ma thoat cua

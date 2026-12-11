@@ -183,7 +183,7 @@ const TOM_TAT = {
   ],
   cho: "Chưa có trong bảng: kết quả họp Fed 8–9/12 và CPI tháng 11. Giá vàng SJC và giá chợ tự do nhập tay, đang dừng ở 27/11 và 04/12."
 };
-const CPI_THANG = [ /* % so cùng kỳ, Cục Thống kê; nguồn: cpi.t1_2026, cpi.t2_2026, cpi.t3_forecast */
+const CPI_THANG = [ /* % so cùng kỳ, Cục Thống kê; nguồn: cpi.t1_2026, cpi.t2_2026, cpi.moi_nhat */
   ["T1",2.53],["T2",3.0,"xấp xỉ"],["T3",4.65],["T4",5.46],["T5",5.6],["T6",4.69],["T7",4.45],["T8",4.89],["T9",5.08],["T10",5.09]];
 const NGUONG_TUOI = {"fx.vcb_ban":2,"fx.spread_emp":2,"fx.tg_tu_do_ban":2,"fx.nhnn_tc":8,"yield_curve.on":8,"dxy.value":8,"oil.brent":8,"gold.sjc_ban":2,"cpi.bq_2t":35,"bop.du_tru":100,"rates_tt1.tn_lon_6_12t":8,"fed.rate_range":35,"m2.yoy_2025":35};
 
@@ -270,7 +270,7 @@ const INFO=[
  {f:"rates_tt1.tn_lon_6_12t",t:"Lãi suất tiết kiệm 12 tháng, mức cao nhất thị trường",v:fm(num(get("rates_tt1.tn_lon_6_12t.value")),1),u:"%/năm",st:"in",
   m:"Trong tháng 11, 46 ngân hàng giảm lãi suất kỳ hạn từ 6 tháng khoảng 0,5–0,7 điểm % (theo Yuanta, 27/11)."},
  {f:"fed.rate_range",t:"Lãi suất điều hành của Fed (Mỹ)",v:String(get("fed.rate_range.value")),u:"%/năm",st:"in",
-  m:"Fed họp 8–9/12, kết quả chưa có trong bảng. Trước cuộc họp, thị trường (CME, 10/11) đặt 84,7% khả năng tăng thêm 0,25 điểm %."},
+  m:"Fed tăng 0,25 điểm % tại cuộc họp 9/12 (thông cáo FOMC, 12 phiếu thuận, 0 phiếu chống). Trước cuộc họp, thị trường (CME, 10/11) đặt 84,7% khả năng tăng 0,25 điểm %."},
  {f:"m2.yoy_2025",t:"Tín dụng tăng từ đầu năm",v:String(get("m2.yoy_2025.value")).replace(/\s*\(.*$/,"").replace("YTD",""),u:"",st:"in",
   m:"Dư nợ khoảng 21 triệu tỷ đồng. Số do công ty chứng khoán tổng hợp, chưa có số gốc NHNN."}
 ];

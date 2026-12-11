@@ -264,15 +264,19 @@ SOURCES = {
     'fx.vcb_mua':  ([('VCB XML', 'MARKET', lambda: (src_vcb()[0], src_vcb()[2]) if src_vcb()[2] else src_vcb()[0])],              20000, 32000, 0),
     'fx.vcb_ban':  ([('VCB XML', 'MARKET', lambda: (src_vcb()[1], src_vcb()[2]) if src_vcb()[2] else src_vcb()[1])],              20000, 32000, 0),
 
-    # Brent/WTI: GIU NGUYEN chuoi gia giao ngay. FRED truoc day phat hanh lai
-    # chuoi cua EIA, nay FRED timeout tu runner (do 26/11: 60s ca 4 lan) nen
-    # lay thang tu EIA. CNBC la hop dong tuong lai — KHAC cong cu, chi du phong.
+    # Brent/WTI: MOT cong cu duy nhat — gia GIAO NGAY cua EIA (RBRTE/RWTC).
+    # FRED truoc day phat hanh lai chuoi cua EIA, nay FRED timeout tu runner
+    # (do 26/11: 60s ca 4 lan) nen lay thang tu EIA; datasets/oil-prices la ban
+    # phat hanh lai cung chuoi nen van la cung cong cu.
+    # DA BO du phong CNBC @LCO.1/@CL.1 (11/12/2026): do la HOP DONG TUONG LAI,
+    # khac cong cu. Khi EIA tre, field nhay qua lai giua hai cong cu: 90,92
+    # (CNBC, 09/12) roi 101,36 (EIA, quan sat 08/12) — lech 10,44 USD ma khong
+    # phai bien dong thi truong, va war premium, cham diem du bao deu sai theo.
+    # EIA tre thi GIU so cu kem ngay quan sat cu; lop tuoi du lieu se bao.
     'oil.brent':   ([('EIA RBRTE giao ngay', 'PRIMARY', lambda: eia_xls('brent')),
-                     ('datasets/oil-prices', 'DERIVED', lambda: datahub('oil-prices/main/data/brent-daily.csv')),
-                     ('CNBC @LCO.1 [TUONG LAI]', 'MARKET', lambda: cnbc('%40LCO.1'))],  30,  250, 2),
+                     ('datasets/oil-prices', 'DERIVED', lambda: datahub('oil-prices/main/data/brent-daily.csv'))],  30,  250, 2),
     'oil.wti':     ([('EIA RWTC giao ngay', 'PRIMARY', lambda: eia_xls('wti')),
-                     ('datasets/oil-prices', 'DERIVED', lambda: datahub('oil-prices/main/data/wti-daily.csv')),
-                     ('CNBC @CL.1 [TUONG LAI]', 'MARKET', lambda: cnbc('%40CL.1'))],    25,  240, 2),
+                     ('datasets/oil-prices', 'DERIVED', lambda: datahub('oil-prices/main/data/wti-daily.csv'))],    25,  240, 2),
 
     # Vang the gioi giao ngay XAU/USD. CNBC @GC.1 la COMEX tuong lai, du phong.
     'gold.tg_usd': ([('api.gold-api.com XAU giao ngay', 'MARKET', gold_api),
@@ -330,6 +334,136 @@ def write_field(d, dom, fn, newval_str, src, note, tier='MARKET', ngay=None):
     b = re.sub(r'source:\s*"(?:[^"\\]|\\.)*"', 'source: "[%s] auto %s"' % (tier, src), b, count=1)
     b = re.sub(r'note:\s*"(?:[^"\\]|\\.)*"', 'note: "' + note.replace('"', "'") + '"', b, count=1)
     return d[:b0] + blk[:b1] + b + blk[e1:] + d[e0:]
+
+
+# ------------------------------------------------------ FIELD DAN XUAT
+# Ba field duoi day la PHEP TINH tu field khac, truoc 11/12/2026 deu go tay
+# nen hay lech voi input: fx.nhnn_tran con tinh tu TC 25.656 (18/11) khi TC da
+# la 25.700; spread_emp luu khac hieu so tinh lai o 5/24 ngay (20-110d);
+# war_premium dung o 19,2 (18/11). Tu nay tinh lai moi lan chay.
+# Phan dien giai tay trong note duoc GIU, dat sau dau ' || Dien giai tay'.
+def field_updated(d, dom, fn):
+    loc = field_block(d, dom, fn)
+    if not loc: return None
+    b0, e0, b1, e1, blk = loc
+    m = re.search(r'updated:\s*"(\d{2}/\d{2}/\d{4})"', blk[b1:e1])
+    return datetime.datetime.strptime(m.group(1), '%d/%m/%Y').date() if m else None
+
+
+def load_history():
+    """history.js -> {khoa: [[ngay ISO, gia tri, nguon], ...]}."""
+    hp = os.path.join(ROOT, 'history.js')
+    if not os.path.isfile(hp): return {}
+    t = io.open(hp, encoding='utf-8').read()
+    return {m.group(1): json.loads(m.group(2))
+            for m in re.finditer(r'^  "(\w+)": (\[.*\])', t, re.M)}
+
+
+def signed_number(d, dom, fn):
+    """Nhu current_number nhung giu dau am ('-160' -> -160)."""
+    v = current_number(d, dom, fn)
+    loc = field_block(d, dom, fn)
+    if v is None or not loc: return v
+    b0, e0, b1, e1, blk = loc
+    vm = re.search(r'value:\s*"?\s*([-\u2212])', blk[b1:e1])
+    return -v if vm else v
+
+
+def vn_int(x):
+    """26985 -> '26.985'"""
+    return '{:,}'.format(int(x)).replace(',', '.')
+
+
+def write_derived(d, dom, fn, txt, ngay, src, auto_note, so=False):
+    loc = field_block(d, dom, fn)
+    if not loc: raise KeyError(dom + '.' + fn)
+    b0, e0, b1, e1, blk = loc
+    b = blk[b1:e1]
+    um = re.search(r'updated:\s*"([^"]*)"', b)
+    nm = re.search(r'note:\s*"((?:[^"\\]|\\.)*)"', b)
+    n0 = nm.group(1) if nm else ''
+    if ' || Dien giai tay' in n0:
+        tay = ' || Dien giai tay' + n0.split(' || Dien giai tay', 1)[1]
+    elif n0:
+        tay = (' || Dien giai tay (viet ngay %s, co the con nhac so cu): '
+               % (um.group(1) if um else '?')) + n0
+    else:
+        tay = ''
+    gia = txt if so else '"' + txt + '"'
+    b = re.sub(r'value:\s*("(?:[^"\\]|\\.)*"|-?[\d.]+)', 'value: ' + gia, b, count=1)
+    b = re.sub(r'updated:\s*"[^"]*"', 'updated: "' + ngay + '"', b, count=1)
+    b = re.sub(r'source:\s*"(?:[^"\\]|\\.)*"', 'source: "[DERIVED] auto ' + src.replace('"', "'") + '"', b, count=1)
+    nm = re.search(r'note:\s*"((?:[^"\\]|\\.)*)"', b)   # tim lai: cac phep thay o tren da doi vi tri
+    if nm:
+        moi = (auto_note + tay).replace('\\', '').replace('"', "'")
+        b = b[:nm.start(1)] + moi + b[nm.end(1):]
+    return d[:b0] + blk[:b1] + b + blk[e1:] + d[e0:]
+
+
+def derive(d):
+    rep = report.setdefault('derived', {})
+    H = load_history()
+    ddmm = lambda x: x.strftime('%d/%m/%Y')
+
+    # 1. Tran bien do = TC x 1,05 (bien do +-5%), lam tron dong.
+    tc, dtc = current_number(d, 'fx', 'nhnn_tc'), field_updated(d, 'fx', 'nhnn_tc')
+    if tc and dtc and 20000 < tc < 35000:
+        v = int(round(tc * 1.05))
+        old, dold = current_number(d, 'fx', 'nhnn_tran'), field_updated(d, 'fx', 'nhnn_tran')
+        if old != v or dold != dtc:
+            d = write_derived(d, 'fx', 'nhnn_tran', str(v), ddmm(dtc),
+                              'TC %s (%s) x 1,05' % (vn_int(tc), dtc.strftime('%d/%m')),
+                              'TU DONG tinh: tran = TC %s x 1,05 = %s, theo ngay TC %s.'
+                              % (vn_int(tc), vn_int(v), ddmm(dtc)), so=True)
+            rep['fx.nhnn_tran'] = {'old': old, 'new': v}
+    else:
+        rep['fx.nhnn_tran'] = 'BO QUA: khong doc duoc TC'
+
+    # 2. Chenh lech cho tu do = cho tu do ban - VCB ban, HAI VE CUNG NGAY.
+    # VCB lay tu history.js tai ngay cua gia cho tu do; chap nhan lech toi da
+    # 1 ngay. Khong co cap nao du gan thi KHONG tinh, giu so cu.
+    free, dfree = current_number(d, 'fx', 'tg_tu_do_ban'), field_updated(d, 'fx', 'tg_tu_do_ban')
+    vcb, dv = None, None
+    if free and dfree:
+        cands = []
+        for ng, gt, _ in H.get('vcb_ban', []):
+            dd = datetime.date.fromisoformat(ng)
+            if abs((dd - dfree).days) <= 1 and isinstance(gt, (int, float)):
+                cands.append((abs((dd - dfree).days), dd, gt))
+        dvcb = field_updated(d, 'fx', 'vcb_ban')
+        if dvcb and abs((dvcb - dfree).days) <= 1:
+            cands.append((abs((dvcb - dfree).days), dvcb, current_number(d, 'fx', 'vcb_ban')))
+        if cands:
+            _, dv, vcb = sorted(cands, key=lambda c: (c[0], c[1]))[0]
+    if free and vcb:
+        v = int(round(free - vcb))
+        old, dold = signed_number(d, 'fx', 'spread_emp'), field_updated(d, 'fx', 'spread_emp')
+        if old != v or dold != dfree:
+            d = write_derived(d, 'fx', 'spread_emp', str(v), ddmm(dfree),
+                              'cho tu do ban %s (%s) - VCB ban %s (%s)' % (
+                                  vn_int(free), dfree.strftime('%d/%m'), vn_int(vcb), dv.strftime('%d/%m')),
+                              'TU DONG tinh: %s - %s = %+d d, hai ve lech %d ngay.' % (
+                                  vn_int(free), vn_int(vcb), v, abs((dv - dfree).days)))
+            rep['fx.spread_emp'] = {'old': old, 'new': v, 'ngay_cho_tu_do': str(dfree), 'ngay_vcb': str(dv)}
+    else:
+        rep['fx.spread_emp'] = ('BO QUA: khong co gia VCB trong vong 1 ngay quanh ngay cho tu do %s '
+                                '— giu so cu' % dfree)
+
+    # 3. War premium = Brent giao ngay - base_brent.
+    br, dbr = current_number(d, 'oil', 'brent'), field_updated(d, 'oil', 'brent')
+    base = current_number(d, 'ppp_war', 'base_brent')
+    if br and dbr and base:
+        v = round(br - base, 1)
+        old, dold = current_number(d, 'ppp_war', 'war_premium'), field_updated(d, 'ppp_war', 'war_premium')
+        if old is None or abs(old - v) > 1e-9 or dold != dbr:
+            d = write_derived(d, 'ppp_war', 'war_premium', vn(v, 1), ddmm(dbr),
+                              'Brent %s (%s) - base_brent %s' % (vn(br, 2), dbr.strftime('%d/%m'), vn(base, 0)),
+                              'TU DONG tinh: Brent giao ngay %s (%s) - base_brent %s = %s USD.'
+                              % (vn(br, 2), ddmm(dbr), vn(base, 0), vn(v, 1)))
+            rep['ppp_war.war_premium'] = {'old': old, 'new': v}
+    else:
+        rep['ppp_war.war_premium'] = 'BO QUA: thieu Brent hoac base_brent'
+    return d
 
 
 def main():
@@ -395,6 +529,9 @@ def main():
                               'ngay_quan_sat': ngay or DSTR,
                               'ngay_tu': 'nguon' if ngay else 'ngay chay (nguon khong cho ngay)'}
         report['written'].append(path)
+
+    # Field dan xuat tinh SAU khi da ghi input, de dung so moi nhat.
+    d = derive(d)
 
     # meta.date = lan cuoi CO du lieu moi. Chi nhay khi thuc su ghi duoc field,
     # khong nhay o nhung lan chay ma moi nguon deu hong — neu khong thi no chi

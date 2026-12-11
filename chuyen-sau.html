@@ -397,7 +397,7 @@ const ASSUMPTIONS = [
   { id: 'cpi_ha', gt: 'CPI ha nhiet ve duoi muc tieu 4,5%',
     duBaoPhuThuoc: 'Du bao TT1 co the giam Q1/2027 · gia dinh NHNN co du dia noi long',
     nguongVo: 'CPI thang > 4,7% YoY',
-    kiemTra: 'field cpi.t3_forecast — cong bo ngay 3 hang thang',
+    kiemTra: 'field cpi.moi_nhat — cong bo ngay 3 hang thang',
     trangThai: 'VO', mocKiemChung: 'hang thang',
     hienTai: '⚠️⚠️ VO SAU NHAT TU TRUOC DEN NAY: CPI T9 = 5,08% YoY (+0,62% MoM) — VUOT MOC 5%, vuot nguong vo (4,7%) 0,38dpt · BQ 9T 4,52% DA VUOT muc tieu ca nam 4,5% · Lam phat co ban BQ 9T 4,26% · Nhom giao thong +11,67% (cao nhat 11 nhom) · ⭐ XAC NHAN CO CHE: xang E10 tang 16,6% trong 4 tuan (24.239d ngay 10/9 → 28.254d ngay 8/10) → ky dieu hanh 15/10 du bao GIAM la co hoi ha nhiet dau tien · HE QUA: gia dinh "NHNN co du dia noi long" DA SUP, khong con la rui ro ma la thuc te' },
   { id: 'room_con', gt: 'Room tin dung CHUA bi xoa bo',
@@ -490,7 +490,7 @@ document.getElementById('kpi-strip').innerHTML=(()=>{
   <div class="kpi"><div class="kpi-lbl">LS HĐV thực tế 6-12T</div><div class="kpi-val r">8–9%</div><div class="kpi-sub">Thỏa thuận T7 · niêm yết 7-7,8% · NHNN avg 6,01% (blended)</div></div>
   <div class="kpi"><div class="kpi-lbl">KB Dominant</div><div class="kpi-val r">KB-D 50%</div><div class="kpi-sub">Escalation · Brent Q3 $80-95</div></div>
   <div class="kpi"><div class="kpi-lbl">Hormuz</div><div class="kpi-val r">${hormuzStatus}</div><div class="kpi-sub">until further notice · 3 tàu bị tấn công</div></div>
-  <div class="kpi"><div class="kpi-lbl">Fed Rate</div><div class="kpi-val b">${v(D.fed.rate_range)}%</div><div class="kpi-sub">Dot plot 3.8% · US10Y 4,59% · CPI Mỹ 14/7</div></div>`;
+  <div class="kpi"><div class="kpi-lbl">Fed Rate</div><div class="kpi-val b">${v(D.fed.rate_range)}%</div><div class="kpi-sub">cập nhật ${u(D.fed.rate_range)}</div></div>`;
 })();
 
 // I. FX
@@ -1000,7 +1000,7 @@ document.getElementById('panel-tt1').innerHTML=`
   <div style="margin-top:8px;padding:9px 12px;background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2);border-left:3px solid var(--yellow);border-radius:3px;font-size:13px;line-height:1.85">
     <strong style="color:var(--yellow)">📐 LÃI SUẤT THỰC r = LS_TT1 − CPI_forecast</strong><br>
     <span style="color:var(--dim2)">
-    LS TT1 Big4: <strong style="color:var(--red)">${v(D.rates_tt1.big4_6_12t)}%</strong> · CPI T3/2026: <strong style="color:var(--yellow)">${v(D.cpi.t3_forecast)}</strong><br>
+    LS TT1 Big4: <strong style="color:var(--red)">${v(D.rates_tt1.big4_6_12t)}%</strong> · CPI mới nhất: <strong style="color:var(--yellow)">${v(D.cpi.moi_nhat)}</strong><br>
     → <strong>Lãi suất thực ≈ ${v(D.rates_tt1.real_rate)}</strong> · ${n(D.rates_tt1.real_rate)}<br>
     <em>→ Khi CPI tăng nhanh hơn LS → dòng tiền chạy sang Vàng & USD → EMP spread tăng</em>
     </span>
@@ -1025,7 +1025,7 @@ document.getElementById('panel-cpi').innerHTML=`
     ${mbox('CPI T1/2026',fmt(v(D.cpi.t1_2026),2)+'%','YoY','y')}
     ${mbox('CPI T2–T5/2026 (lịch sử)',v(D.cpi.t2_2026),'YoY thực tế','y')}
     ${mbox(`BQ ${u(D.cpi.bq_2t)}`,v(D.cpi.bq_2t)+'%','Bình quân lũy kế · CHÍNH THỨC','y')}
-    ${mbox(`CPI mới nhất (${u(D.cpi.t3_forecast)})`,v(D.cpi.t3_forecast),'Số công bố gần nhất','r')}
+    ${mbox(`CPI mới nhất (${u(D.cpi.moi_nhat)})`,v(D.cpi.moi_nhat),'Số công bố gần nhất','r')}
     ${mbox('Mục tiêu 2026',fmt(v(D.cpi.muc_tieu),1)+'%/năm',n(D.cpi.muc_tieu),'r')}
   </div>
   ${drow('Core CPI (kênh cầu kéo)', short(v(D.cpi.core_cpi)), 'r', n(D.cpi.core_cpi).substring(0,80), u(D.cpi.core_cpi))}
@@ -1341,7 +1341,13 @@ document.getElementById('panel-tax').innerHTML=(()=>{
       <div class="mono" style="font-size:11px;color:var(--dim);margin-top:3px">${r.updated}</div>
     </div>`;
   }).join('');
-  document.getElementById('panel-risk').innerHTML=`
+  // Ma tran cham tay. Khi lan cham moi nhat qua 30 ngay thi hien canh bao
+  // de diem so khong bi doc nhu danh gia hien tai (tat ca dang ghi 21/04/2026).
+  const _ngay=s=>{const m=String(s||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?new Date(+m[3],m[2]-1,+m[1]):null;};
+  const _moi=sorted.map(r=>_ngay(r.updated)).filter(Boolean).sort((x,y)=>y-x)[0];
+  const _tuoi=_moi?Math.floor((Date.now()-_moi)/864e5):null;
+  const _cu=_tuoi!=null&&_tuoi>30?`<div class="co co-r" style="margin-bottom:8px"><strong>⚠ Ma trận chấm lần cuối ${_moi.toLocaleDateString('vi-VN')}, cách đây ${_tuoi} ngày.</strong> Điểm số dưới đây là đánh giá tại thời điểm đó, chưa chấm lại.</div>`:'';
+  document.getElementById('panel-risk').innerHTML=`${_cu}
     <div class="co co-g" style="margin-bottom:10px">
       <strong>Score TB: ${tot.toFixed(1)}/10</strong>
       · ${sorted.filter(r=>r.score>=7).length} CAO+ (≥7)
@@ -1360,7 +1366,7 @@ document.getElementById('panel-tax').innerHTML=(()=>{
 document.getElementById('panel-fed').innerHTML=`
   <div style="margin-bottom:10px;padding:8px 12px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-left:3px solid var(--red);border-radius:3px"><strong style="color:var(--red)">⭐ DRIVER VĨ MÔ CHÍNH (từ 18/6/2026):</strong> <span style="color:var(--dim2)">Sau khi xung đột Iran về cơ bản kết thúc (deal ký 19/6), Fed/FOMC dot plot trở thành biến số quan trọng nhất ảnh hưởng Gap CCS VND/USD và TT1. Theo dõi sát mỗi kỳ họp.</span></div>
   <div class="g3" style="gap:6px;margin-bottom:10px">
-    ${mbox('Fed Rate',v(D.fed.rate_range)+'%','HOLD · '+u(D.fed.rate_range),'b')}
+    ${mbox('Fed Rate',v(D.fed.rate_range)+'%','cập nhật '+u(D.fed.rate_range),'b')}
     ${mbox('FOMC tiếp',v(D.fed.meeting_now),v(D.fed.prob_hold)+'% HOLD','y')}
     ${mbox('Next cut',v(D.fed.next_cut),n(D.fed.next_cut),'g')}
   </div>
@@ -1418,8 +1424,8 @@ document.getElementById('panel-signals').innerHTML=`
     ${mbox('Dự báo LS Q2',v(D.signals.q2_du_bao_ls),n(D.signals.q2_du_bao_ls),'y')}
   </div>
   <div class="co co-y"><strong>Dự báo CPI Q2:</strong> ${v(D.signals.q2_du_bao_cpi)}</div>
-  <div class="co co-b" style="margin-top:8px"><strong>📊 ĐỘ CHÍNH XÁC THEO KHUNG LÝ THUYẾT:</strong> ${v(D.signals.khung_scorecard)}</div>
-  <div style="color:var(--dim2);font-size:10px;margin-top:6px;line-height:1.65">${n(D.signals.khung_scorecard)}</div>
+  <div class="co co-b" style="margin-top:8px"><strong>📊 ĐỘ CHÍNH XÁC (tính từ bảng chấm điểm):</strong> ${(()=>{const o=calcOverall(D.scorecard.weeks);return `${o.total_hits}/${o.total_forecasts} = ${o.accuracy_pct}% · ${o.pending} dự báo chưa chấm`;})()}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-top:6px;line-height:1.65">Phân tích theo khung lý thuyết, viết tay ngày ${u(D.signals.khung_scorecard)}: ${v(D.signals.khung_scorecard)} · ${n(D.signals.khung_scorecard)}</div>
   <div class="co co-r" style="margin-top:8px"><strong>⭐ DỰ BÁO Q4/2026 – Q1/2027 (đặt 31/8):</strong> ${v(D.signals.q4_q1_forecast)}</div>
   <div style="color:var(--dim2);font-size:10px;margin-top:6px;line-height:1.65">${n(D.signals.q4_q1_forecast)}</div>`;
 
@@ -1594,8 +1600,14 @@ function loadReviews(){
 }
 
 function calcOverall(weeks){
-  const h=weeks.reduce((s,w)=>s+(w.score||0),0);
-  const t=weeks.reduce((s,w)=>s+(w.total||0),0);
+  // MOT con so do chinh xac, dem thang tu tung du bao da cham (hit true/false).
+  // Truoc 11/12/2026 trang co ba so khac nhau: scorecard.overall viet tay 18/18
+  // = 100% (3 tuan dau), signals.khung_scorecard 43/82 = 52,4%, va tong w.score
+  // /w.total 61/169 (w.total dem ca du bao chua cham). Du bao hit=null khong tinh.
+  const _all = weeks.flatMap(w=>(w&&w.forecasts)||[]);
+  const h=_all.filter(f=>f&&f.hit===true).length;
+  const t=_all.filter(f=>f&&(f.hit===true||f.hit===false)).length;
+  const _cho=_all.length-t;
 
   // Confidence-weighted accuracy
   const allForecasts = weeks.flatMap(w=>w.forecasts||[]).filter(f=>f.hit!=null);
@@ -1621,7 +1633,8 @@ function calcOverall(weeks){
     weighted_pct:wPct, hc_pct:hcPct, cat_stats:catStats,
     weeks_tracked:weeks.length,
     next_review:'Thứ Hai tuần tới',
-    note:weeks.length<4?`Cần thêm ${4-weeks.length} tuần nữa`:`Dữ liệu ${weeks.length} tuần`,
+    pending:_cho,
+    note:`${t} dự báo đã chấm trên ${_all.length} dự báo, ${weeks.length} tuần · ${_cho} dự báo chưa chấm không tính vào tỷ lệ`,
     caveat:'Một số dự báo có tính directional (chiều hướng đúng) không phải chính xác tuyệt đối'};
 }
 
@@ -1657,7 +1670,7 @@ async function runAutoReview(isAuto=false){
 function renderScorecard(weeksFromStorage){
   const sc=D.scorecard;
   const weeks=weeksFromStorage&&weeksFromStorage.length>0?weeksFromStorage:sc.weeks;
-  const ov=weeksFromStorage?calcOverall(weeksFromStorage):sc.overall;
+  const ov=calcOverall(weeks);   // luon tinh tu du lieu cham, khong dung so viet tay
   const pctColor=ov.accuracy_pct>=80?'var(--ok)':ov.accuracy_pct>=60?'var(--amber)':'var(--red)';
   const wColor=ov.weighted_pct>=80?'var(--ok)':ov.weighted_pct>=60?'var(--amber)':'var(--red)';
   const cats=['FX','OIL','IRAN','RATES','VN'];
@@ -1844,7 +1857,7 @@ const TIER_MAP = {
   },
   WEEKLY: {  // nguong 8 ngay — chu ky tuan
     days: 8,
-    fields: ['cpi.t3_forecast','dxy.value','fed.prob_hold','fx.nhnn_san','fx.nhnn_tc','fx.nhnn_tran','fx.tg_tu_do_mua','fx.vcb_mua',
+    fields: ['cpi.moi_nhat','dxy.value','fed.prob_hold','fx.nhnn_san','fx.nhnn_tc','fx.nhnn_tran','fx.tg_tu_do_mua','fx.vcb_mua',
              'hormuz.kb_now','irp.du_bao_irp','irp.gap_tt1','irp.gap_vnd_usd','irp.thuc_te','oil.brent','oil.price_path_kba',
              'oil.price_path_kbb','oil.price_path_kbc','oil.price_path_kbd','omo.bom_du_test','omo.fx_swap_182d','omo.gap_swap_mkt',
              'omo.luu_hanh_moi','omo.mua_spot_25500','omo.trang_thai','ppp_war.fair_brent','ppp_war.war_premium','rates_tt1.big4_6_12t',
@@ -1879,7 +1892,7 @@ const TIER_MAP = {
 const FREQ_MAP = {
   daily: ['nhnn_tc','vcb_mua','vcb_ban','vcb_tienmat','nhnn_tran','tg_tu_do_mua','tg_tu_do_ban','spread_emp','brent','wti','tg_usd','dxy_index','sjc_mua','sjc_ban','net_signal','tuan_nay'],
   weekly: ['carry_tpcp_cof','npl_rate_spread','tt2_on','omo_net','fed_signal','war_premium','trang_thai','nhan_xet','iran_policy','tau_ngay','freight_index','kba','kbb','kbc','kbd','a1','a2','a3','b1','b2','b3','forecast_mua','forecast_ban','du_bao_irp','irp_forward','risk_premium','gap_ccs'],
-  weekly_extra_placeholder: [], monthly: ['pledgeability_test','obligability_ratio','liquidity_paradox','leakage_3van','paradox_implication','t3_forecast','tin_dung','yoy_2025','abs_2025','cpi_yoy','core_cpi','dan_cu','tckt','cash_m2','xang_ron95','xang_e5ron92','booxd_status','ky_tiep','ca_4m','fdi_5m','kieu_hoi_2025','du_tru','nhap_sieu'],
+  weekly_extra_placeholder: [], monthly: ['pledgeability_test','obligability_ratio','liquidity_paradox','leakage_3van','paradox_implication','moi_nhat','tin_dung','yoy_2025','abs_2025','cpi_yoy','core_cpi','dan_cu','tckt','cash_m2','xang_ron95','xang_e5ron92','booxd_status','ky_tiep','ca_4m','fdi_5m','kieu_hoi_2025','du_tru','nhap_sieu'],
   event: ['fomc','dot_plot','ky_t3','tb33nh','uob_q2','goldman_q1','goldman_q2'],
   static: ['co_che','multiplier','data_limit','tpcp','luat_thue','v34_changes','v35_changes','v311_changes','v312_changes','v313_changes','v314_changes','v315_changes','v316_changes','v317_changes','v318_changes','v320_changes','v321_changes']
 };

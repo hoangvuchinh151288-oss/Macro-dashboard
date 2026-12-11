@@ -184,7 +184,7 @@
         "cpi_trans.brent_avg_t3"
       ],
       "output": [
-        "cpi.t3_forecast",
+        "cpi.moi_nhat",
         "cpi_trans.cpi_impact_t5",
         "freight.cpi_impact"
       ],
@@ -255,7 +255,7 @@
       "nhom": "dung_thuong",
       "cong_thuc": "A1: CPI duoi 4% hai thang. A2: Fed khong tang VA DXY duoi 103 VA EMP on. A3: O/N duoi 6% qua hai tuan. Can dat tu hai tren ba.",
       "input": [
-        "cpi.t3_forecast",
+        "cpi.moi_nhat",
         "fed.prob_hold",
         "dxy.value",
         "fx.spread_emp",
@@ -467,7 +467,7 @@
       "input": [],
       "input_phu": [],
       "output": [
-        "cpi.t3_forecast"
+        "cpi.moi_nhat"
       ],
       "chieu_dau": "nen thap -> YoY phong len du MoM khong doi",
       "nguong": "khong co nguong - la hieu chinh doc so",
