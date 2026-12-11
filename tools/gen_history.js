@@ -3,7 +3,7 @@
 // Chi them diem khi ngay cap nhat moi hon diem cuoi; cung ngay thi ghi de gia tri.
 const fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'..');
-const F={vcb_ban:['fx','vcb_ban'],nhnn_tc:['fx','nhnn_tc'],tudo_ban:['fx','tg_tu_do_ban'],emp:['fx','spread_emp'],dxy:['dxy','value'],brent:['oil','brent'],gold:['gold','tg_usd'],on:['yield_curve','on']};
+const F={vcb_ban:['fx','vcb_ban'],nhnn_tc:['fx','nhnn_tc'],tudo_ban:['fx','tg_tu_do_ban'],emp:['fx','spread_emp'],dxy:['dxy','value'],brent:['oil','brent'],gold:['gold','tg_usd'],on:['yield_curve','on'],ap_luc:['fx','ap_luc_tong_hop']};
 function num(v){ if(typeof v==='number')return v; const s=String(v).trim();
   if(/den|đến|~|≈|\[|CAN|CẦN|uoc|ước/i.test(s))return null;
   const m=s.match(/^([+\-−]?)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?/); if(!m)return null;

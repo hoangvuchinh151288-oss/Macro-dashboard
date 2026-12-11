@@ -23,9 +23,64 @@
     "HISTORICAL": "lac_hau"
   },
   "models": {
+    "ap_luc_ty_gia": {
+      "ten": "Chi so ap luc ty gia tong hop (0-100)",
+      "nhom": "truc_chinh",
+      "cong_thuc": "tools/mohinh.py ap_luc(): binh quan diem cac thanh phan co so (can it nhat 2). fetch_core.py ghi hang ngay, check_all.py [7] tinh lai.",
+      "input": [
+        "fx.vcb_ban",
+        "fx.nhnn_tc",
+        "fx.tg_tu_do_ban"
+      ],
+      "input_phu": [
+        "fx.nhnn_tran"
+      ],
+      "output": [
+        "fx.ap_luc_tong_hop"
+      ],
+      "doi_chieu": [
+        "fx.spread_emp"
+      ],
+      "thanh_phan": {
+        "_doc": "Nguong diem do nguoi lap mo hinh chon 11/12/2026, khong uoc luong tu du lieu. Sua o day phai sua hang so dau tools/mohinh.py.",
+        "room_tran": {
+          "cong_thuc": "(tran - VCB ban) / tran, tran = TC x 1,05",
+          "diem_0": ">= 2,0%",
+          "diem_100": "<= 0,5%"
+        },
+        "dtc_28n": {
+          "cong_thuc": "% thay doi TC so diem history.js gan nhat truoc 28 ngay",
+          "diem_0": "-0,5%",
+          "diem_100": "+0,5%"
+        },
+        "spread": {
+          "cong_thuc": "cho tu do ban - VCB ban",
+          "diem_0": "-200d",
+          "diem_100": "+200d"
+        },
+        "swap_points": {
+          "trang_thai": "LOAI: omo.gap_swap_mkt la bao gia desk 14/11, khong co nguon cong khai cap nhat"
+        }
+      },
+      "chieu_dau": "chi so len = ap luc mat gia VND tang",
+      "nguong": "< 35 thap · 35-65 trung tinh · > 65 cao",
+      "tan_suat": "CORE",
+      "cham_diem": "chieu VCB ban sau 5 diem history.js: chi so > 65 -> du bao tang >= 0,1%; con lai -> du bao khong tang. So voi buoc ngau nhien (luon du bao khong doi).",
+      "chuan_so_sanh": "giu_nguyen",
+      "kiem_tra_trong_mau": {
+        "ngay": "11/12/2026",
+        "lenh": "python3 tools/mohinh.py --backtest",
+        "n": 102,
+        "trung": 48,
+        "trung_giu_nguyen": 69,
+        "ket_luan": "THUA giu nguyen (47% so 68%). Khi VCB sat tran, chi so cao nhung VCB bi tran chan nen khong tang them. Thu muc tieu khac (TC 20 ngay): 42/92 so 40/92, ngang nhau, va muc tieu nay chon SAU khi xem ket qua nen khong dung.",
+        "he_qua": "Dung lam chi bao TRANG THAI. Khong dat du bao chieu ty gia tu chi so nay cho den khi co 20 lan cham ngoai mau thang chuan (scorecard.quy_tac_chon_loc)."
+      },
+      "ghi_chu": "Them 11/12/2026 thay emp lam truc chinh ty gia. Chua phai chi so EMP hoc thuat (Girton-Roper) vi thieu du tru ngoai hoi hang thang."
+    },
     "emp": {
       "ten": "Chenh lech thi truong tu do (cho tu do ban - VCB ban)",
-      "nhom": "truc_chinh",
+      "nhom": "dung_thuong",
       "cong_thuc": "fx.tg_tu_do_ban - fx.vcb_ban",
       "input": [
         "fx.tg_tu_do_ban",
@@ -48,7 +103,7 @@
       "tan_suat": "CORE",
       "cham_diem": "so bien dong fx.nhnn_tc 5 phien sau dau hieu EMP",
       "chuan_so_sanh": "giu_nguyen",
-      "ghi_chu": "[GD3 11/12] Doi ten tu \"Exchange Market Pressure\". Day la chenh gia, khong phai chi so EMP hoc thuat (Girton-Roper 1977: % thay doi ty gia + % thay doi du tru ngoai hoi). Chua dung chi so hoc thuat vi NHNN khong cong bo du tru ngoai hoi hang thang. Giu id emp va field fx.spread_emp de khong vo forecasts.js va history.js."
+      "ghi_chu": "[GD3 11/12] Doi ten tu \"Exchange Market Pressure\". Day la chenh gia, khong phai chi so EMP hoc thuat (Girton-Roper 1977: % thay doi ty gia + % thay doi du tru ngoai hoi). Chua dung chi so hoc thuat vi NHNN khong cong bo du tru ngoai hoi hang thang. Giu id emp va field fx.spread_emp de khong vo forecasts.js va history.js. [Kiem dinh 11/12] Ha xuong dung_thuong. Truc chinh ty gia la ap_luc_ty_gia; chenh lech nay la mot trong ba thanh phan cua no. Giu id emp vi 11 dong forecasts.js."
     },
     "gap_ccs": {
       "ten": "Gap CCS - chenh lai suat lien ngan hang VND/USD cung ky han",
@@ -194,18 +249,20 @@
         "oil.spread_futures"
       ],
       "output": [
-        "ppp_war.war_premium",
-        "ppp_war.fair_brent"
+        "ppp_war.war_premium"
       ],
       "chieu_dau": "premium thu hep -> thi truong chiet khau rui ro dia chinh tri",
       "nguong": "Khong khai nguong premium rieng. Vung kich ban doc tu kb_hormuz.phan_vung_brent theo quy cua ngay quan sat: Q4/2026 KB-D khi Brent >= 111 (premium >= 38 voi base 73), KB-C 99-111; Q1/2027 KB-D khi Brent >= 106,5 (premium >= 33,5). index.html doc phan vung qua hang KB_VUNG, tools/check_all.py [9] bao loi neu lech models.json.",
       "tan_suat": "WEEKLY",
-      "cham_diem": "so fair_brent voi Brent binh quan 20 phien sau",
+      "cham_diem": "premium la phep tinh, khong phai du bao; vung KB cham qua kb_hormuz. fair_brent la uoc luong ben ngoai (Investing/TBTCVN 31/10), chi doi chieu.",
       "tham_so": [
         "ppp_war.base_brent"
       ],
-      "ghi_chu": "Ha tu CORE xuong WEEKLY ngay 26/11 theo dung quy tac 'tan suat = tan suat cong bo cua input cham nhat'. oil.brent lay tu chuoi gia GIAO NGAY cua EIA, cong bo tre 2-4 ngay (do 26/11: quan sat moi nhat la 24/11). Co the giu CORE neu doi sang hop dong tuong lai cua CNBC — co hang ngay — nhung do la CONG CU KHAC, lech 2-3% so gia giao ngay va se tao mot buoc nhay gia khong phai bien dong thi truong. Chon giu nguyen chuoi so. [Kiem dinh 11/12] Bo nguong cu 'premium tren 25 USD = KB-D': mau thuan phan vung KB (Brent 98 da bi xep KB-D trong khi phan vung dat KB-D tu 111). Ngay 08/12 premium 28,4 (Brent 101,36) la vung KB-C.",
-      "chuan_so_sanh": "duong_cong_tuong_lai"
+      "ghi_chu": "Ha tu CORE xuong WEEKLY ngay 26/11 theo dung quy tac 'tan suat = tan suat cong bo cua input cham nhat'. oil.brent lay tu chuoi gia GIAO NGAY cua EIA, cong bo tre 2-4 ngay (do 26/11: quan sat moi nhat la 24/11). Co the giu CORE neu doi sang hop dong tuong lai cua CNBC — co hang ngay — nhung do la CONG CU KHAC, lech 2-3% so gia giao ngay va se tao mot buoc nhay gia khong phai bien dong thi truong. Chon giu nguyen chuoi so. [Kiem dinh 11/12] Bo nguong cu 'premium tren 25 USD = KB-D': mau thuan phan vung KB (Brent 98 da bi xep KB-D trong khi phan vung dat KB-D tu 111). Ngay 08/12 premium 28,4 (Brent 101,36) la vung KB-C. [Kiem dinh 11/12] fair_brent chuyen tu output sang doi_chieu (mo hinh khong tinh no). Trang chuyen sau doc khoang fair_brent nhan ca '-' va '–', cong thuc ghi lai: War Premium = Brent - base_brent.",
+      "chuan_so_sanh": "duong_cong_tuong_lai",
+      "doi_chieu": [
+        "ppp_war.fair_brent"
+      ]
     },
     "cpi_passthrough": {
       "ten": "CPI - truyen dan gia dau, cuoc van tai, ty gia va hieu ung nen",
@@ -281,6 +338,41 @@
           "can": "MoM nhom hang an va dich vu an uong va quyen so (bieu so lieu GSO hang thang)"
         }
       }
+    },
+    "cpi_nhom": {
+      "ten": "CPI mo rong theo 11 nhom hang (du phong MoM/YoY thang toi)",
+      "nhom": "truc_chinh",
+      "cong_thuc": "tools/mohinh.py: MoM chung = tong(quyen_so x MoM nhom)/100. Du phong: nhom co kenh du lieu lay tu kenh (giao thong <- gia xang binh quan thang), nhom khac giu MoM cung thang nam truoc. YoY theo cong thuc chuoi.",
+      "input": [
+        "cpi.nhom_mom"
+      ],
+      "tham_so": [
+        "cpi.quyen_so"
+      ],
+      "lich_su": [
+        "cpi.nhom_mom_cungky"
+      ],
+      "input_phu": [
+        "oil.xang_ron95",
+        "cpi.chi_so_usd"
+      ],
+      "output": [
+        "cpi.du_phong_t12"
+      ],
+      "doi_chieu": [
+        "cpi.moi_nhat"
+      ],
+      "input_can_co": [
+        "gia xang binh quan thang (kenh nhom giao thong; chua doc du cac ky dieu hanh 05/11-26/11)",
+        "lich dieu chinh gia nha nuoc quan ly: dien, dich vu y te, hoc phi",
+        "chi bao som luong thuc - thuc pham (gia lon hoi, gao xuat khau)"
+      ],
+      "chieu_dau": "nhom co quyen so lon (an uong 35,82, nha o 22,70, giao thong 9,98) quyet dinh chieu",
+      "nguong": "kiem tong: tong(quyen_so x MoM nhom) lech so MoM chung GSO khong qua 0,10dpt (check_all.py [7])",
+      "tan_suat": "MONTHLY",
+      "cham_diem": "so YoY du phong T12/2026 voi so GSO cong bo dau T1/2027",
+      "chuan_so_sanh": "mom_cung_ky_nam_truoc",
+      "ghi_chu": "Them 11/12/2026. Kiem tong: T11/2026 ra -1,36% (GSO -1,41%), T12/2025 ra +0,20% (GSO +0,19%). Du phong T12/2026 hien chi la cong thuc co dieu kien vi nhom giao thong chua co so."
     },
     "cof_4tang": {
       "ten": "Bon tang lai suat huy dong - cau truc chi phi von",
@@ -359,14 +451,12 @@
         "rates_tt1.cv9608"
       ],
       "output": [
-        "signals.tuan_nay",
-        "signals.q2_du_bao_ls",
-        "signals.trump_watch"
+        "signals.tuan_nay"
       ],
       "chieu_dau": "dat tu 2/3 -> xac suat noi tang",
       "nguong": "A1 CPI YoY <= 4,0% hai thang lien tiep; A2 Fed khong tang ky hop gan nhat VA DXY < 103 VA |cho tu do ban - VCB ban| <= 200d suot 2 tuan; A3 O/N binh quan 2 tuan <= LS OMO (omo.ls_omo, hien 4,5%)",
       "tan_suat": "WEEKLY",
-      "cham_diem": "so trang thai tin hieu voi hanh dong thuc te cua NHNN trong 30 ngay",
+      "cham_diem": "so trang thai tin hieu voi hanh dong NHNN trong 30 ngay sau: ha LS OMO hoac LS dieu hanh, ngung phat hanh hay dao han rong tin phieu, bom rong OMO/swap tang, mua ngoai te, van ban hanh chinh ve LS hoac room tin dung. Dat 2/3 ma khong co hanh dong noi nao trong 30 ngay = MISS; duoi 2/3 ma NHNN noi = MISS. Signal B (that) cham rieng.",
       "tham_so": [
         "cpi.muc_tieu",
         "omo.ls_omo"
@@ -413,7 +503,7 @@
           "don_vi": "%",
           "so_ky": 2,
           "ky": "tuan",
-          "ghi_chu": "cung moc DAT cua hqla_transform"
+          "ghi_chu": "cung moc DAT cua hqla_transform. OMO la tran mem; tran cung (LS cho vay qua dem NHNN) chua co so, xem hqla_transform.tran_cung"
         },
         "A0": {
           "loai": "ghi_nhan",
@@ -425,7 +515,60 @@
           "tinh_vao_2_3": false
         }
       },
-      "ghi_chu": "[GD3 11/12] Thong nhat: A1 4,0% (signal_a va trang chuyen sau da dung; 4,5% cu trong cpi_passthrough la muc tieu nam). A3 doi tu O/N < 6% sang <= LS OMO. A2 luong hoa \"EMP on\" = trong +-200d. Them A0. Cot trang thai cua bang Tang 1 tren chuyen-sau.html viet tay tu 27/7, chua cap nhat."
+      "ghi_chu": "[GD3 11/12] Thong nhat: A1 4,0% (signal_a va trang chuyen sau da dung; 4,5% cu trong cpi_passthrough la muc tieu nam). A3 doi tu O/N < 6% sang <= LS OMO. A2 luong hoa \"EMP on\" = trong +-200d. Them A0. Cot trang thai cua bang Tang 1 tren chuyen-sau.html viet tay tu 27/7, chua cap nhat. [Kiem dinh 11/12] Output chi con signals.tuan_nay (q2_du_bao_ls, trump_watch la binh luan viet tay, khong do mo hinh nay sinh). Mo rong cham_diem sang moi hanh dong NHNN. Them signal_b (chieu that) chay tu dong."
+    },
+    "signal_b": {
+      "ten": "Signal B1/B2/B3 - dieu kien that chinh sach",
+      "nhom": "dung_thuong",
+      "cong_thuc": "tools/mohinh.py signal_b(). Dat tu hai tren ba -> xac suat NHNN that tang. B0 (su kien) ghi nhan rieng, khong tinh vao 2/3.",
+      "input": [
+        "fx.vcb_ban",
+        "fx.nhnn_tc",
+        "yield_curve.on",
+        "fx.ap_luc_tong_hop"
+      ],
+      "tham_so": [
+        "omo.ls_omo"
+      ],
+      "input_phu": [
+        "fx.nhnn_tran"
+      ],
+      "output": [
+        "signals.signal_b"
+      ],
+      "chieu_dau": "dat tu 2/3 -> xac suat that tang (tang LS OMO, phat hanh tin phieu, ban ngoai te)",
+      "nguong": "B1 VCB ban cach tran <= 1%; B2 O/N binh quan 14 ngay > LS OMO + 1,0dpt (hien 5,5%); B3 chi so ap luc ty gia > 65 o ca 5 diem VCB gan nhat",
+      "nguong_cau_truc": {
+        "_doc": "Noi duy nhat khai nguong Signal B; tools/mohinh.py signal_b() dung cung so.",
+        "B1": {
+          "bien": "fx.vcb_ban",
+          "phep": "cach_tran<=",
+          "gia_tri": 1.0,
+          "don_vi": "%"
+        },
+        "B2": {
+          "bien": "yield_curve.on",
+          "phep": "binh_quan>",
+          "gia_tri_tu": "omo.ls_omo + 1,0",
+          "so_ngay": 14
+        },
+        "B3": {
+          "bien": "fx.ap_luc_tong_hop",
+          "phep": ">",
+          "gia_tri": 65,
+          "so_ky": 5,
+          "ky": "diem VCB trong history.js"
+        },
+        "B0": {
+          "loai": "ghi_nhan",
+          "mo_ta": "NHNN phat hanh tin phieu, ban ngoai te can thiep, hoac van ban siet trong 30 ngay",
+          "tinh_vao_2_3": false
+        }
+      },
+      "tan_suat": "WEEKLY",
+      "cham_diem": "dat 2/3 -> trong 30 ngay NHNN co hanh dong that (tang LS OMO, phat hanh tin phieu, ban ngoai te, nang TC >= 0,3%) thi HIT; dat 2/3 ma khong co = MISS; duoi 2/3 ma NHNN that = MISS",
+      "chuan_so_sanh": "giu_nguyen",
+      "ghi_chu": "Them 11/12/2026 theo kiem dinh logic. Nguong B1-B3 do nguoi lap mo hinh chon, chua uoc luong tu du lieu. Tan suat WEEKLY vi yield_curve.on cap nhat tay vai ngay mot lan."
     },
     "irp_covered": {
       "ten": "Do lech CIP - gap swap thi truong so voi gap lai suat lien ngan hang cung ky han",
@@ -477,14 +620,20 @@
         "omo.bom_du_test"
       ],
       "chieu_dau": "bom du -> O/N ve duoi tran OMO; bom thieu -> O/N vuot tran du co swap",
-      "nguong": "DAT khi O/N binh quan <= LS OMO (4,5%, cung moc A3 cua signal_a); KHONG DAT khi vuot OMO + 0,5dpt (5,0%); that bai ro khi vuot OMO + 1,0dpt (5,5%)",
+      "nguong": "DAT khi O/N binh quan <= LS OMO (4,5%, cung moc A3 cua signal_a); KHONG DAT khi vuot OMO + 0,5dpt (5,0%); that bai ro khi vuot OMO + 1,0dpt (5,5%). OMO 4,5% la TRAN MEM: O/N vuot duoc khi NHNN bom thieu (vd 7,16 ngay 30/11). TRAN CUNG la LS cho vay qua dem cua NHNN, xem tran_cung.",
       "tan_suat": "WEEKLY",
       "cham_diem": "O/N binh quan ky thue so voi nguong tren",
       "tham_so": [
         "omo.ls_omo"
       ],
       "ghi_chu": "Tan suat theo input cham nhat: omo.trang_thai la so tuan va omo.fx_swap_182d la su kien, du O/N va OMO luu hanh co hang ngay. Dat CORE o ban khai dau la sai quy tac chinh minh dat ra.",
-      "chuan_so_sanh": "khong_ap_dung"
+      "chuan_so_sanh": "khong_ap_dung",
+      "tran_cung": {
+        "bien": "LS cho vay qua dem trong thanh toan dien tu lien ngan hang cua NHNN",
+        "gia_tri": null,
+        "trang_thai": "CHUA CO SO CHINH THUC: ngay 11/12/2026 khong tim thay trang sbv.gov.vn cong bo muc hien hanh. Khong dien so tu tri nho.",
+        "dung_khi_co": "O/N cham tran cung = NHNN khong bom, ngan hang vay qua dem tai NHNN; vung giua OMO va tran cung la vung NHNN dieu tiet bang luong bom."
+      }
     },
     "bop_fx": {
       "ten": "Can can thanh toan thay can can thuong mai de du bao ty gia",
@@ -517,7 +666,8 @@
       "lich_su": [
         "bop.kieu_hoi_2025"
       ],
-      "chuan_so_sanh": "cung_ky_nam_truoc"
+      "chuan_so_sanh": "cung_ky_nam_truoc",
+      "ghi_chu": "[Kiem dinh 11/12] bop.du_tru la so BOP Q1/2026 (04/09): NHNN khong cong bo du tru ngoai hoi hang thang, nen day la input thieu, khong cap nhat duoc theo tan suat mo hinh."
     },
     "kbnn_liquidity": {
       "ten": "Co che ngan quy nha nuoc - tac dong len thanh khoan he thong",
@@ -533,15 +683,22 @@
         "dtc.ke_hoach_2026"
       ],
       "output": [
-        "nsnn.dong_kbnn",
         "nsnn.co_che",
         "omo.co_che"
       ],
       "chieu_dau": "chenh thu-chi noi rong -> O/N len",
-      "nguong": "dong tren 250k ty = ap luc thay duoc tren duong cong TT2",
+      "nguong": "CHUA XAC DINH CHIEU: tien dong tai NHNN moi rut thanh khoan; tien gui tai NHTM thi khong. Chua tach duoc hai phan nen khong ket luan chieu O/N tu so dong. Bo moc cu 'dong tren 250k ty = ap luc'. m2.tga_tgkb (14/10) chi cho 460-743k ty tai NHTM, khong co so tai NHNN.",
       "tan_suat": "MONTHLY",
       "cham_diem": "so du bao huong O/N voi thuc te thang sau",
-      "chuan_so_sanh": "giu_nguyen"
+      "chuan_so_sanh": "giu_nguyen",
+      "doi_chieu": [
+        "nsnn.dong_kbnn"
+      ],
+      "input_can_co": [
+        "tien gui KBNN tai NHNN (rut thanh khoan khoi he thong)",
+        "tien gui KBNN tai NHTM (van nam trong he thong)"
+      ],
+      "ghi_chu": "[Kiem dinh 11/12] nsnn.dong_kbnn chuyen sang doi_chieu; them input_can_co cho phan tach tien gui KBNN."
     },
     "transmission_tt1": {
       "ten": "Truyen dan tren thi truong lien ngan hang",
@@ -613,8 +770,12 @@
       "chieu_dau": "turn di chuyen vao bac ngan hon khi gan cuoi nam",
       "nguong": "theo doi bac 1M tu 01/12",
       "tan_suat": "WEEKLY",
-      "cham_diem": "chua co quy tac cham - can bo sung",
-      "chuan_so_sanh": "cung_ky_nam_truoc"
+      "cham_diem": "cham qua forecasts.js: 3 du bao khoang O/N ngay 31/12/2026 (on_3112, on_3112_REV, on_3112_R2, model_id turn_basis), score.js cham voi yield_curve.on ngay 31/12",
+      "chuan_so_sanh": "cung_ky_nam_truoc",
+      "doi_chieu": [
+        "yield_curve.on"
+      ],
+      "ghi_chu": "[Kiem dinh 11/12] Khong xoa duoc vi 3 dong forecasts.js mang model_id nay (tools/score.js bao loi neu thieu). Giu nhom it_dung; quy tac cham da ghi."
     },
     "scorecard": {
       "ten": "Vong phan hoi - cham diem du bao",
@@ -653,31 +814,10 @@
         "score.js"
       ]
     },
-    "reer": {
-      "ten": "Ty gia thuc hieu luc theo ro thuong mai",
-      "nhom": "can_dung",
-      "cong_thuc": "REER = tich co trong so cua ty gia song phuong hieu chinh lam phat theo ro doi tac",
-      "input": [],
-      "input_can_co": [
-        "ro tien te doi tac theo trong so XNK",
-        "CPI tung doi tac",
-        "ty gia song phuong tung dong"
-      ],
-      "input_phu": [
-        "irp.reer_canhbao"
-      ],
-      "output": [],
-      "chieu_dau": "REER len = VND len gia thuc = giam canh tranh xuat khau",
-      "nguong": "chua dat - can dung xong moi dat",
-      "tan_suat": "MONTHLY",
-      "cham_diem": "chua co",
-      "trang_thai": "THIEU NGUON - da hai lan phai dung ty gia song phuong VND/USD thay the va phai tu dinh chinh",
-      "chuan_so_sanh": "giu_nguyen"
-    },
     "gold_premium": {
       "ten": "Chenh lech vang SJC so voi gia the gioi quy doi",
       "nhom": "dung_thuong",
-      "cong_thuc": "gold.sjc_ban - gold.tg_usd quy doi theo fx.vcb_ban",
+      "cong_thuc": "tools/mohinh.py premium_sjc(): gold.sjc_ban - gold.tg_usd x 1,20565 oz/luong x fx.vcb_ban, don vi trieu dong/luong; ba ve lech toi da 1 ngay",
       "input": [
         "gold.sjc_ban",
         "gold.sjc_mua",
@@ -687,15 +827,18 @@
       "tham_so": [],
       "lich_su": [],
       "input_phu": [],
-      "output": [],
+      "output": [
+        "gold.premium_sjc"
+      ],
       "doi_chieu": [
-        "fx.spread_emp"
+        "fx.spread_emp",
+        "fx.ap_luc_tong_hop"
       ],
       "chieu_dau": "premium noi rong = cau tru an trong nuoc tang, cung huong voi EMP",
       "nguong": "premium tren 15 trieu dong/luong = cau tru an bat thuong",
       "tan_suat": "CORE",
       "cham_diem": "so huong premium voi huong EMP trong 10 phien",
-      "ghi_chu": "CAN BO SUNG: chua co field luu ket qua premium, hien phai tinh tay",
+      "ghi_chu": "Tu 11/12/2026 fetch_core.py tinh tu dong, check_all.py [7] tinh lai. Ngay 11/12: 17,6 trieu, tren nguong 15 trieu.",
       "chuan_so_sanh": "giu_nguyen"
     },
     "bien_do_nhnn": {
@@ -742,6 +885,34 @@
         "cpi.t2_2026",
         "cpi.bq_2t"
       ]
+    },
+    "reer": {
+      "ly_do": "Chua bao gio chay: khong co ro tien te, CPI doi tac va ty gia song phuong. Hai lan phai dung VND/USD thay the roi tu dinh chinh. Giu trong models dang can_dung chi lam phong to danh sach.",
+      "dieu_kien_hoi_sinh": "Co chuoi REER hang thang tai duoc tu dong cho Viet Nam (vd bo du lieu REER cua Bruegel, can kiem tra Viet Nam co trong danh sach va tan suat cap nhat), hoac BIS/IMF cong bo chuoi cho VN.",
+      "field_lien_quan": [
+        "irp.reer_canhbao"
+      ],
+      "ban_khai_cu": {
+        "ten": "Ty gia thuc hieu luc theo ro thuong mai",
+        "nhom": "can_dung",
+        "cong_thuc": "REER = tich co trong so cua ty gia song phuong hieu chinh lam phat theo ro doi tac",
+        "input": [],
+        "input_can_co": [
+          "ro tien te doi tac theo trong so XNK",
+          "CPI tung doi tac",
+          "ty gia song phuong tung dong"
+        ],
+        "input_phu": [
+          "irp.reer_canhbao"
+        ],
+        "output": [],
+        "chieu_dau": "REER len = VND len gia thuc = giam canh tranh xuat khau",
+        "nguong": "chua dat - can dung xong moi dat",
+        "tan_suat": "MONTHLY",
+        "cham_diem": "chua co",
+        "trang_thai": "THIEU NGUON - da hai lan phai dung ty gia song phuong VND/USD thay the va phai tu dinh chinh",
+        "chuan_so_sanh": "giu_nguyen"
+      }
     }
   },
   "_quy_tac_tan_suat": "Tan suat cua mo hinh = tan suat cong bo cua input CHAM NHAT trong nhom 'input'. Khong dat theo mong muon cap nhat. Neu mot input nhanh hon han phan con lai, tach thanh mo hinh rieng thay vi ha nguong ca cum.",

@@ -112,6 +112,10 @@ Field được nhiều mô hình gọi lấy tier **chặt nhất**. Script in r
 2. Chạy `check_models.py`, đảm bảo không có `input_thieu`.
 3. Chạy `gen_registry.py` — `TIER_MAP` và lưới an toàn tự cập nhật. Thêm `drow` vào panel đúng chỗ khi muốn field ra khỏi lưới.
 
+## Phép tính khai một nơi — `tools/mohinh.py` (11/12/2026)
+
+Bốn mô hình có field dẫn xuất tính bằng hàm trong `tools/mohinh.py`: `ap_luc_ty_gia` (fx.ap_luc_tong_hop), `gold_premium` (gold.premium_sjc), `signal_b` (signals.signal_b), `cpi_nhom` (kiểm tổng và hệ số cpi.du_phong_t12). `fetch_core.py` gọi các hàm này để ghi field mỗi ngày, `check_all.py` lớp [7] gọi lại chính các hàm đó để kiểm field khớp input. Sửa ngưỡng hay hằng số thì sửa ở đầu `tools/mohinh.py` và ghi lại trong `models.json` của mô hình tương ứng. `python3 tools/mohinh.py --backtest` in kiểm tra chiều VCB 5 điểm (trong mẫu).
+
 ## Bài học từ lần sinh đầu tiên
 
 Bản khai đặt `hqla_transform` ở CORE, nên mọi field `omo.*` thành ngưỡng 2 ngày và `check_all.py` báo 15 FAIL. Nhưng input chậm nhất của mô hình đó là `omo.trang_thai` (số tuần) và `omo.fx_swap_182d` (sự kiện) — đúng quy tắc phải là WEEKLY. Sửa lại còn 9 FAIL, và 9 field đó quá hạn thật vì dữ liệu dừng ở 18/11. **Khi `TIER_MAP` sinh tự động báo quá nhiều FAIL, kiểm `tan_suat` của mô hình trước khi nghi ngờ dữ liệu.**

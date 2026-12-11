@@ -480,6 +480,67 @@ def derive(d):
             rep['ppp_war.war_premium'] = {'old': old, 'new': v}
     else:
         rep['ppp_war.war_premium'] = 'BO QUA: thieu Brent hoac base_brent'
+
+    # Ba field duoi day tinh bang tools/mohinh.py — check_all.py [7] goi cung ham.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mohinh as M
+
+    # 4. Chi so ap luc ty gia tong hop (kiem dinh 11/12/2026, thay EMP lam truc chinh).
+    #    Ngay tham chieu = ngay VCB ban; TC chap nhan cu toi 7 ngay, gia tu do toi 3 ngay.
+    vcb, dvcb = current_number(d, 'fx', 'vcb_ban'), field_updated(d, 'fx', 'vcb_ban')
+    tc, dtc = current_number(d, 'fx', 'nhnn_tc'), field_updated(d, 'fx', 'nhnn_tc')
+    td, dtd = current_number(d, 'fx', 'tg_tu_do_ban'), field_updated(d, 'fx', 'tg_tu_do_ban')
+    if vcb and dvcb:
+        tc_ok = tc if (tc and dtc and 0 <= (dvcb - dtc).days <= M.TUOI_TC) else None
+        td_ok = td if (td and dtd and abs((dvcb - dtd).days) <= M.TUOI_TOI_DA) else None
+        tr = M.gia_tai(H, 'nhnn_tc', dvcb - datetime.timedelta(days=M.NGAY_LUI_TC), tuoi=10)
+        kq = M.ap_luc(tc_ok, tr[1] if tr else None, vcb, td_ok)
+        if kq['chi_so'] is not None:
+            old, dold = current_number(d, 'fx', 'ap_luc_tong_hop'), field_updated(d, 'fx', 'ap_luc_tong_hop')
+            if old != kq['chi_so'] or dold != dvcb:
+                d = write_derived(d, 'fx', 'ap_luc_tong_hop', str(kq['chi_so']), ddmm(dvcb),
+                                  'tools/mohinh.py ap_luc(), %d thanh phan' % len(kq['thanh_phan']),
+                                  'TU DONG tinh ngay %s: %d/100, muc %s. %s.' % (
+                                      ddmm(dvcb), kq['chi_so'], kq['muc'].upper(), M.mo_ta(kq)), so=True)
+                rep['fx.ap_luc_tong_hop'] = {'old': old, 'new': kq['chi_so']}
+        else:
+            rep['fx.ap_luc_tong_hop'] = 'BO QUA: duoi 2 thanh phan co so'
+    else:
+        rep['fx.ap_luc_tong_hop'] = 'BO QUA: khong doc duoc VCB ban'
+
+    # 5. Premium vang SJC = SJC ban - gia the gioi quy doi (USD/oz x 1,20565 x VCB ban).
+    #    Ba ve phai cung ngay, lech toi da 1 ngay.
+    sjc, dsjc = current_number(d, 'gold', 'sjc_ban'), field_updated(d, 'gold', 'sjc_ban')
+    xau, dxau = current_number(d, 'gold', 'tg_usd'), field_updated(d, 'gold', 'tg_usd')
+    if sjc and xau and vcb and dsjc and dxau and dvcb and \
+            max(dsjc, dxau, dvcb) - min(dsjc, dxau, dvcb) <= datetime.timedelta(days=1):
+        pr, qd = M.premium_sjc(sjc, xau, vcb)
+        ng = min(dsjc, dxau, dvcb)
+        old, dold = current_number(d, 'gold', 'premium_sjc'), field_updated(d, 'gold', 'premium_sjc')
+        if old is None or abs(old - pr) > 1e-9 or dold != ng:
+            d = write_derived(d, 'gold', 'premium_sjc', vn(pr, 1), ddmm(ng),
+                              'SJC ban - XAU x 1,20565 x VCB ban',
+                              'TU DONG tinh: SJC ban %s trieu - (%s USD/oz x 1,20565 x VCB %s = %s trieu) = %s trieu/luong.'
+                              % (vn(sjc / 1e6, 1), vn(xau, 2), vn_int(vcb), vn(qd, 2), vn(pr, 1)))
+            rep['gold.premium_sjc'] = {'old': old, 'new': pr}
+    else:
+        rep['gold.premium_sjc'] = 'BO QUA: SJC, vang the gioi, VCB khong cung ngay (lech > 1 ngay)'
+
+    # 6. Signal B (dieu kien that chinh sach) B1/B2/B3. B0 (su kien) ghi tay.
+    omo = current_number(d, 'omo', 'ls_omo')
+    if dvcb:
+        sb = M.signal_b(H, dvcb, omo)
+        f = lambda x: 'DAT' if x else ('khong du so' if x is None else 'chua')
+        txt = 'Signal B %s: %d/3 dat (co so %d/3) · B1 cach tran<=1%%: %s · B2 O/N TB 14 ngay %s > OMO+1: %s · B3 ap luc>65 5 diem: %s' % (
+            dvcb.strftime('%d/%m'), sb['dat'], sb['co_so'], f(sb['B1']),
+            ('%.2f' % sb['on_bq']).replace('.', ',') if sb['on_bq'] is not None else '-', f(sb['B2']), f(sb['B3']))
+        loc = field_block(d, 'signals', 'signal_b')
+        cu = re.search(r'value:\s*"([^"]*)"', loc[4][loc[2]:loc[3]]) if loc else None
+        if loc and (not cu or cu.group(1) != txt):
+            d = write_derived(d, 'signals', 'signal_b', txt, ddmm(dvcb), 'tools/mohinh.py signal_b()',
+                              'TU DONG tinh. Dat 2/3 -> xac suat that chinh sach tang. B0 (tin phieu, ban ngoai te, van ban) ghi tay, khong tinh vao 2/3. Chuoi B3: %s.'
+                              % sb['b3_chuoi'])
+            rep['signals.signal_b'] = txt
     return d
 
 

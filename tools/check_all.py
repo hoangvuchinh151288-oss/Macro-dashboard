@@ -275,6 +275,66 @@ if _m1 is not None and _g1 is not None and _usd1m:
     _u = _num(_usd1m.group(1))
     if abs(round(_m1 - _u, 2) - _g1) > 0.0051:
         fail.append('[7] irp.gap_1m = %s nhung VND 1M %s - USD 1M %s = %.2f' % (_g1, _m1, _u, _m1 - _u))
+# Ba mo hinh them 11/12/2026: phep tinh nam o tools/mohinh.py (fetch_core.py dung chung).
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+try:
+    import mohinh as _M
+except Exception as _ex:
+    _M = None
+    fail.append('[7] khong nap duoc tools/mohinh.py: %s' % _ex)
+if _M:
+    _H = {}
+    _hp = os.path.join(ROOT, 'history.js')
+    if os.path.isfile(_hp):
+        _H = {m.group(1): json.loads(m.group(2)) for m in re.finditer(
+            r'^  "(\w+)": (\[.*\])', io.open(_hp, encoding='utf-8').read(), re.M)}
+    # ap_luc_tong_hop: tinh lai bang input hien tai, cung quy tac tuoi voi fetch_core
+    _ap, _da = _num(_field_value('fx', 'ap_luc_tong_hop')), _upd('fx', 'ap_luc_tong_hop')
+    _tc, _dtc = _num(_field_value('fx', 'nhnn_tc')), _upd('fx', 'nhnn_tc')
+    if _ap is not None and _vcb and _dv:
+        _tcok = _tc if (_tc and _dtc and 0 <= (_dv - _dtc).days <= _M.TUOI_TC) else None
+        _tdok = _free if (_free and _df and abs((_dv - _df).days) <= _M.TUOI_TOI_DA) else None
+        _tr = _M.gia_tai(_H, 'nhnn_tc', _dv - datetime.timedelta(days=_M.NGAY_LUI_TC), tuoi=10)
+        _kq = _M.ap_luc(_tcok, _tr[1] if _tr else None, _vcb, _tdok)
+        if _kq['chi_so'] is not None and _kq['chi_so'] != _ap:
+            fail.append('[7] fx.ap_luc_tong_hop = %s nhung tinh lai tu input hien tai = %s (%s)'
+                        % (_ap, _kq['chi_so'], _M.mo_ta(_kq)))
+        if _da and _da != _dv:
+            warn.append('[7] ap_luc_tong_hop ghi ngay %s, khac ngay VCB ban %s' % (_da, _dv))
+    # premium_sjc
+    _sjc, _xau, _pr = (_num(_field_value('gold', 'sjc_ban')), _num(_field_value('gold', 'tg_usd')),
+                       _num(_field_value('gold', 'premium_sjc')))
+    if _sjc and _xau and _vcb and _pr is not None:
+        _ds = [x for x in (_upd('gold', 'sjc_ban'), _upd('gold', 'tg_usd'), _dv) if x]
+        if len(_ds) == 3 and (max(_ds) - min(_ds)).days <= 1:
+            _p2, _ = _M.premium_sjc(_sjc, _xau, _vcb)
+            if abs(_p2 - _pr) > 0.051:
+                fail.append('[7] gold.premium_sjc = %s nhung SJC %s - XAU %s x 1,20565 x VCB %s = %s'
+                            % (_pr, _sjc, _xau, _vcb, _p2))
+    # CPI theo nhom: quyen so khop, tong quyen so x MoM nhom ~ MoM chung GSO, he so du phong khop
+    _qs = _M.doc_nhom(str(_field_value('cpi', 'quyen_so') or ''))
+    if _qs and _qs != _M.QUYEN_SO:
+        fail.append('[7] cpi.quyen_so trong data.js khac QUYEN_SO trong tools/mohinh.py')
+    if _qs and abs(sum(_qs.values()) - 100) > 0.05:
+        fail.append('[7] cpi.quyen_so cong lai %.2f, khong phai 100' % sum(_qs.values()))
+    for _fn, _goc in (('nhom_mom', str(_field_value('cpi', 'moi_nhat') or '')),
+                      ('nhom_mom_cungky', str(_field_value('cpi', 'nhom_mom_cungky') or ''))):
+        _mn = _M.doc_nhom(str(_field_value('cpi', _fn) or ''))
+        _mm = re.search(r'([+\-\u2212]?\d+,\d+)% MoM', _goc) if _fn == 'nhom_mom' else re.search(r'Chung\s+([+\-]?\d+,\d+)', _goc)
+        if not _mn: continue
+        _t, _thieu = _M.cpi_tong_hop(_mn)
+        if _thieu:
+            fail.append('[7] cpi.%s thieu nhom: %s' % (_fn, ', '.join(_thieu)))
+        elif _mm and abs(_t - _num(_mm.group(1))) > 0.10:
+            fail.append('[7] cpi.%s: tong quyen so x MoM = %.2f, MoM chung %s lech qua 0,10dpt' % (_fn, _t, _mm.group(1)))
+    _cky = _M.doc_nhom(str(_field_value('cpi', 'nhom_mom_cungky') or ''))
+    _dp = re.search(r'MoM = (\d+,\d+) \+ (\d+,\d+) x', str(_field_value('cpi', 'du_phong_t12') or ''))
+    if _cky and _dp:
+        _b, _th = _M.cpi_du_phong(_cky, {})
+        _hs = sum(_th.values()) / 100
+        if abs(_b - _num(_dp.group(1))) > 0.0051 or abs(_hs - _num(_dp.group(2))) > 0.00051:
+            fail.append('[7] cpi.du_phong_t12 ghi %s + %s x giao thong, tinh lai %.2f + %.4f'
+                        % (_dp.group(1), _dp.group(2), _b, _hs))
 print('[7] Field dan xuat: %d loi' % len([f for f in fail if f.startswith('[7]')]))
 
 # ------------------------------------------------------ [8] SO DU BAO
@@ -289,6 +349,13 @@ if os.path.isfile(os.path.join(ROOT, 'forecasts.js')):
         elif ln.startswith('WARN '): warn.append('[8] ' + ln[5:])
     if r.returncode != 0 and not any(f.startswith('[8]') for f in fail):
         fail.append('[8] tools/score.js loi: ' + (r.stderr.strip() or r.stdout.strip())[:300])
+    # Kiem dinh 11/12/2026: du bao tuan khong duoc ghi vao so tu 13/11. Bao khi
+    # du bao moi nhat da cu hon 8 ngay (chu ky dat du bao la hang tuan).
+    _nd = re.findall(r'"ngay_dat":"(\d{4}-\d{2}-\d{2})"', io.open(os.path.join(ROOT, 'forecasts.js'), encoding='utf-8').read())
+    if _nd:
+        _tuoi = (TODAY - datetime.date.fromisoformat(max(_nd))).days
+        if _tuoi > 8:
+            warn.append('[8] du bao moi nhat trong forecasts.js dat ngay %s, cu %d ngay (chu ky tuan: <= 8)' % (max(_nd), _tuoi))
     print('[8] So du bao: %d loi' % len([f for f in fail if f.startswith('[8]')]))
 else:
     print('[8] So du bao: khong co forecasts.js, bo qua')

@@ -185,7 +185,7 @@ const TOM_TAT = {
 };
 const CPI_THANG = [ /* % so cùng kỳ, Cục Thống kê; nguồn: cpi.t1_2026, cpi.t2_2026, cpi.moi_nhat */
   ["T1",2.53],["T2",3.0,"xấp xỉ"],["T3",4.65],["T4",5.46],["T5",5.6],["T6",4.69],["T7",4.45],["T8",4.89],["T9",5.08],["T10",5.09],["T11",3.14]];
-const NGUONG_TUOI = {"fx.vcb_ban":2,"fx.spread_emp":2,"fx.tg_tu_do_ban":2,"fx.nhnn_tc":2,"yield_curve.on":8,"dxy.value":8,"oil.brent":8,"gold.sjc_ban":2,"cpi.bq_2t":35,"bop.du_tru":100,"rates_tt1.tn_lon_6_12t":8,"fed.rate_range":35,"m2.yoy_2025":35};
+const NGUONG_TUOI = {"fx.vcb_ban":2,"fx.spread_emp":2,"fx.ap_luc_tong_hop":2,"gold.premium_sjc":2,"fx.tg_tu_do_ban":2,"fx.nhnn_tc":2,"yield_curve.on":8,"dxy.value":8,"oil.brent":8,"gold.sjc_ban":2,"cpi.bq_2t":35,"bop.du_tru":100,"rates_tt1.tn_lon_6_12t":8,"fed.rate_range":35,"m2.yoy_2025":35};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -200,7 +200,7 @@ const age=s=>Math.round((today-pd(s))/864e5);
 const get=p=>p.split(".").reduce((o,k)=>o&&o[k],typeof D!=="undefined"?D:{});
 const HH=typeof H!=="undefined"?H:{};
 /* Nối số hiện tại của data.js vào chuỗi lịch sử, phòng khi history.js chưa kịp cập nhật */
-(()=>{const M={vcb_ban:["fx","vcb_ban"],nhnn_tc:["fx","nhnn_tc"],tudo_ban:["fx","tg_tu_do_ban"],emp:["fx","spread_emp"],dxy:["dxy","value"],brent:["oil","brent"],gold:["gold","tg_usd"],on:["yield_curve","on"]};
+(()=>{const M={vcb_ban:["fx","vcb_ban"],nhnn_tc:["fx","nhnn_tc"],tudo_ban:["fx","tg_tu_do_ban"],emp:["fx","spread_emp"],dxy:["dxy","value"],brent:["oil","brent"],gold:["gold","tg_usd"],on:["yield_curve","on"],ap_luc:["fx","ap_luc_tong_hop"]};
  const nm=v=>{if(typeof v==="number")return v;const s=String(v).trim();if(/den|đến|~|≈|\[|CAN|CẦN|uoc|ước/i.test(s))return null;const m=s.match(/^([+\-−]?)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?/);if(!m)return null;let n=parseFloat(m[2].replace(/\./g,"")+(m[3]?"."+m[3]:""));return m[1]&&m[1]!=="+"?-n:n;};
  for(const k in M){const f=D[M[k][0]]&&D[M[k][0]][M[k][1]];if(!f||!/^\d{2}\/\d{2}\/\d{4}$/.test(f.updated||""))continue;const n=nm(f.value);if(n==null)continue;
   if(k==="brent"&&!/EIA/.test(f.source||""))continue;const [a,b,c]=f.updated.split("/"),d=`${c}-${b}-${a}`;const arr=HH[k]||(HH[k]=[]),l=arr[arr.length-1];
@@ -225,7 +225,8 @@ const KB_VUNG={Q4_2026:{tu:"2026-10-01",den:"2026-12-31",B:85,C:99,D:111},Q1_202
 const fz=x=>fm(x,x%1?1:0);
 const kbVung=(()=>{const iso=(String(get("oil.brent.updated")||"").split("/").reverse().join("-"));let q=null;for(const k in KB_VUNG){if(iso>=KB_VUNG[k].tu&&iso<=KB_VUNG[k].den)q=k;}if(!q||isNaN(brent))return null;const z=KB_VUNG[q];const kb=brent>=z.D?"D":brent>=z.C?"C":brent>=z.B?"B":"A";return {q,kb,z};})();
 const sjc=num(get("gold.sjc_ban.value"))/1e6;
-const sjcP=(String(get("gold.sjc_ban.note")||"").match(/con ~?(\d+(?:,\d+)?) trieu\/luong/)||[])[1];
+const sjcP=num(get("gold.premium_sjc.value")),sjcPd=String(get("gold.premium_sjc.updated")||"").slice(0,5);
+const apl=num(get("fx.ap_luc_tong_hop.value"));
 const dutru=num(get("bop.du_tru.value"));
 
 const head=get("meta");
@@ -241,6 +242,10 @@ const LAMPS=[
   st:isNaN(room)?"in":(room>=2?"ok":room>=1?"wa":"er"),h:"vcb_ban",ch:"week",
   m:`Tỷ giá trung tâm ${fm(tc)}, trần ${fm(tran)}. Giá bán còn cách trần ${fm(room,1)}%.`,
   n:"Ổn khi còn cách trần từ 2% trở lên, theo dõi khi 1–2%, căng khi dưới 1%. Ngưỡng này em đề xuất, chưa có trong mô hình."},
+ {f:"fx.ap_luc_tong_hop",t:"Chỉ số áp lực tỷ giá tổng hợp",v:fm(apl),u:"điểm trên 100",
+  st:isNaN(apl)?"in":(apl<35?"ok":apl<=65?"wa":"er"),h:"ap_luc",ch:"prev",
+  m:"Gộp ba dấu hiệu: giá bán USD còn cách trần bao xa, tỷ giá trung tâm tăng bao nhiêu trong 4 tuần, và chợ tự do đắt hay rẻ hơn ngân hàng. Kiểm tra trên số quá khứ, chỉ số này chưa đoán chiều tỷ giá tốt hơn cách giả định giữ nguyên, nên chỉ dùng để đọc trạng thái.",
+  n:"Dưới 35 thấp, 35–65 trung tính, trên 65 cao. Ngưỡng do em chọn, chưa ước lượng từ dữ liệu."},
  {f:"fx.spread_emp",t:"Chênh giá USD chợ tự do so với ngân hàng",v:sg(emp),u:"đồng/USD",
   st:Math.abs(emp)<50?"ok":Math.abs(emp)<=200?"wa":"er",h:"emp",ch:"prev",
   m:emp<0?"Chợ tự do đang rẻ hơn ngân hàng. Ghi chép ngày 5/12 lưu ý: số âm không có nghĩa là hết sức ép, mà sức ép đang dồn vào chính kênh ngân hàng.":emp>0?"Chợ tự do đang đắt hơn ngân hàng.":"Giá chợ tự do bằng giá ngân hàng.",
@@ -262,12 +267,12 @@ const LAMPS=[
   m:`Cao hơn giá nền ${fm(base)} USD của mô hình ${fm(prem,1)} USD${kbVung?`, nằm trong vùng kịch bản ${kbVung.kb}`:""}. Dầu đắt đẩy giá xăng và lạm phát trong nước lên.`,
   n:kbVung?`Vùng ${kbVung.q.replace("_","/")}: A dưới ${fz(kbVung.z.B)}, B ${fz(kbVung.z.B)}–${fz(kbVung.z.C)}, C ${fz(kbVung.z.C)}–${fz(kbVung.z.D)}, D từ ${fz(kbVung.z.D)} USD. Xanh ở vùng A, vàng ở B và C, đỏ ở D (kịch bản leo thang).`:"Chưa xác định được quý của số Brent để xếp vùng kịch bản."},
  {f:"gold.sjc_ban",t:"Giá vàng miếng SJC bán ra",v:fm(sjc,1),u:"triệu đồng/lượng",
-  st:sjcP?(num(sjcP)>15?"er":"ok"):"in",
-  m:sjcP?`Cao hơn giá vàng thế giới quy đổi khoảng ${sjcP} triệu đồng/lượng (tính ngày 27/11).`:"Chưa có số chênh với giá thế giới.",
+  st:isNaN(sjcP)?"in":(sjcP>15?"er":"ok"),
+  m:!isNaN(sjcP)?`Cao hơn giá vàng thế giới quy đổi ${fm(sjcP,1)} triệu đồng/lượng (tính ngày ${sjcPd}, cùng ngày với giá vàng thế giới và tỷ giá Vietcombank).`:"Chưa có số chênh với giá thế giới.",
   n:"Chênh với thế giới trên 15 triệu đồng/lượng là cầu tích trữ bất thường."},
  {f:"bop.du_tru",t:"Dự trữ ngoại hối",v:fm(dutru,1),u:"tỷ USD",date:"18/06/2026",
   st:"er",
-  m:"Fitch (6/8) đánh giá dưới 2 tháng nhập khẩu. Dự trữ mỏng thì NHNN ít dư địa bán USD ra để giữ tỷ giá.",
+  m:"Fitch (6/8) đánh giá dưới 2 tháng nhập khẩu. Dự trữ mỏng thì NHNN ít dư địa bán USD ra để giữ tỷ giá. NHNN không công bố dự trữ hằng tháng, nên số này cũ và mô hình đang thiếu đầu vào này.",
   n:"Dưới 3 tháng nhập khẩu là hạn chế dư địa can thiệp."}
 ];
 const INFO=[

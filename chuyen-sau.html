@@ -530,6 +530,7 @@ document.getElementById('fx-bottom').innerHTML=`
 // EMP vars computed above (moved before kpi-strip)
 const empDisplayFx_=emp==null?'—':(emp<0?'−':'+')+fmt(empAbs_)+'đ';
 document.getElementById('fx-tudo').innerHTML=`
+  ${drow('⭐ Áp lực tỷ giá tổng hợp (0–100)',v(D.fx.ap_luc_tong_hop)+'/100',(x=>x>65?'r':x<35?'g':'y')(+v(D.fx.ap_luc_tong_hop)),'Dưới 35 thấp · 35–65 trung tính · trên 65 cao · '+u(D.fx.ap_luc_tong_hop)+' · '+n(D.fx.ap_luc_tong_hop))}
   ${drow('TG tự do mua',fmt(v(D.fx.tg_tu_do_mua))+'đ','g',u(D.fx.tg_tu_do_mua))}
   ${drow('TG tự do bán',fmt(v(D.fx.tg_tu_do_ban))+'đ','r',n(D.fx.tg_tu_do_ban))}
   ${drow('Chênh tự do − VCB bán',empDisplayFx_,empC,'Ngưỡng: dưới ±'+EMP_NGUONG.can_bang+'đ cân bằng · trên ±'+EMP_NGUONG.cang+'đ căng')}
@@ -543,7 +544,8 @@ document.getElementById('panel-dxy').innerHTML=`
 document.getElementById('panel-gold').innerHTML=`
   ${drow('Vàng TG',v(D.gold.tg_usd)+' USD/oz','y',u(D.gold.tg_usd))}
   ${drow('SJC Mua',v(D.gold.sjc_mua),'g',u(D.gold.sjc_mua))}
-  ${drow('SJC Bán',v(D.gold.sjc_ban),'r',u(D.gold.sjc_ban))}`;
+  ${drow('SJC Bán',v(D.gold.sjc_ban),'r',u(D.gold.sjc_ban))}
+  ${drow('Premium SJC so thế giới',v(D.gold.premium_sjc)+' triệu/lượng',(+String(v(D.gold.premium_sjc)).replace(',','.'))>15?'r':'y','Ngưỡng bất thường 15 triệu · '+u(D.gold.premium_sjc)+' · '+n(D.gold.premium_sjc))}`;
 
 // II. OIL
 document.getElementById('panel-oil').innerHTML=`
@@ -593,31 +595,35 @@ renderOilPath();
 
 // FIX JS #4: PPP Premium — dùng midpoint
 (function(){
-  const bRaw=String(v(D.oil.brent)).replace(/[~$\s]/g,'').split('–');
+  const bRaw=String(v(D.oil.brent)).replace(/[~$\s]/g,'').replace(',','.').split(/[–]/);
   const bMid=(parseFloat(bRaw[0])+parseFloat(bRaw[1]||bRaw[0]))/2;
-  const fRaw=String(v(D.ppp_war.fair_brent)).replace(/[~$\s]/g,'').split('–');
+  const fRaw=String(v(D.ppp_war.fair_brent)).replace(/[~$\s]/g,'').split(/[-–]/);
   const fMid=(parseFloat(fRaw[0])+parseFloat(fRaw[1]||fRaw[0]))/2;
   const _sf=(x)=>{const n=parseFloat(x);return isNaN(n)?0:n;};
   const premLo=Math.max(0,_sf(bRaw[0])-_sf(fRaw[1]||fRaw[0]));
   const premHi=Math.max(0,_sf(bRaw[1]||bRaw[0])-_sf(fRaw[0]));
   document.getElementById('panel-ppp-war').innerHTML=`
     ${drow('Base Brent (pre-war)','$'+v(D.ppp_war.base_brent),'d',u(D.ppp_war.base_brent))}
-    ${drow('War Premium','$'+v(D.ppp_war.war_premium),'r','So peak $53 (30/4): +35,8% · '+u(D.ppp_war.war_premium))}
+    ${drow('War Premium','$'+v(D.ppp_war.war_premium),'r','Brent − base '+v(D.ppp_war.base_brent)+' USD · '+u(D.ppp_war.war_premium))}
     ${drow('IEA offset','−$'+v(D.ppp_war.iea_offset),'b',n(D.ppp_war.iea_offset))}
-    ${drow('Fair value Brent','$'+v(D.ppp_war.fair_brent),'y',n(D.ppp_war.fair_brent))}
-    ${drow('Brent thực tế','$'+v(D.oil.brent),'r',`Premium so fair: ~$${fmt(premLo,0)}–$${fmt(premHi,0)}/thùng (midpoint ~$${fmt(bMid-fMid,1)})`)}
-    <div class="co co-p" style="margin-top:8px"><strong>Công thức:</strong> War Premium = Brent thực − Fair value · Fair = Base + OPEC+ − IEA release</div>`;
+    ${drow('Fair value Brent (đối chiếu, ước lượng ngoài)','$'+v(D.ppp_war.fair_brent),'y',u(D.ppp_war.fair_brent)+' · '+n(D.ppp_war.fair_brent))}
+    ${drow('Brent thực tế','$'+v(D.oil.brent),'r',`Chênh so fair value (đối chiếu): ~$${fmt(premLo,0)}–$${fmt(premHi,0)}/thùng (giữa khoảng ~$${fmt(bMid-fMid,1)})`)}
+    <div class="co co-p" style="margin-top:8px"><strong>Công thức:</strong> War Premium = Brent giao ngay − base_brent (${v(D.ppp_war.base_brent)} USD) · Fair value là ước lượng bên ngoài (31/10), chỉ để đối chiếu, mô hình không tính nó</div>`;
 })();
 
 document.getElementById('panel-cpi-trans').innerHTML=`
   <div class="g4" style="gap:8px;margin-bottom:10px">
     ${mbox('CPI Sensitivity (23/6)',v(D.cpi_trans.sensitivity),'UOB calibrated','y')}
     ${mbox('Chỉ số giá USD (GSO)',v(D.cpi.chi_so_usd),'kênh tỷ giá · '+u(D.cpi.chi_so_usd),'b')}
+    ${mbox('⭐ Dự phòng CPI T12 theo nhóm',v(D.cpi.du_phong_t12),u(D.cpi.du_phong_t12)+' · '+n(D.cpi.du_phong_t12),'y')}
     ${mbox('Brent TB (xem note)',v(D.cpi_trans.brent_avg_t3),'xem value de biet ky','r')}
     ${mbox('CPI Impact (ky moi nhat)',v(D.cpi_trans.cpi_impact_t5),'doi chieu du bao vs thuc te','g')}
     ${mbox('Lag','1–2 tháng','Brent→Xăng→CPI (nhanh hơn do Xăng 25/6)','b')}
   </div>
   <div class="co co-g"><strong style="color:var(--ok)">✅ Chuỗi truyền dẫn post-deal (23/6):</strong> ${v(D.cpi_trans.chain)}</div>
+  ${drow('CPI theo nhóm, tháng gần nhất',v(D.cpi.nhom_mom),'y',u(D.cpi.nhom_mom)+' · '+n(D.cpi.nhom_mom))}
+  ${drow('CPI theo nhóm, cùng tháng năm trước',v(D.cpi.nhom_mom_cungky),'d',u(D.cpi.nhom_mom_cungky)+' · '+n(D.cpi.nhom_mom_cungky))}
+  ${drow('Quyền số rổ CPI',v(D.cpi.quyen_so),'d',u(D.cpi.quyen_so))}
   <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:11px">
     <div style="background:rgba(15,110,86,.1);border-radius:3px;padding:6px 8px;border-left:2px solid var(--ok)">
       <div style="color:var(--ok);font-weight:600">T6 (25/6)</div>
@@ -790,7 +796,7 @@ document.getElementById('panel-omo').innerHTML=`
         TẦNG 1 — ĐIỀU KIỆN TIÊN QUYẾT (đạt từ 2/3 thì xác suất nới tăng · ngưỡng khai tại tools/models.json → signal_a)
       </div>
       <table class="tbl" style="font-size:11px">
-        <thead><tr><th style="width:32px">#</th><th>Chỉ tiêu</th><th style="width:42px">Ngưỡng</th><th>Trạng thái 27/7</th></tr></thead>
+        <thead><tr><th style="width:32px">#</th><th>Chỉ tiêu</th><th style="width:42px">Ngưỡng</th><th>Trạng thái 27/7 (viết tay, chưa cập nhật · Signal B tự tính ở mục Tín hiệu)</th></tr></thead>
         <tbody>
           <tr>
             <td style="font-weight:700;color:var(--ok)">A1</td>
@@ -806,7 +812,7 @@ document.getElementById('panel-omo').innerHTML=`
           </tr>
           <tr>
             <td style="font-weight:700;color:var(--ok)">A3</td>
-            <td><strong>TT2 O/N bình quân 2 tuần ≤ LS OMO</strong> (hiện 4,5%) · Signal thanh khoản hệ thống thực sự tốt</td>
+            <td><strong>TT2 O/N bình quân 2 tuần ≤ LS OMO</strong> (hiện 4,5%) · OMO là trần mềm; trần cứng là LS cho vay qua đêm NHNN, chưa có số chính thức</td>
             <td class="g" style="text-align:center;font-weight:700">≤OMO</td>
             <td class="g">✅ XÁC NHẬN LẦN ĐẦU: TT2 O/N giảm sâu — 3,33% (22/7) → 3,65% (24/7), dưới ngưỡng 6% ổn định 2+ tuần liên tiếp (từ ~5,21% tuần 6-10/7) · Đáng chú ý: ở kỳ hạn O/N, Gap CCS với Fed funds (3,50-3,75%) đã GẦN BẰNG 0 hoặc ÂM — hiện tượng chưa từng thấy</td>
           </tr>
@@ -1425,6 +1431,7 @@ document.getElementById('panel-trump').innerHTML=`
 document.getElementById('panel-signals').innerHTML=`
   <div class="g4" style="gap:8px;margin-bottom:10px">
     ${mbox('Tuần theo dõi',v(D.signals.tuan_nay),n(D.signals.tuan_nay),'y')}
+    ${mbox('Signal B — điều kiện thắt (tự tính)',v(D.signals.signal_b),u(D.signals.signal_b)+' · '+n(D.signals.signal_b),'r')}
     ${mbox('⚡ Trump Watch',v(D.signals.trump_watch),n(D.signals.trump_watch),'r')}
     ${mbox('Dự báo TG Q2',v(D.signals.q2_du_bao_ty_gia),n(D.signals.q2_du_bao_ty_gia),'y')}
     ${mbox('Dự báo LS Q2',v(D.signals.q2_du_bao_ls),n(D.signals.q2_du_bao_ls),'y')}
@@ -1900,29 +1907,29 @@ const FIELD_CHUA_RENDER = [];
 const TIER_MAP = {
   CORE: {  // nguong 2 ngay — bien dong hang ngay, quyet dinh nhan dinh
     days: 2,
-    fields: ['fx.nhnn_tc','fx.nhnn_tran','fx.spread_emp','fx.tg_tu_do_ban','fx.vcb_ban','gold.sjc_ban','gold.sjc_mua','gold.tg_usd']
+    fields: ['fx.ap_luc_tong_hop','fx.nhnn_tc','fx.nhnn_tran','fx.spread_emp','fx.tg_tu_do_ban','fx.vcb_ban','gold.premium_sjc',
+             'gold.sjc_ban','gold.sjc_mua','gold.tg_usd']
   },
   WEEKLY: {  // nguong 8 ngay — chu ky tuan
     days: 8,
     fields: ['cpi.moi_nhat','dxy.value','fed.rate_range','fx.nhnn_san','fx.tg_tu_do_mua','fx.vcb_mua','hormuz.kb_now','irp.du_bao_irp',
              'irp.gap_1m','irp.gap_tt1','irp.gap_vnd_usd','irp.thuc_te','oil.brent','oil.price_path_kba','oil.price_path_kbb',
              'oil.price_path_kbc','oil.price_path_kbd','omo.bom_du_test','omo.fx_swap_182d','omo.gap_swap_mkt','omo.luu_hanh_moi',
-             'omo.mua_spot_25500','omo.trang_thai','ppp_war.fair_brent','ppp_war.war_premium','rates_tt1.big4_6_12t','rates_tt1.nm_1_3t',
-             'rates_tt1.nm_3_6t','rates_tt1.real_rate','rates_tt1.tn_12t_dinh','rates_tt1.tn_lon_6_12t','rates_tt1.tn_vua_6_12t',
-             'signals.khung_scorecard','signals.q2_du_bao_ls','signals.trump_watch','signals.tuan_nay','transmission.chuoi','transmission.doanh_so',
-             'transmission.he_so','transmission.ty_trong','transmission.vs_omo','yield_curve.m1','yield_curve.m3','yield_curve.m6',
-             'yield_curve.on','yield_curve.w1']
+             'omo.mua_spot_25500','omo.trang_thai','ppp_war.war_premium','rates_tt1.big4_6_12t','rates_tt1.nm_1_3t','rates_tt1.nm_3_6t',
+             'rates_tt1.real_rate','rates_tt1.tn_12t_dinh','rates_tt1.tn_lon_6_12t','rates_tt1.tn_vua_6_12t','signals.khung_scorecard',
+             'signals.signal_b','signals.tuan_nay','transmission.chuoi','transmission.doanh_so','transmission.he_so','transmission.ty_trong',
+             'transmission.vs_omo','yield_curve.m1','yield_curve.m3','yield_curve.m6','yield_curve.on','yield_curve.w1']
   },
   MONTHLY: {  // nguong 35 ngay — cong bo hang thang
     days: 35,
-    fields: ['cpi.chi_so_usd','cpi_trans.cpi_impact_t5','dtc.du_bao_q2','dtc.giai_ngan_2t','fed.dot_plot','fed.meeting_now','fed.next_cut',
-             'fed.prob_hold','freight.cpi_impact','freight.houthi','freight.hp_rotterdam','freight.route','fx.forecast_ban','fx.forecast_mua',
-             'fx.tg_cucqlnh','fx.vcb_tienmat','m2.abs_2025','m2.fed_framework','m2.global_bond','m2.net_money_flow','m2.nfa_dtnh',
-             'm2.outside_money_flow','m2.room_tindung','m2.tga_tgkb','m2.yoy_2025','nsnn.chi_2t','nsnn.co_che','nsnn.dong_kbnn',
-             'nsnn.thu_2t','oil.brent_baseline','oil.hormuz_tau','oil.iea_release','oil.spread_futures','oil.wti','oil.xang_e5ron92',
-             'oil.xang_ron95','omo.co_cau_ky_han_omo','omo.co_che','omo.dao_han_t12','omo.lailo_ngoaihoi_9t','omo.luu_hanh_truoc',
-             'omo.trangthai_usd_q3','ppp_war.iea_offset','rates_tt1.cv9608','rates_tt1.cv9736','rates_tt1.lc_noidia','rates_tt1.ldr',
-             'rates_tt1.ldr_big4','rates_tt1.ldr_tu_nhan','rates_tt1.nhan_xet','rates_tt1.vpbank_0611','transmission.usd_shift',
+    fields: ['cpi.chi_so_usd','cpi.du_phong_t12','cpi.nhom_mom','cpi_trans.cpi_impact_t5','dtc.du_bao_q2','dtc.giai_ngan_2t',
+             'fed.dot_plot','fed.meeting_now','fed.next_cut','fed.prob_hold','freight.cpi_impact','freight.houthi','freight.hp_rotterdam',
+             'freight.route','fx.forecast_ban','fx.forecast_mua','fx.tg_cucqlnh','fx.vcb_tienmat','m2.abs_2025','m2.fed_framework',
+             'm2.global_bond','m2.net_money_flow','m2.nfa_dtnh','m2.outside_money_flow','m2.room_tindung','m2.tga_tgkb','m2.yoy_2025',
+             'nsnn.chi_2t','nsnn.co_che','nsnn.thu_2t','oil.brent_baseline','oil.hormuz_tau','oil.iea_release','oil.spread_futures',
+             'oil.wti','oil.xang_e5ron92','oil.xang_ron95','omo.co_cau_ky_han_omo','omo.co_che','omo.dao_han_t12','omo.lailo_ngoaihoi_9t',
+             'omo.luu_hanh_truoc','omo.trangthai_usd_q3','ppp_war.iea_offset','rates_tt1.cv9608','rates_tt1.cv9736','rates_tt1.lc_noidia',
+             'rates_tt1.ldr','rates_tt1.ldr_big4','rates_tt1.ldr_tu_nhan','rates_tt1.nhan_xet','rates_tt1.vpbank_0611','transmission.usd_shift',
              'trump.fed_signal','trump.hormuz_plan','trump.iran_policy','trump.market_risk','trump.oil_action','trump.tariff_status',
              'trump.vector','trump.watch_next','yield_curve.shape','yield_curve.tpcp_10y','yield_curve.w2']
   },
@@ -1930,8 +1937,8 @@ const TIER_MAP = {
     days: 100,
     fields: ['bop.bop_q1','bop.bop_vs_trade','bop.can_can_2t','bop.deferred_demand','bop.du_tru','bop.fdi_dang_ky','bop.fdi_giai_ngan',
              'bop.flow_proxies','bop.fx_flow_vs_trade','bop.iip_banle','bop.moodys_ba1','bop.nk_2t','bop.tong_xnk_2t','bop.xk_2t',
-             'cpi_trans.brent_avg_t3','cpi_trans.chain','dtc.ke_hoach_2026','irp.reer_canhbao','m2.asset_driven','m2.bds_co_cau',
-             'm2.co_che','m2.lcr_nsfr','m2.multi_mismatch','m2.tt50_dunno','m2.wf_gtcg','oil.booxd_status','oil.ky_tiep','rates_tt1.time_to_impact']
+             'cpi_trans.brent_avg_t3','cpi_trans.chain','dtc.ke_hoach_2026','m2.asset_driven','m2.bds_co_cau','m2.co_che','m2.lcr_nsfr',
+             'm2.multi_mismatch','m2.tt50_dunno','m2.wf_gtcg','oil.booxd_status','oil.ky_tiep','rates_tt1.time_to_impact']
   }
   // tham_so, lich_su, doi_chieu = KHONG kiem tuoi (xem tools/models.json)
 };
