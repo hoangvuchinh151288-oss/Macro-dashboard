@@ -806,7 +806,9 @@
         "_doc": "Giai doan 4 (11/12/2026). Noi duy nhat khai so; score.js CHON_LOC phai trung, tools/score.js --check bao loi neu lech.",
         "n_toi_thieu": 20,
         "u_toi_da": 1,
-        "trung_toi_thieu": 0.5
+        "trung_toi_thieu": 0.5,
+        "tre_toi_da_ngay": 1,
+        "_tre_toi_da_ngay": "Them 12/12/2026. Chi dong du bao co commit dau tien (forecasts.js -> ghi_luc) khong muon hon ngay_dat qua so ngay nay moi vao n, U, trung va ket luan. Dong ghi bu muon van hien o bang tham khao."
       },
       "nguon_ngoai": [
         "forecasts.js",
