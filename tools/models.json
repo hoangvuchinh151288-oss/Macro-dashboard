@@ -58,8 +58,6 @@
         "yield_curve.on",
         "yield_curve.w1",
         "yield_curve.m1",
-        "yield_curve.m3",
-        "yield_curve.m6",
         "irp.thuc_te"
       ],
       "input_phu": [
@@ -67,14 +65,14 @@
         "yield_curve.shape"
       ],
       "output": [
-        "irp.gap_vnd_usd",
-        "omo.gap_swap_mkt"
+        "irp.gap_1m",
+        "irp.gap_vnd_usd"
       ],
       "chieu_dau": "Fed tang -> leg USD len -> gap hep; bom VND -> leg VND xuong -> gap hep",
-      "nguong": "gap 1M duoi 1,0 = ap luc chuyen sang ty gia; tren 3,0 = carry hap dan",
+      "nguong": "Nguong chi ap cho irp.gap_1m: duoi 1,0 = ap luc chuyen sang ty gia; 1,0-3,0 = trung tinh; tren 3,0 = carry hap dan. irp.gap_vnd_usd (O/N) chi de theo doi, khong cham nguong vi O/N dao dong 0,15-3,56 trong 1 tuan (30/11-07/12).",
       "tan_suat": "WEEKLY",
-      "cham_diem": "so gap du bao voi quote desk phien ke tiep",
-      "ghi_chu": "Tan suat theo input cham nhat: duong cong 3M/6M chi co quote tuan, du O/N co hang ngay. Muon theo doi O/N hang ngay thi tach mo hinh gap_ccs_on rieng. [GD3 11/12] Bo irp.gap_tt1 va tham so irp.ls_usd_fed khoi mo hinh nay: chenh TT1 - Fed funds la chi phi von, chuyen sang cof_4tang. irp.thuc_te chi co USD O/N, 1 tuan, 2 tuan, 1M nen Gap CCS chi tinh duoc den 1M.",
+      "cham_diem": "so gap 1M du bao voi gap 1M tinh tu quote phien ke tiep",
+      "ghi_chu": "Tan suat theo input cham nhat: duong cong 3M/6M chi co quote tuan, du O/N co hang ngay. Muon theo doi O/N hang ngay thi tach mo hinh gap_ccs_on rieng. [GD3 11/12] Bo irp.gap_tt1 va tham so irp.ls_usd_fed khoi mo hinh nay: chenh TT1 - Fed funds la chi phi von, chuyen sang cof_4tang. irp.thuc_te chi co USD O/N, 1 tuan, 2 tuan, 1M nen Gap CCS chi tinh duoc den 1M. [Kiem dinh 11/12] Tach irp.gap_1m khoi irp.gap_vnd_usd: truoc day nguong khai cho 1M nhung field dau ra luu O/N (0,15 ngay 07/12, doc thanh 'ap luc'), trong khi gap 1M = 7,20 - 4,07 = 3,13 (carry). Bo yield_curve.m3/m6 khoi input vi chan USD chi co den 1M; bo omo.gap_swap_mkt khoi output vi do la quote desk va la input cua irp_covered.",
       "chuan_so_sanh": "giu_nguyen"
     },
     "cd_macro": {
@@ -200,24 +198,25 @@
         "ppp_war.fair_brent"
       ],
       "chieu_dau": "premium thu hep -> thi truong chiet khau rui ro dia chinh tri",
-      "nguong": "base_brent 73 USD; premium tren 25 USD = dinh gia kich ban KB-D",
+      "nguong": "Khong khai nguong premium rieng. Vung kich ban doc tu kb_hormuz.phan_vung_brent theo quy cua ngay quan sat: Q4/2026 KB-D khi Brent >= 111 (premium >= 38 voi base 73), KB-C 99-111; Q1/2027 KB-D khi Brent >= 106,5 (premium >= 33,5). index.html doc phan vung qua hang KB_VUNG, tools/check_all.py [9] bao loi neu lech models.json.",
       "tan_suat": "WEEKLY",
       "cham_diem": "so fair_brent voi Brent binh quan 20 phien sau",
       "tham_so": [
         "ppp_war.base_brent"
       ],
-      "ghi_chu": "Ha tu CORE xuong WEEKLY ngay 26/11 theo dung quy tac 'tan suat = tan suat cong bo cua input cham nhat'. oil.brent lay tu chuoi gia GIAO NGAY cua EIA, cong bo tre 2-4 ngay (do 26/11: quan sat moi nhat la 24/11). Co the giu CORE neu doi sang hop dong tuong lai cua CNBC — co hang ngay — nhung do la CONG CU KHAC, lech 2-3% so gia giao ngay va se tao mot buoc nhay gia khong phai bien dong thi truong. Chon giu nguyen chuoi so.",
+      "ghi_chu": "Ha tu CORE xuong WEEKLY ngay 26/11 theo dung quy tac 'tan suat = tan suat cong bo cua input cham nhat'. oil.brent lay tu chuoi gia GIAO NGAY cua EIA, cong bo tre 2-4 ngay (do 26/11: quan sat moi nhat la 24/11). Co the giu CORE neu doi sang hop dong tuong lai cua CNBC — co hang ngay — nhung do la CONG CU KHAC, lech 2-3% so gia giao ngay va se tao mot buoc nhay gia khong phai bien dong thi truong. Chon giu nguyen chuoi so. [Kiem dinh 11/12] Bo nguong cu 'premium tren 25 USD = KB-D': mau thuan phan vung KB (Brent 98 da bi xep KB-D trong khi phan vung dat KB-D tu 111). Ngay 08/12 premium 28,4 (Brent 101,36) la vung KB-C.",
       "chuan_so_sanh": "duong_cong_tuong_lai"
     },
     "cpi_passthrough": {
-      "ten": "CPI - truyen dan gia dau, cuoc van tai va hieu ung nen",
+      "ten": "CPI - truyen dan gia dau, cuoc van tai, ty gia va hieu ung nen",
       "nhom": "dung_thuong",
       "cong_thuc": "Du bao MoM thang dich (kenh xang dau qua MOPS + kenh cuoc container), roi tinh YoY bang chuoi chi so: YoY(t) = (1+YoY(t-1)) x (1+MoM(t)) / (1+MoM(t-12)) - 1. Hieu ung nen la so hang MoM(t-12) trong cong thuc, khong la mo hinh rieng.",
       "input": [
         "oil.brent",
         "oil.xang_ron95",
         "oil.xang_e5ron92",
-        "freight.hp_rotterdam"
+        "freight.hp_rotterdam",
+        "cpi.chi_so_usd"
       ],
       "input_phu": [
         "cpi_trans.chain",
@@ -247,7 +246,41 @@
         "cpi.t2_2026",
         "cpi.bq_2t"
       ],
-      "ghi_chu": "[GD3 11/12] Gop hieu_ung_nen vao day. Du bao theo nhom hang voi quyen so ro GSO chua lam duoc: data.js chua co MoM theo 11 nhom va quyen so ro hang. Chuan so sanh mom_cung_ky_nam_truoc tuong duong YoY giu nguyen (xem _chuan_so_sanh)."
+      "ghi_chu": "[GD3 11/12] Gop hieu_ung_nen vao day. Du bao theo nhom hang voi quyen so ro GSO chua lam duoc: data.js chua co MoM theo 11 nhom va quyen so ro hang. Chuan so sanh mom_cung_ky_nam_truoc tuong duong YoY giu nguyen (xem _chuan_so_sanh). [Kiem dinh 11/12] Them kenh ty gia (cpi.chi_so_usd, so chinh thuc GSO). Hai kenh gia quan ly va luong thuc chua co du lieu: trang GSO 03/12 chi co CPI tong, so theo nhom nam trong file bieu so lieu dinh kem chua doc duoc. Du bao T11 (cpi_t11 4,6-5,0; cpi_t11_REV 4,4-4,9) truot so 3,14 thuc te; du bao giu nguyen YoY (5,09) cung truot.",
+      "kenh": {
+        "_doc": "Kiem dinh 11/12/2026: cac kenh truyen dan vao CPI va trang thai du lieu. Kenh chua co so thi du bao CPI tong chi phan anh cac kenh co so; ghi ro trong ghi_chu cua du bao.",
+        "xang_dau": {
+          "field": [
+            "oil.xang_ron95",
+            "oil.xang_e5ron92",
+            "oil.brent"
+          ],
+          "du_lieu": "co"
+        },
+        "cuoc_van_tai": {
+          "field": [
+            "freight.hp_rotterdam"
+          ],
+          "du_lieu": "co"
+        },
+        "ty_gia": {
+          "field": [
+            "cpi.chi_so_usd"
+          ],
+          "du_lieu": "co so, chua uoc luong he so truyen dan",
+          "nguon": "Cuc Thong ke, chi so gia USD cong bo cung CPI"
+        },
+        "gia_quan_ly": {
+          "field": [],
+          "du_lieu": "chua co",
+          "can": "lich dieu chinh gia dien, dich vu y te, hoc phi; MoM nhom nha o-VLXD, thuoc-y te, giao duc (bieu so lieu GSO hang thang)"
+        },
+        "luong_thuc_thuc_pham": {
+          "field": [],
+          "du_lieu": "chua co",
+          "can": "MoM nhom hang an va dich vu an uong va quyen so (bieu so lieu GSO hang thang)"
+        }
+      }
     },
     "cof_4tang": {
       "ten": "Bon tang lai suat huy dong - cau truc chi phi von",
@@ -545,10 +578,9 @@
       "nhom": "dung_thuong",
       "cong_thuc": "inside money (tin dung) + outside money (DTC, NFA) - rut rong",
       "input": [
+        "m2.room_tindung",
         "m2.outside_money_flow",
-        "m2.net_money_flow",
-        "m2.nfa_dtnh",
-        "m2.abs_2025"
+        "m2.nfa_dtnh"
       ],
       "input_phu": [
         "m2.wf_gtcg",
@@ -561,8 +593,11 @@
       "nguong": "tham hut tren 1.000k ty luy ke = can bom bu qua OMO hoac mua ngoai te",
       "tan_suat": "MONTHLY",
       "cham_diem": "so huong du bao thanh khoan voi O/N thang sau",
-      "ghi_chu": "GIOI HAN DU LIEU (chuyen tu field m2.data_limit, bo 23/11): NHNN cong bo M2 va co cau tien gui theo QUY, khong real-time. So chinh thuc gan nhat T3/2026 (dan cu 10.560k + TCKT 6.010k = 16.570k ty). Moi so M2 trong ky hien hanh deu la uoc tinh.",
-      "chuan_so_sanh": "giu_nguyen"
+      "ghi_chu": "GIOI HAN DU LIEU (chuyen tu field m2.data_limit, bo 23/11): NHNN cong bo M2 va co cau tien gui theo QUY, khong real-time. So chinh thuc gan nhat T3/2026 (dan cu 10.560k + TCKT 6.010k = 16.570k ty). Moi so M2 trong ky hien hanh deu la uoc tinh. [Kiem dinh 11/12] Bo m2.net_money_flow khoi input: day la ket qua cua mo hinh, de o ca hai phia thi mo hinh tu xac nhan. Ve inside money lay tu m2.room_tindung (tin dung tang tu dau nam), dung nhu cach tinh ghi trong note cua m2.net_money_flow.",
+      "chuan_so_sanh": "giu_nguyen",
+      "lich_su": [
+        "m2.abs_2025"
+      ]
     },
     "turn_basis": {
       "ten": "Hieu ung chuyen nam tren duong cong ky han",
@@ -585,13 +620,7 @@
       "ten": "Vong phan hoi - cham diem du bao",
       "nhom": "vong_phan_hoi",
       "cong_thuc": "moi muc du bao gan mot model_id, cham dung/sai sau khi co so thuc te",
-      "input": [
-        "signals.khung_scorecard",
-        "signals.q4_q1_forecast",
-        "signals.q2_du_bao_cpi",
-        "signals.q2_du_bao_ls",
-        "signals.q2_du_bao_ty_gia"
-      ],
+      "input": [],
       "input_phu": [
         "dtc.du_bao_q2",
         "fx.forecast_mua",
@@ -604,7 +633,7 @@
       "nguong": "Sau it nhat 20 du bao da cham cua mot nhom: giu o trang chinh neu U < 1 va trung khoang tu 50%; nguoc lai dua ra xem xet chuyen sang trang chuyen sau hoac bo (ghi vao da_bo kem so lieu). Du bao xac suat: giu neu Brier thap hon chuan. Duoi 20 = chua du mau, chua ket luan.",
       "tan_suat": "WEEKLY",
       "cham_diem": "tu no la co che cham",
-      "ghi_chu": "[GD4 11/12] Ket luan tung nhom tinh tu dong trong score.js (chonLoc) va hien o bang diem so du bao tren chuyen-sau.html. Ngay 11/12 chua nhom nao du 20 du bao da cham nen chua chuyen hay bo mo hinh nao. Cac nhom field:* la dong ghi bu chua gan model_id; ket luan ap cho bien, khong cho mo hinh.",
+      "ghi_chu": "[GD4 11/12] Ket luan tung nhom tinh tu dong trong score.js (chonLoc) va hien o bang diem so du bao tren chuyen-sau.html. Ngay 11/12 chua nhom nao du 20 du bao da cham nen chua chuyen hay bo mo hinh nao. Cac nhom field:* la dong ghi bu chua gan model_id; ket luan ap cho bien, khong cho mo hinh. [Kiem dinh 11/12] Bo signals.khung_scorecard khoi input (no la output do score.js ghi) va bo bon field du bao viet tay signals.q4_q1_forecast, q2_du_bao_cpi, q2_du_bao_ls, q2_du_bao_ty_gia: so du bao nay da chuyen sang forecasts.js. Du lieu vao cua vong cham la forecasts.js va history.js, khai o nguon_ngoai.",
       "doi_chieu": [
         "oil.goldman_q1",
         "oil.goldman_q2",
@@ -617,7 +646,12 @@
         "n_toi_thieu": 20,
         "u_toi_da": 1,
         "trung_toi_thieu": 0.5
-      }
+      },
+      "nguon_ngoai": [
+        "forecasts.js",
+        "history.js",
+        "score.js"
+      ]
     },
     "reer": {
       "ten": "Ty gia thuc hieu luc theo ro thuong mai",

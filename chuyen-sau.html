@@ -612,6 +612,7 @@ renderOilPath();
 document.getElementById('panel-cpi-trans').innerHTML=`
   <div class="g4" style="gap:8px;margin-bottom:10px">
     ${mbox('CPI Sensitivity (23/6)',v(D.cpi_trans.sensitivity),'UOB calibrated','y')}
+    ${mbox('Chỉ số giá USD (GSO)',v(D.cpi.chi_so_usd),'kênh tỷ giá · '+u(D.cpi.chi_so_usd),'b')}
     ${mbox('Brent TB (xem note)',v(D.cpi_trans.brent_avg_t3),'xem value de biet ky','r')}
     ${mbox('CPI Impact (ky moi nhat)',v(D.cpi_trans.cpi_impact_t5),'doi chieu du bao vs thuc te','g')}
     ${mbox('Lag','1–2 tháng','Brent→Xăng→CPI (nhanh hơn do Xăng 25/6)','b')}
@@ -667,7 +668,8 @@ document.getElementById('panel-yc').innerHTML=`
       <div class="ctitle" style="border:none;padding-bottom:4px">GAP IRP VND–USD</div>
       ${drow('LS TT2 O/N VND',v(D.yield_curve.on),'y',u(D.yield_curve.on))}
       ${drow('Fed funds rate',v(D.irp.ls_usd_fed)+'%','b',u(D.irp.ls_usd_fed))}
-      ${drow('Gap CCS O/N (liên NH)','+'+v(D.irp.gap_vnd_usd)+'%','y','LS VND O/N − LS USD O/N liên ngân hàng · '+u(D.irp.gap_vnd_usd))}
+      ${(()=>{const g=parseFloat(String(v(D.irp.gap_1m)).replace(',','.'));const tt=isNaN(g)?'chưa có số':g<1?'dưới 1,0: áp lực sang tỷ giá':g>3?'trên 3,0: carry hấp dẫn':'1,0–3,0: trung tính';return drow('Gap CCS 1M (liên NH) · chấm ngưỡng','+'+v(D.irp.gap_1m)+'%',isNaN(g)?'d':g<1?'r':g>3?'g':'y','LS VND 1M − LS USD 1M · '+tt+' · '+u(D.irp.gap_1m));})()}
+      ${drow('Gap CCS O/N (liên NH) · chỉ theo dõi','+'+v(D.irp.gap_vnd_usd)+'%','d','LS VND O/N − LS USD O/N, không chấm ngưỡng · '+u(D.irp.gap_vnd_usd))}
       ${drow('Chênh LS huy động TT1 − Fed funds (không phải Gap CCS)','+'+v(D.irp.gap_tt1)+'%','r',n(D.irp.gap_tt1).substring(0,90))}
       ${drow('Thực tế',v(D.irp.thuc_te),'g',n(D.irp.thuc_te))}
       ${drow('Độ lệch CIP (gap swap − gap LNH cùng kỳ hạn)',v(D.irp.du_bao_irp),'b',n(D.irp.du_bao_irp))}
@@ -1903,18 +1905,18 @@ const TIER_MAP = {
   WEEKLY: {  // nguong 8 ngay — chu ky tuan
     days: 8,
     fields: ['cpi.moi_nhat','dxy.value','fed.rate_range','fx.nhnn_san','fx.tg_tu_do_mua','fx.vcb_mua','hormuz.kb_now','irp.du_bao_irp',
-             'irp.gap_tt1','irp.gap_vnd_usd','irp.thuc_te','oil.brent','oil.price_path_kba','oil.price_path_kbb','oil.price_path_kbc',
-             'oil.price_path_kbd','omo.bom_du_test','omo.fx_swap_182d','omo.gap_swap_mkt','omo.luu_hanh_moi','omo.mua_spot_25500',
-             'omo.trang_thai','ppp_war.fair_brent','ppp_war.war_premium','rates_tt1.big4_6_12t','rates_tt1.nm_1_3t','rates_tt1.nm_3_6t',
-             'rates_tt1.real_rate','rates_tt1.tn_12t_dinh','rates_tt1.tn_lon_6_12t','rates_tt1.tn_vua_6_12t','signals.khung_scorecard',
-             'signals.q2_du_bao_cpi','signals.q2_du_bao_ls','signals.q2_du_bao_ty_gia','signals.q4_q1_forecast','signals.trump_watch',
-             'signals.tuan_nay','transmission.chuoi','transmission.doanh_so','transmission.he_so','transmission.ty_trong','transmission.vs_omo',
-             'yield_curve.m1','yield_curve.m3','yield_curve.m6','yield_curve.on','yield_curve.w1']
+             'irp.gap_1m','irp.gap_tt1','irp.gap_vnd_usd','irp.thuc_te','oil.brent','oil.price_path_kba','oil.price_path_kbb',
+             'oil.price_path_kbc','oil.price_path_kbd','omo.bom_du_test','omo.fx_swap_182d','omo.gap_swap_mkt','omo.luu_hanh_moi',
+             'omo.mua_spot_25500','omo.trang_thai','ppp_war.fair_brent','ppp_war.war_premium','rates_tt1.big4_6_12t','rates_tt1.nm_1_3t',
+             'rates_tt1.nm_3_6t','rates_tt1.real_rate','rates_tt1.tn_12t_dinh','rates_tt1.tn_lon_6_12t','rates_tt1.tn_vua_6_12t',
+             'signals.khung_scorecard','signals.q2_du_bao_ls','signals.trump_watch','signals.tuan_nay','transmission.chuoi','transmission.doanh_so',
+             'transmission.he_so','transmission.ty_trong','transmission.vs_omo','yield_curve.m1','yield_curve.m3','yield_curve.m6',
+             'yield_curve.on','yield_curve.w1']
   },
   MONTHLY: {  // nguong 35 ngay — cong bo hang thang
     days: 35,
-    fields: ['cpi_trans.cpi_impact_t5','dtc.du_bao_q2','dtc.giai_ngan_2t','fed.dot_plot','fed.meeting_now','fed.next_cut','fed.prob_hold',
-             'freight.cpi_impact','freight.houthi','freight.hp_rotterdam','freight.route','fx.forecast_ban','fx.forecast_mua',
+    fields: ['cpi.chi_so_usd','cpi_trans.cpi_impact_t5','dtc.du_bao_q2','dtc.giai_ngan_2t','fed.dot_plot','fed.meeting_now','fed.next_cut',
+             'fed.prob_hold','freight.cpi_impact','freight.houthi','freight.hp_rotterdam','freight.route','fx.forecast_ban','fx.forecast_mua',
              'fx.tg_cucqlnh','fx.vcb_tienmat','m2.abs_2025','m2.fed_framework','m2.global_bond','m2.net_money_flow','m2.nfa_dtnh',
              'm2.outside_money_flow','m2.room_tindung','m2.tga_tgkb','m2.yoy_2025','nsnn.chi_2t','nsnn.co_che','nsnn.dong_kbnn',
              'nsnn.thu_2t','oil.brent_baseline','oil.hormuz_tau','oil.iea_release','oil.spread_futures','oil.wti','oil.xang_e5ron92',

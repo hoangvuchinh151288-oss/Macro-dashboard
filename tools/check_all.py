@@ -24,7 +24,7 @@ duoc repo. Ba ngay 23-25/11/2026 deu nhu vay (run 45144750330, 45380623267,
 45589770313): fetch lay duoc fx.vcb_mua 25.600 -> 25.640 roi vut di. So moi
 lay ve luon tot hon so cu, nen khong duoc chan no vi cho khac cu.
 """
-import re, sys, io, os, subprocess, datetime, tempfile
+import re, sys, io, os, subprocess, datetime, tempfile, json
 
 _args = [a for a in sys.argv[1:] if not a.startswith('--')]
 _pha = None
@@ -34,7 +34,7 @@ if '--pha' in sys.argv:
     if _pha in _args: _args.remove(_pha)
 if _pha not in (None, 'truoc-commit', 'sau-commit'):
     print('--pha chi nhan: truoc-commit | sau-commit'); sys.exit(2)
-LOP_CHAN = {'truoc-commit': ('[1]', '[2]', '[3]', '[4]'),
+LOP_CHAN = {'truoc-commit': ('[1]', '[2]', '[3]', '[4]', '[9]'),
             'sau-commit': ('[5]', '[6]', '[7]', '[8]')}.get(_pha)
 
 ROOT = _args[0] if _args else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -98,7 +98,7 @@ print('[3] NaN/undefined: %d loi, %d canh bao' % (
     len([f for f in fail if f.startswith('[3]')]), len([w for w in warn if w.startswith('[3]')])))
 
 # ------------------------------------------------------ [4] SAI KIEU DU LIEU
-NUMFIELDS = ['on','w1','w2','m1','ls_omo','gap_vnd_usd','vcb_mua','vcb_ban','nhnn_tc',
+NUMFIELDS = ['on','w1','w2','m1','ls_omo','gap_vnd_usd','gap_1m','vcb_mua','vcb_ban','nhnn_tc',
              'tn_lon_6_12t','tn_vua_6_12t','us10y','brent','wti']
 for m in re.finditer(r'(\w+):\s*\{[^{}]*?value:\s*"([^"]*)"', data):
     fn, v = m.group(1), m.group(2)
@@ -268,6 +268,13 @@ if _free and _emp is not None:
                     % (_emp, _free, _vcb_ngay, _df, round(_free - _vcb_ngay)))
     if _de and _df and _de != _df:
         warn.append('[7] spread_emp ghi ngay %s, khac ngay cho tu do %s' % (_de, _df))
+# gap_1m (kiem dinh 11/12/2026): nhap tay, phai bang VND 1M (yield_curve.m1) tru USD 1M doc tu irp.thuc_te.
+_m1, _g1 = _num(_field_value('yield_curve', 'm1')), _num(_field_value('irp', 'gap_1m'))
+_usd1m = re.search(r'1M\s+(\d+,\d+)', str(_field_value('irp', 'thuc_te') or ''))
+if _m1 is not None and _g1 is not None and _usd1m:
+    _u = _num(_usd1m.group(1))
+    if abs(round(_m1 - _u, 2) - _g1) > 0.0051:
+        fail.append('[7] irp.gap_1m = %s nhung VND 1M %s - USD 1M %s = %.2f' % (_g1, _m1, _u, _m1 - _u))
 print('[7] Field dan xuat: %d loi' % len([f for f in fail if f.startswith('[7]')]))
 
 # ------------------------------------------------------ [8] SO DU BAO
@@ -285,6 +292,28 @@ if os.path.isfile(os.path.join(ROOT, 'forecasts.js')):
     print('[8] So du bao: %d loi' % len([f for f in fail if f.startswith('[8]')]))
 else:
     print('[8] So du bao: khong co forecasts.js, bo qua')
+
+# ------------------------------------------- [9] PHAN VUNG KB TREN TRANG DE DOC
+# index.html chep kb_hormuz.phan_vung_brent vao hang KB_VUNG de to mau den Brent
+# (kiem dinh 11/12/2026: nguong cu 'premium > 25 = KB-D' lech phan vung). Lop nay
+# bat truong hop sua models.json ma quen sua trang.
+_idx_de = os.path.join(ROOT, 'index.html')
+_mj = os.path.join(ROOT, 'tools', 'models.json')
+if os.path.isfile(_idx_de) and os.path.isfile(_mj):
+    _pv = json.load(io.open(_mj, encoding='utf-8'))['models'].get('kb_hormuz', {}).get('phan_vung_brent', {})
+    _txt = io.open(_idx_de, encoding='utf-8').read()
+    _n9 = 0
+    for _q, _z in _pv.items():
+        if not isinstance(_z, dict): continue
+        _mq = re.search(_q + r':\{[^}]*?B:([\d.]+),C:([\d.]+),D:([\d.]+)\}', _txt)
+        _can = (_z['B'][0], _z['C'][0], _z['D'][0])
+        if not _mq:
+            fail.append('[9] index.html KB_VUNG thieu quy %s co trong models.json' % _q); _n9 += 1
+        elif tuple(float(x) for x in _mq.groups()) != tuple(float(x) for x in _can):
+            fail.append('[9] index.html KB_VUNG %s = %s, models.json = %s' % (_q, _mq.groups(), _can)); _n9 += 1
+    print('[9] Phan vung KB tren index.html: %d loi' % _n9)
+else:
+    print('[9] Phan vung KB: thieu index.html hoac models.json, bo qua')
 
 print('\n' + '=' * 60)
 # `fail` giu moi loi tim duoc; `chan` la nhung loi duoc tinh vao ma thoat cua

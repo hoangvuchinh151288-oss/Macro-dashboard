@@ -178,6 +178,9 @@ def main():
             khong_du.append(mid)
         elif qua_han:
             trang_thai = "CANH BAO"
+        elif not bat_buoc and mo.get("nguon_ngoai"):
+            # chay tren file ngoai data.js (vd scorecard doc forecasts.js, history.js)
+            trang_thai = "NGOAI DATA"
         elif not bat_buoc:
             trang_thai = "CHUA DUNG"
         elif not do_duoc_list:
