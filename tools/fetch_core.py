@@ -412,6 +412,15 @@ def main():
     io.open(DATA, 'w', encoding='utf-8').write(d)
     io.open(REPORT, 'w', encoding='utf-8').write(out + '\n')
     print(out)
+    # Chuoi lich su cho trang chinh (index.html). Loi o day KHONG duoc lam hong
+    # lan cap nhat data.js, nen chi in canh bao.
+    try:
+        import subprocess
+        r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'gen_history.js')],
+                           capture_output=True, text=True, timeout=60)
+        print((r.stdout or '').strip() or ('gen_history loi: ' + (r.stderr or '')[:200]))
+    except Exception as ex:
+        print('gen_history khong chay duoc: %s' % ex)
     return 0
 
 

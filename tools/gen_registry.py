@@ -158,7 +158,7 @@ def main():
 
     p_models = os.path.join(repo, "tools", "models.json")
     p_data = os.path.join(repo, "data.js")
-    p_html = os.path.join(repo, "index.html")
+    p_html = os.path.join(repo, "chuyen-sau.html")   # trang chuyen sau
     for p in (p_models, p_data, p_html):
         if not os.path.exists(p):
             print("KHONG TIM THAY: %s" % p)

@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VN Macro Dashboard v5.98 | 18/11/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e13;--surface:#111418;--card:#171b21;--card2:#1d2128;--card3:#222730;
+  --border:#252a33;--border2:#2e3540;
+  --text:#e8edf5;--dim:#7a8ba8;--dim2:#96a7be;
+  --green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--blue:#3b82f6;--purple:#8b5cf6;--teal:#14b8a6;
+  --ok:#22c55e;--warn:#f59e0b;--err:#ef4444;
+  /* ── v3.18 PATCH: CSS vars bổ sung ── */
+  --s1:var(--card);--s2:var(--card2);
+  --mono:'IBM Plex Mono','Roboto Mono',Consolas,monospace;
+  --muted:var(--dim2);--amber:var(--yellow);--cyan:#14b8a6;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:12px;line-height:1.6;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+.hdr{background:linear-gradient(135deg,#0d1117 0%,#111827 60%,#0a0f1a 100%);border-bottom:1px solid var(--border);padding:20px 36px 0;}
+.hdr-tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:3px;color:var(--yellow);margin-bottom:6px;text-transform:uppercase;}
+.hdr-title{font-size:29px;font-weight:600;color:#fff;letter-spacing:-0.5px;}
+.hdr-title em{color:var(--yellow);font-style:normal;}
+.hdr-sub{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim2);margin-top:4px;}
+.live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:4px;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.kpi-strip{display:flex;margin-top:16px;border-top:1px solid var(--border);}
+.kpi{flex:1;padding:11px 14px;border-right:1px solid var(--border);min-width:0;overflow:hidden;}
+.kpi:last-child{border-right:none;}
+.kpi-lbl{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin-bottom:4px;}
+.kpi-val{font-size:21px;font-weight:600;line-height:1;font-family:'IBM Plex Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;}
+.kpi-sub{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim2);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.page{max-width:1440px;margin:0 auto;padding:20px 36px 80px;}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr;}.page{padding:12px 16px 60px;}.kpi{min-width:120px;flex:0 0 calc(33% - 4px);}}
+@media(max-width:600px){.g3{grid-template-columns:1fr;}.g2{grid-template-columns:1fr;}.kpi{min-width:100px;flex:0 0 calc(50% - 4px);}}
+.sec{display:flex;align-items:center;gap:10px;padding:18px 0 9px;border-top:1px solid var(--border);margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--yellow);}
+.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+.sec-n{opacity:.4;font-size:12px;}
+.theory{display:inline-block;padding:1px 6px;border-radius:2px;background:rgba(139,92,246,.12);color:var(--purple);border:1px solid rgba(139,92,246,.2);font-size:13px;}
+.new-t{display:inline-block;padding:1px 6px;border-radius:2px;background:rgba(20,184,166,.12);color:var(--teal);border:1px solid rgba(20,184,166,.2);font-size:13px;}
+.badge-live{display:inline-block;padding:2px 8px;border-radius:2px;background:rgba(34,197,94,.12);color:var(--ok);border:1px solid rgba(34,197,94,.25);font-size:13px;font-family:'IBM Plex Mono',monospace;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:14px;max-height:400px;overflow-y:auto;}
+.ctitle{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--yellow);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.g32{display:grid;grid-template-columns:2fr 1fr;gap:10px;}
+.g23{display:grid;grid-template-columns:1fr 2fr;gap:10px;}
+.drow{display:flex;align-items:flex-start;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(37,42,51,.6);}
+.drow:last-child{border-bottom:none;}
+.drow-lbl{font-size:13px;color:var(--dim2);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px;}
+.drow-val{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;text-align:right;margin-left:8px;}
+.drow-sub{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--dim);margin-top:1px;}
+.g{color:var(--ok);}.r{color:var(--red);}.y{color:var(--yellow);}.b{color:var(--blue);}.p{color:var(--purple);}.d{color:var(--dim2);}
+.co{border-left:3px solid;border-radius:3px;padding:9px 12px;font-size:13px;line-height:1.7;margin-top:8px;}
+.co-y{background:rgba(245,158,11,.06);border-color:var(--yellow);}.co-y strong{color:var(--yellow);}
+.co-r{background:rgba(239,68,68,.06);border-color:var(--red);}.co-r strong{color:var(--red);}
+.co-g{background:rgba(34,197,94,.06);border-color:var(--ok);}.co-g strong{color:var(--ok);}
+.co-p{background:rgba(139,92,246,.06);border-color:var(--purple);}.co-p strong{color:var(--purple);}
+.co-b{background:rgba(59,130,246,.06);border-color:var(--blue);}.co-b strong{color:var(--blue);}
+.fx-split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.fx-side{padding:12px 14px;background:var(--card2);}
+.fx-lbl{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--dim);margin-bottom:6px;letter-spacing:1px;text-transform:uppercase;}
+.fx-rate{font-family:'IBM Plex Mono',monospace;font-size:31px;font-weight:600;line-height:1;}
+.fx-meta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim2);margin-top:3px;}
+.fx-fc{margin-top:8px;padding:7px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:12px;}
+.yc-bar{display:flex;align-items:flex-end;gap:6px;height:100px;margin:10px 0;}
+.yc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;justify-content:flex-end;}
+.yc-bar-inner{width:100%;border-radius:2px 2px 0 0;min-height:4px;}
+.yc-lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);text-align:center;white-space:nowrap;}
+.yc-val{font-family:'IBM Plex Mono',monospace;font-size:11px;text-align:center;white-space:nowrap;line-height:1.2;}
+.emp-bar{height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin:5px 0;}
+.emp-fill{height:100%;border-radius:4px;}
+.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.risk-item{padding:9px 10px;border-radius:3px;border:1px solid;}
+.ri-err{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.3);}
+.ri-warn{background:rgba(245,158,11,.06);border-color:rgba(245,158,11,.2);}
+.ri-ok{background:rgba(34,197,94,.05);border-color:rgba(34,197,94,.2);}
+.ri-lbl{font-size:13px;font-weight:500;margin-bottom:3px;}
+.ri-level{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;margin-bottom:3px;}
+.ri-note{font-size:12px;color:var(--dim2);}
+.ri-score{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;float:right;line-height:1;}
+.chain{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:6px 0;}
+.cn{padding:4px 10px;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid;}
+.cn-y{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.25);color:var(--yellow);}
+.cn-r{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.25);color:var(--red);}
+.cn-b{background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.25);color:var(--blue);}
+.chain-arr{color:var(--dim);font-size:12px;}
+.kb-row{display:grid;grid-template-columns:90px 1fr 90px 60px;gap:8px;align-items:center;padding:8px 12px;border-radius:3px;margin-bottom:5px;font-size:13px;border:1px solid transparent;}
+.kb-lbl{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;}
+.kb-desc{color:var(--dim2);font-size:12px;}
+.kb-idx{font-family:'IBM Plex Mono',monospace;font-size:21px;font-weight:600;}
+.kb-prob{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim2);text-align:right;}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{background:var(--bg);font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:6px 10px;text-align:left;border-bottom:1px solid var(--border);font-weight:400;}
+.tbl td{padding:7px 10px;border-bottom:1px solid rgba(37,42,51,.5);font-family:'IBM Plex Mono',monospace;font-size:13px;vertical-align:top;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(245,158,11,.02);}
+.cl-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px;}
+.cl-ok{background:var(--ok);}.cl-warn{background:var(--warn);}.cl-err{background:var(--err);}
+.stale{color:var(--red)!important;font-weight:600;}
+.freq-badge{display:inline-block;padding:2px 7px;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:13px;}
+.fd{background:rgba(34,197,94,.1);color:var(--ok);border:1px solid rgba(34,197,94,.2);}
+.fw{background:rgba(59,130,246,.1);color:var(--blue);border:1px solid rgba(59,130,246,.2);}
+.fm{background:rgba(245,158,11,.1);color:var(--yellow);border:1px solid rgba(245,158,11,.2);}
+.fq{background:rgba(139,92,246,.1);color:var(--purple);border:1px solid rgba(139,92,246,.2);}
+.fa{background:rgba(107,122,147,.1);color:var(--dim2);border:1px solid rgba(107,122,147,.2);}
+.rm-item{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid rgba(37,42,51,.4);}
+.rm-item:last-child{border-bottom:none;}
+.rm-status{font-family:'IBM Plex Mono',monospace;font-size:12px;white-space:nowrap;min-width:90px;}
+.rm-text{font-size:13px;color:var(--dim2);}
+.mbox{padding:10px 12px;background:var(--card2);border-radius:2px;}
+.mbox-lbl{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--dim);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px;}
+.mbox-val{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;line-height:1;}
+.mbox-sub{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--dim2);margin-top:3px;}
+.update-guide{background:var(--card2);border:1px solid var(--border2);border-radius:3px;padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim2);line-height:1.9;}
+.update-guide strong{color:var(--yellow);}
+.update-guide code{background:rgba(245,158,11,.1);padding:1px 5px;border-radius:2px;color:var(--yellow);font-size:12px;}
+.footer{border-top:1px solid var(--border);padding:11px 36px;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim);}
+.sc-overview{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+.sc-kpi{background:var(--s2);border:1px solid var(--border);padding:12px 14px;text-align:center;}
+.sc-kpi-val{font-family:var(--mono);font-size:29px;font-weight:600;line-height:1;}
+.sc-kpi-lbl{font-family:var(--mono);font-size:13px;color:var(--dim);letter-spacing:1px;margin-top:4px;}
+.sc-week{background:var(--s1);border:1px solid var(--border);margin-bottom:14px;overflow:hidden;}
+.sc-week-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--s2);border-bottom:1px solid var(--border);}
+.sc-week-title{font-family:var(--mono);font-size:12px;color:var(--text);font-weight:600;}
+.sc-week-score{font-family:var(--mono);font-size:13px;}
+.sc-bar-wrap{height:6px;background:var(--border);margin:0 14px 8px;}
+.sc-bar-fill{height:100%;transition:width .4s;}
+.sc-items{padding:0 14px 12px;}
+.sc-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);}
+.sc-item:last-child{border-bottom:none;}
+.sc-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.sc-dot-hit{background:rgba(34,197,94,.2);border:1px solid var(--ok);color:var(--ok);}
+.sc-dot-miss{background:rgba(239,68,68,.2);border:1px solid var(--red);color:var(--red);}
+.sc-dot-pend{background:rgba(100,116,139,.2);border:1px solid var(--dim2);color:var(--dim2);}px solid var(--ok);color:var(--ok);}
+.sc-dot-miss{background:rgba(239,68,68,.2);border:1px solid var(--red);color:var(--red);}
+.sc-item-body{flex:1;}
+.sc-item-label{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.5px;}
+.sc-item-vals{display:flex;gap:12px;margin-top:2px;font-size:12px;}
+.sc-pred{color:var(--dim2);font-family:var(--mono);font-size:12px;}
+.sc-actual{font-family:var(--mono);font-size:12px;font-weight:600;}
+.sc-item-note{font-size:12px;color:var(--dim2);margin-top:2px;line-height:1.5;}
+.sc-summary{margin:8px 14px 0;padding:8px 10px;background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.15);border-left:2px solid var(--blue);font-size:12px;color:var(--muted);line-height:1.7;}
+.sc-caveat{margin-top:8px;padding:8px 12px;background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.15);font-size:12px;color:var(--dim2);line-height:1.7;font-family:var(--mono);}
+.ar-trigger{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--s2);border:1px solid var(--border);margin-bottom:14px;}
+.ar-btn{display:flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:var(--blue);font-family:var(--mono);font-size:12px;letter-spacing:1px;cursor:pointer;transition:.2s;}
+.ar-btn:hover{background:rgba(59,130,246,.25);}
+.ar-btn:disabled{opacity:.5;cursor:not-allowed;}
+.ar-status{font-family:var(--mono);font-size:12px;color:var(--dim2);}
+.ar-loading{padding:20px;text-align:center;font-family:var(--mono);font-size:13px;color:var(--muted);}
+.ar-dot{display:inline-block;animation:ar-spin 1.2s linear infinite;}
+@keyframes ar-spin{to{transform:rotate(360deg);}}
+.ar-auto-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:var(--ok);font-family:var(--mono);font-size:13px;letter-spacing:1px;}
+/* v3.18 PATCH badge */
+.patch-badge{display:inline-block;padding:1px 7px;border-radius:2px;background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.3);color:var(--cyan);font-family:var(--mono);font-size:11px;margin-left:6px;}
+</style>
+</head>
+
+<!-- ═══ DATA BLOCK — VN MACRO DASHBOARD v3.18 ═══════════════════
+  v3.18 · 12/04/2026 — Patch release: Fix 18 lỗi từ review
+  THAY ĐỔI SO VỚI v3.17:
+  [FIX] xang_ron95.value: 26.975 → 23.543đ (note vs value mismatch)
+  [FIX] tg_tu_do_mua.value: 27.050 → 26.910đ
+  [FIX] tg_tu_do_ban.value: 27.100 → 26.960đ
+  [FIX] vcb_tienmat.value: 26.200 → 26.111đ
+  [FIX] ls_omo.value: 4.5 → 4.0%
+  [FIX] uob_q2.value: 26.400 → 26.100đ
+  [FIX] daysSince() hardcoded date → new Date()
+  [FIX] AR_MODEL → claude-sonnet-4-6
+  [FIX] CSS vars --s1 --s2 --mono --muted --amber --cyan
+  [FIX] PPP premium calc dùng midpoint
+  [FIX] KPI kb_now truncated
+  [FIX] renderOilPath CSS vars
+  [NEW] v3.16 + v3.17 + v3.18 changelog entries
+  [NEW] Risk matrix updated post-ceasefire (12 items revised)
+  [NEW] Scorecard forecasts id fields
+  [NEW] Browser title auto-update từ D.meta
+════════════════════════════════════════════════════════════════ -->
+<script src="data.js"></script>
+
+<body>
+<div class="hdr">
+  <div style="font-size:13px;margin-bottom:6px"><a href="./" style="color:#7fb3d5">← Bản dễ đọc: Kinh tế Việt Nam tuần này</a></div>
+  <div class="hdr-tag">// VN Macro Dashboard · <span class="live-dot"></span>Data-driven v<span id="h-ver"></span> · <span id="h-date"></span> · EMP·Gap CCS·C/D Macro·KB Hormuz</div>
+  <div class="hdr-title">VN <em>MACRO</em> DASHBOARD <span class="patch-badge" id="patch-note"></span></div>
+  <div class="hdr-sub" id="h-sub"></div>
+  <div class="kpi-strip" id="kpi-strip"></div>
+</div>
+
+<div class="page">
+<div class="sec"><span class="sec-n">I</span> Tỷ Giá USD/VND · DXY · EMP Index <span class="theory">IRP · EMP · PPP</span></div>
+<div class="g3">
+  <div class="card" style="grid-column:span 2">
+    <div class="ctitle">TỶ GIÁ GIAO DỊCH THỰC TẾ <span id="fx-ts" class="d mono" style="font-size:12px"></span></div>
+    <div class="fx-split" id="fx-split"></div>
+    <div id="fx-bottom" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">TG TỰ DO & EMP INDEX <span class="theory">EMP</span></div>
+    <div id="fx-tudo"></div>
+  </div>
+</div>
+<div class="g2" style="margin-top:10px">
+  <div class="card"><div class="ctitle">DXY & THỊ TRƯỜNG MỸ <span class="theory">IRP</span></div><div id="panel-dxy"></div></div>
+  <div class="card"><div class="ctitle">VÀNG THẾ GIỚI & SJC</div><div id="panel-gold"></div></div>
+</div>
+
+<div class="sec"><span class="sec-n">II</span> Oil Market Monitor — Brent · Hormuz · PPP War Premium <span class="theory">PPP · BOP</span></div>
+<div class="g3">
+  <div class="card"><div class="ctitle">BRENT/WTI SPOT & FUTURES</div><div id="panel-oil"></div></div>
+  <div class="card"><div class="ctitle">DỰ BÁO GIÁ DẦU Q4/2026 – Q1/2027 THEO KỊCH BẢN <span class="theory">PPP · KB</span></div><div id="panel-oil-path"></div></div>
+  <div class="card"><div class="ctitle">PPP WAR PREMIUM CALCULATOR <span class="theory">PPP</span></div><div id="panel-ppp-war"></div></div>
+</div>
+
+<div class="sec"><span class="sec-n">II-b</span> Brent → CPI VN Transmission <span class="theory">PPP · UOB Calibrated</span></div>
+<div class="card" id="panel-cpi-trans"></div>
+<div class="sec"><span class="sec-n">II-c</span> Xăng Dầu VN & Quỹ BÔXD</div>
+<div class="card" id="panel-xang"></div>
+
+<div class="sec"><span class="sec-n">III</span> TT2 & OMO · LDR Cấu Trúc <span class="theory">hqla_transform · cd_macro · irp_covered</span></div>
+<div class="g3">
+  <div class="card" style="grid-column:span 2"><div class="ctitle">YIELD CURVE TT2 & GAP IRP <span class="theory">IRP</span></div><div id="panel-yc"></div></div>
+  <div class="card"><div class="ctitle">NGHIỆP VỤ THỊ TRƯỜNG MỞ (OMO) <span class="theory">hqla_transform</span></div><div id="panel-omo"></div></div>
+</div>
+
+<div class="sec"><span class="sec-n">III-b</span> Truyền Dẫn Lãi Suất Theo Kỳ Hạn <span class="theory">Số gốc NHNN · chấm hàng tuần</span></div>
+<div class="card" id="panel-transmission"></div>
+
+<div class="sec"><span class="sec-n">IV</span> Lãi Suất Huy Động TT1 · CPI <span class="theory">PPP · IRP</span> <span class="new-t">≠ LS TT2</span></div>
+<div class="g2">
+  <div class="card"><div class="ctitle">TT1 — LS TIỀN GỬI DÂN & DN <span class="theory">PPP · IRP</span></div><div id="panel-tt1"></div></div>
+  <div class="card"><div class="ctitle">CPI & LẠM PHÁT</div><div id="panel-cpi"></div></div>
+</div>
+
+<div class="sec"><span class="sec-n">V</span> BOP · Thương Mại · Cước Vận tải Biển <span class="theory">Mundell-Fleming</span></div>
+<div class="g2">
+  <div class="card"><div class="ctitle">BOP & RỦI RO CHUỖI CUNG ỨNG <span class="theory">Mundell-Fleming</span></div><div id="panel-bop"></div></div>
+  <div class="card"><div class="ctitle">CƯỚC CONTAINER — PROXY CHUỖI CUNG ỨNG <span class="theory">CPI Chi phí đẩy</span></div><div id="panel-freight"></div></div>
+</div>
+
+<div class="sec"><span class="sec-n">VI</span> M2 · Dòng Tiền Ròng · NSNN → LS LNH · ĐTC <span class="theory">dong_tien_rong · kbnn_liquidity</span></div>
+<div class="g3">
+  <div class="card"><div class="ctitle">M2 & DÒNG TIỀN RÒNG <span class="theory">dong_tien_rong</span></div><div id="panel-m2"></div></div>
+  <div class="card"><div class="card-t"><span class="sec-n">III-b</span> TIỀN NỘI SINH — CƠ CHẾ TẠO TIỀN THỰC TẾ <span class="theory">Endogenous Money · Bank of England 2014</span></div><div id="panel-endogenous"></div></div>
+  <div class="card"><div class="ctitle">NSNN → M2 → LS LNH <span class="theory">kbnn_liquidity</span></div><div id="panel-nsnn"></div></div>
+  <div class="card"><div class="ctitle">ĐẦU TƯ CÔNG 2026 <span class="theory">kbnn_liquidity</span></div><div id="panel-dtc"></div></div>
+</div>
+
+<div class="sec"><span class="sec-n">VII</span> Lịch Nghĩa Vụ Thuế DN — Điểm Trũng Thanh Khoản <span class="theory">TT2 Spike</span></div>
+<div class="card" id="panel-tax"></div>
+
+<div class="sec"><span class="sec-n">VIII</span> Ma Trận Rủi Ro — 12 Yếu Tố <span class="new-t">Cập nhật post-ceasefire 10/4</span></div>
+<div class="card" id="panel-risk"></div>
+
+<div class="sec"><span class="sec-n">IX</span> Confluence Alert — Cảnh Báo Đồng Pha <span class="theory">Systemic Risk</span></div>
+<!-- confluence card removed v4.04 -->
+
+<div class="sec"><span class="sec-n">X</span> Fed & Chính Sách Tiền Tệ Mỹ · Kịch Bản Dầu/Hormuz</div>
+<div class="g2">
+  <div class="card"><div class="ctitle">FED FOMC & DOT PLOT</div><div id="panel-fed"></div></div>
+  <div class="card"><div class="ctitle">KỊCH BẢN DẦU & HORMUZ — 4 KB</div><div id="panel-kb"></div></div>
+</div>
+
+<div class="sec" style="border-left:3px solid #ef4444;padding-left:12px"><span class="sec-n" style="background:#ef4444">T</span> Chính sách Mỹ <span class="badge-live" style="background:#ef444420;color:#ef4444">● Cập nhật theo phát ngôn</span> <span class="theory">Đầu vào của khung kịch bản KB-A/B/C/D</span></div>
+<div class="card" id="panel-trump"></div>
+
+<div class="sec"><span class="sec-n">XI</span> Tín Hiệu Tuần · Dự Báo Q3/2026</div>
+<div class="card" id="panel-signals"></div>
+<div class="sec"><span class="sec-n">XI-B</span> Giả Định Nền · Cảnh Báo Vỡ Sớm</div>
+<div class="card" id="panel-assumptions"></div>
+
+<div class="sec"><span class="sec-n">XII</span> Review & Roadmap 2026</div>
+<div class="g2">
+  <div class="card">
+  <div class="ct">🕸️ LƯỚI AN TOÀN RENDER <span class="mono" style="font-size:10px;color:var(--dim)">field mô hình có gọi nhưng chưa có chỗ trong panel</span></div>
+  <div id="panel-luoi-antoan"></div>
+</div>
+  <div class="card">
+  <div class="ct">🔄 DATA FRESHNESS AUDIT <span class="mono" style="font-size:10px;color:var(--dim)">tự động quét mỗi lần load</span></div>
+  <div id="panel-freshness"><span style="color:var(--dim)">Đang quét...</span></div>
+</div>
+<div class="card"><div class="ctitle">CHANGELOG <span class="patch-badge">v3.55</span></div><div id="panel-changelog"></div></div>
+  <div class="card"><div class="ctitle">ROADMAP — PENDING ACTIONS</div><div id="panel-roadmap"></div></div>
+</div>
+
+<div class="sec"><span class="sec-n">XIII</span> Update Checklist <span class="badge-live">● Auto từ D.checklist · daysSince() fixed v3.18</span></div>
+<div class="g2">
+  <div class="card">
+    <div class="ctitle">CHECKLIST <span id="cl-sum" class="d mono" style="font-size:12px"></span></div>
+    <table class="tbl"><thead><tr><th></th><th>Biến số</th><th>Cập nhật</th><th>Nguồn</th><th>Tần suất</th></tr></thead>
+    <tbody id="cl-body"></tbody></table>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="card">
+      <div class="ctitle">HƯỚNG DẪN CẬP NHẬT</div>
+      <div class="update-guide">
+        <strong>Quy trình:</strong><br>
+        1. Mở file HTML · tìm <code>const D = {</code><br>
+        2. Sửa <code>value</code>, <code>updated</code>, <code>note</code><br>
+        3. Lưu → dashboard tự render lại<br><br>
+        <strong>Tần suất:</strong><br>
+        · Daily: NHNN TC · VCB · DXY · Brent · Vàng · OMO<br>
+        · Weekly: Hormuz · LS LNH · Yield Curve · KB · Cước<br>
+        · Monthly: CPI · XK/NK · FDI · M2 · NSNN · ĐTC<br>
+        · Adhoc: Xăng kỳ · Fed FOMC · Trump events<br><br>
+        <strong>v3.18 FIX — checklist giờ tính đúng số ngày</strong>
+      </div>
+    </div>
+    <div class="card"><div class="ctitle">THỐNG KÊ</div><div id="stat-body"></div></div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  <div>VN Macro Dashboard v<span id="f-ver"></span> · <span id="f-date"></span> · EMP·Gap CCS·C/D Macro·KB Hormuz</div>
+  <div id="f-cl"></div>
+  <div>Data-driven · Chỉ sửa D.xxx để cập nhật</div>
+</div>
+
+<div class="page">
+
+<div id="autocommit-ui" style="margin-top:10px;padding:12px 16px;background:var(--s2);border:1px solid rgba(34,197,94,.2);border-radius:3px;display:flex;align-items:center;justify-content:space-between">
+  <div>
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--ok);margin-bottom:4px">🔑 AUTO-COMMIT TO GITHUB</div>
+    <div style="font-size:11px;color:var(--dim2)" id="commit-status">Token: <span id="tok-status">Checking...</span></div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button onclick="saveToken()" style="padding:6px 12px;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:var(--blue);font-family:var(--mono);font-size:11px;cursor:pointer;border-radius:2px">🔑 Set Token</button>
+    <button onclick="autoCommit()" id="commit-btn" style="padding:6px 14px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:var(--ok);font-family:var(--mono);font-size:11px;cursor:pointer;border-radius:2px">⬆ Commit Now</button>
+  </div>
+</div>
+<div class="sec"><span class="sec-n">XIV</span> Model Scorecard — Độ Chính Xác Dự Báo Hàng Tuần <span class="theory">Backtesting · Transparency</span></div>
+<div class="ar-trigger">
+  <div>
+    <div style="font-family:var(--mono);font-size:12px;color:var(--text);font-weight:600">
+      <span class="ar-auto-badge">⚡ AUTO</span> AI tự động search và chấm điểm dự báo tuần trước mỗi thứ Hai
+    </div>
+    <div class="ar-status" id="ar-last-run">Đang kiểm tra...</div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="ar-btn" id="ar-run-btn" onclick="runAutoReview()">
+      <span id="ar-btn-icon">🔄</span> CHẠY REVIEW NGAY
+    </button>
+    <button class="ar-btn" style="background:rgba(239,68,68,.1);font-size:11px;padding:4px 10px"
+      onclick="localStorage.removeItem('anthropic_api_key');alert('Đã xóa API key')">🔑 Đổi API Key</button>
+  </div>
+</div>
+<div class="card" style="margin-bottom:16px">
+  <div class="ctitle">TỔNG QUAN HIỆU SUẤT <span class="theory">AI tự động · Thứ Hai · web_search</span></div>
+  <div id="scorecard-overview"></div>
+  <div id="scorecard-calibration" style="margin-top:12px"></div>
+</div>
+<div id="scorecard-weeks"></div>
+</div>
+
+<script>
+// ═══ ASSUMPTIONS (3/9/2026) — GIA DINH NEN cua cac du bao dang chay ═══
+// Ly do: bang cham diem cho thay CPI 3 kenh chi 27% KHONG phai do model sai,
+// ma do GIA DINH DAU VAO sai (Brent du bao $65-72 vs thuc te $92-96).
+// Bang nay giup phat hien gia dinh VO SOM thay vi cho den ky cham diem.
+const ASSUMPTIONS = [
+  { id: 'fed_t9', gt: 'Fed tang 25bp thang 9/2026 va tang THEM it nhat 1 lan truoc cuoi nam',
+    duBaoPhuThuoc: 'Toan bo du bao ty gia Q4 (TC 25.700-25.950, VCB 26.400-26.700) · Gap CCS 1M',
+    nguongVo: 'Fed GIU NGUYEN ca T10 LAN T12, hoac phat tin hieu dao chieu cat giam',
+    kiemTra: 'field fed.prob_hold — neu xac suat tang < 40% keo dai 1 tuan',
+    trangThai: 'DUNG MOT PHAN', mocKiemChung: '✅ DA XAC NHAN 16/9',
+    hienTai: '✅ VE DA TANG: 25bp ngay 16/9 len 3,75-4,00%, vote 12-0 · ⚠️ VE LAN TANG THU HAI: xac suat T10 SUP tu 64% xuong 28% (CME 2/10) — NHUNG xac suat GIU den T12 chi 13,3%, tuc thi truong khong bo lan tang ma DOI sang T12. Williams 13/10: "them 1 lan tang la phu hop trong nam nay, 2027 khong can tang". Gia dinh VAN DUNG nhung thoi diem lui 6 tuan → du bao ty gia Q4 can keo dai duoi theo' },
+  { id: 'brent_san', gt: 'Brent KHONG sup ve vung $60-70',
+    duBaoPhuThuoc: 'TT1 khong giam (CPI khong ha manh) · 3 forecast mat bang moi',
+    nguongVo: 'Brent < $80 lien tuc 2 tuan',
+    kiemTra: 'field oil.brent',
+    trangThai: 'DUNG', mocKiemChung: 'lien tuc',
+    hienTai: '⭐ 104,85 (13/10), dinh chu ky 108,30 (28/9) — CACH CUC XA nguong vo 80. Dao dong 101-108 suot 3 tuan. ⚠️ BIEN SO MOI 13/10: My tam do trung phat nhien lieu Nga, Nga cung cap diesel toan cau — yeu to GIAM gia co tinh cau truc dau tien, can theo doi 2-3 tuan' },
+  { id: 'hormuz_dong', gt: 'Hormuz CHUA mo lai binh thuong',
+    duBaoPhuThuoc: 'Khung KB-C 40% base case (doi 22/9) · war premium · du bao Brent',
+    nguongVo: 'Luu luong qua Hormuz > 70% muc 2025',
+    kiemTra: 'field oil.hormuz_tau (Kpler)',
+    trangThai: 'DUNG', mocKiemChung: 'hang tuan',
+    hienTai: '⚠️ KHONG CO SO MOI tu 19/8 (40% muc 2025, transits 73/tuan) — theo doi gian tiep qua gia. Houthi mo rong muc tieu sang Saudi (san bay Riyadh 10-11/10)' },
+  { id: 'wf_san', gt: 'WF (trai phieu NH) giu >= 7,5%',
+    duBaoPhuThuoc: 'San chi phi von cho TT1 · forecast (2) mat bang moi',
+    nguongVo: 'Co dot phat hanh TMCP duoi 7,5%',
+    kiemTra: 'HNX/CBIS — cbonds.hnx.vn',
+    trangThai: 'DUNG', mocKiemChung: 'hang thang',
+    hienTai: '⚠️ KHONG CO DOT PHAT HANH MOI trong T10 (da tim 14/10) · So gan nhat: VIB 9,0% (3 nam) · HDBank 8,5-9,0% · VCB 7,9-8,0% · ⭐ DAO NGUOC DANG CHU Y: WF 7,9-9,0% nay THAP HON tang thoa thuan TT1 (tu 9,0%, uu dai 9,6%) → trai phieu da re hon huy dong dan cu o bien' },
+  { id: 'nfa_mong', gt: 'Du tru ngoai hoi VAN mong (<3 thang nhap khau)',
+    duBaoPhuThuoc: 'Tran ngoai hoi khoa du dia noi long · du bao TT1 khong giam',
+    nguongVo: 'NHNN mua rong lon, du tru > 110 ty USD',
+    kiemTra: 'field bop.du_tru / m2.nfa_dtnh',
+    trangThai: 'DUNG', mocKiemChung: 'theo quy',
+    hienTai: '87,6 ty USD, duoi 2 thang nhap khau (Fitch 6/8)' },
+  { id: 'cpi_ha', gt: 'CPI ha nhiet ve duoi muc tieu 4,5%',
+    duBaoPhuThuoc: 'Du bao TT1 co the giam Q1/2027 · gia dinh NHNN co du dia noi long',
+    nguongVo: 'CPI thang > 4,7% YoY',
+    kiemTra: 'field cpi.t3_forecast — cong bo ngay 3 hang thang',
+    trangThai: 'VO', mocKiemChung: 'hang thang',
+    hienTai: '⚠️⚠️ VO SAU NHAT TU TRUOC DEN NAY: CPI T9 = 5,08% YoY (+0,62% MoM) — VUOT MOC 5%, vuot nguong vo (4,7%) 0,38dpt · BQ 9T 4,52% DA VUOT muc tieu ca nam 4,5% · Lam phat co ban BQ 9T 4,26% · Nhom giao thong +11,67% (cao nhat 11 nhom) · ⭐ XAC NHAN CO CHE: xang E10 tang 16,6% trong 4 tuan (24.239d ngay 10/9 → 28.254d ngay 8/10) → ky dieu hanh 15/10 du bao GIAM la co hoi ha nhiet dau tien · HE QUA: gia dinh "NHNN co du dia noi long" DA SUP, khong con la rui ro ma la thuc te' },
+  { id: 'room_con', gt: 'Room tin dung CHUA bi xoa bo',
+    duBaoPhuThuoc: 'Gia dinh NH chay room truoc 31/12 → Q4 la mua cao diem',
+    nguongVo: 'NHNN cong bo bo room chinh thuc',
+    kiemTra: 'field m2.room_tindung',
+    trangThai: 'DUNG', mocKiemChung: 'hang thang',
+    hienTai: 'Chua bo ve danh nghia, dang noi thuc chat (CV 4551 29/5 + CV 8509 17/9 loai tru BDS/nha hang/khach san/du lich) · ⭐ SO MOI 30/9: tin dung 20,75 trieu ty = +11,59% YTD, con ~3,4dpt (~630k ty) phai chay trong Q4 de dat muc tieu 15% → GIA DINH Q4 LA MUA CAO DIEM DUOC XAC NHAN BANG SO · NHNN (13/8) tuyen bo se GIAM room 2027 voi NH khong thuc hien chi dao ha lai suat' }
+];
+
+// ═══ GLOBAL ERROR HANDLER (v4.03) ═══
+window.addEventListener('error', function(ev){
+  try {
+    let b = document.getElementById('err-banner');
+    if(!b){
+      b = document.createElement('div');
+      b.id = 'err-banner';
+      b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#7f1d1d;color:#fff;padding:8px 16px;font:12px monospace;';
+      document.body.prepend(b);
+    }
+    b.textContent = '⚠️ RENDER ERROR: ' + (ev.message||'unknown') + ' @ line ' + (ev.lineno||'?') + ' — một số panel có thể không hiển thị. Báo Claude để sửa.';
+  } catch(_){}
+});
+
+// ═══════════════════════════════════════════════════════════
+// RENDER ENGINE v3.18 — All patches applied
+// ═══════════════════════════════════════════════════════════
+const fmt=(n,d=0)=>{if(n==null)return'—';if(typeof n==='string')return n;return Number(n).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});};
+const v=o=>o?.value??'—';const u=o=>o?.updated??'';const n=o=>o?.note??'';
+const short=s=>{if(!s||s==='—')return s;const m=s.match(/^([^·(]+)/);return m?m[1].trim().replace(/\s+$/,''):s.substring(0,20);};
+const drow=(lbl,val,cls='',sub='',src='')=>
+  `<div class="drow"><div class="flex1"><div class="drow-lbl">${lbl}${src?`<span class="mono" style="font-size:11px;color:var(--dim);margin-left:4px">${src}</span>`:''}${sub?`<div class="drow-sub">${sub}</div>`:''}</div></div><div class="drow-val ${cls}">${val}</div></div>`;
+const mbox=(lbl,val,sub,cls)=>
+  `<div class="mbox"><div class="mbox-lbl">${lbl}</div><div class="mbox-val ${cls}">${val}</div>${sub?`<div class="mbox-sub">${sub}</div>`:''}</div>`;
+
+// FIX BUG #1: daysSince() — dùng new Date() thay vì ngày cứng
+function daysSince(ds){
+  if(!ds)return 999;
+  const[d,m,y]=ds.split('/').map(Number);
+  return Math.round((new Date()-new Date(y,m-1,d))/86400000);
+}
+
+// FIX IMP #4: browser title tự cập nhật
+document.title=`VN Macro Dashboard v${D.meta.version} | ${D.meta.date}`;
+
+// HEADER
+document.getElementById('h-ver').textContent=D.meta.version;
+document.getElementById('h-date').textContent=D.meta.date;
+document.getElementById('h-sub').textContent=`v${D.meta.version} · ${D.meta.date} · ${D.meta.note}`;
+document.getElementById('patch-note').textContent='v3.57';
+document.getElementById('f-ver').textContent=D.meta.version;
+document.getElementById('f-date').textContent=D.meta.date;
+
+// EMP calculation (moved up before kpi-strip)
+const empStr_=String(v(D.fx.spread_emp));
+const empInverted=empStr_.includes('INVERTED');
+const empMatchInv_=empStr_.match(/INVERTED[\s-]*(\d+)/i);
+const empMatchPos_=empStr_.match(/(?:^|[~\s])(\d{1,3}(?:[.,]\d+)?)[đd]/);
+const empSign_=empInverted?-1:1;
+const empNum_=empMatchInv_?parseFloat(empMatchInv_[1]):empMatchPos_?parseFloat(empMatchPos_[1].replace(',','.')):0;
+const emp=empSign_*empNum_;
+const empPct=empInverted?0:Math.min(100,Math.abs(emp)/2000*100);
+const empC=empInverted?'b':emp>1500?'r':emp>800?'r':emp>600?'y':'g';
+const empColor=empInverted?'var(--blue)':emp>800?'var(--red)':emp>600?'var(--yellow)':'var(--ok)';
+const empLbl=empInverted?'🔵 INVERTED':emp>1500?'🔴🔴 EXTREME':emp>1000?'🔴 CRITICAL':emp>600?'🟡 ALERT':'🟢 Normal';
+
+// FIX JS #5: KPI strip — kb_now truncated
+const kbShort=v(D.hormuz.kb_now).split('·')[0].trim();
+document.getElementById('kpi-strip').innerHTML=(()=>{ 
+  // [v4.06] KPI extractors: số ngắn thay vì narrative dài bị cắt cụt
+  const numFrom = (s, re_) => { const m = String(s).match(re_); return m ? m[0] : null; };
+  // EMP: dùng biến emp đã parse sẵn ở trên (hỗ trợ cả âm)
+  const empStr2 = String(v(D.fx.spread_emp));
+  const empNeg = /AM NHAT|EMP am|-\d+d/i.test(empStr2) && !empInverted;
+  const empNegNum = empStr2.match(/\(?-(\d+)[đd]/);
+  const empDisplay = empInverted ? 'INV '+emp+'đ ↓' : empNeg && empNegNum ? '−'+empNegNum[1]+'đ' : '+'+emp+'đ';
+  const empClass = empInverted ? 'b' : (empNeg ? 'g' : (emp>300?'r':emp>150?'y':'g'));
+  const empSub = empNeg ? 'Chợ đen DƯỚI VCB · chưa phản ánh Brent $79' : 'Chợ đen − VCB bán';
+  // Brent: extract $XX.XX
+  const brentNum = numFrom(v(D.oil.brent), /\$[\d.]+/) || '—';
+  // LS HĐV: NHNN avg 6.01% (thay cho LS đỉnh 12T stale từ T4)
+  // Hormuz: extract trạng thái ngắn
+  const hormuzAll = String(v(D.oil.brent))+String(v(D.fx.spread_emp))+String(v(D.hormuz.kb_now));
+  const hormuzStatus = /Hormuz.{0,30}(dong|DONG)|until further notice|dong Hormuz/i.test(hormuzAll) ? 'ĐÓNG' : short(kbShort).substring(0,12);
+  return `
+  <div class="kpi"><div class="kpi-lbl">NHNN TC</div><div class="kpi-val y">${fmt(v(D.fx.nhnn_tc))}</div><div class="kpi-sub">Trần ±5%: ${fmt(v(D.fx.nhnn_tran))}</div></div>
+  <div class="kpi"><div class="kpi-lbl">VCB Bán ra</div><div class="kpi-val r">${fmt(v(D.fx.vcb_ban))}</div><div class="kpi-sub">${Math.round(v(D.fx.vcb_ban)/v(D.fx.nhnn_tran)*1000)/10}% trần · ${u(D.fx.vcb_ban)}</div></div>
+  <div class="kpi"><div class="kpi-lbl">EMP Spread</div><div class="kpi-val ${empClass}">${empDisplay}</div><div class="kpi-sub">${empSub}</div></div>
+  <div class="kpi"><div class="kpi-lbl">Brent Crude</div><div class="kpi-val y">${brentNum}</div><div class="kpi-sub">Hormuz đóng · +10% tuần · kỳ xăng 17/7</div></div>
+  <div class="kpi"><div class="kpi-lbl">LS HĐV thực tế 6-12T</div><div class="kpi-val r">8–9%</div><div class="kpi-sub">Thỏa thuận T7 · niêm yết 7-7,8% · NHNN avg 6,01% (blended)</div></div>
+  <div class="kpi"><div class="kpi-lbl">KB Dominant</div><div class="kpi-val r">KB-D 50%</div><div class="kpi-sub">Escalation · Brent Q3 $80-95</div></div>
+  <div class="kpi"><div class="kpi-lbl">Hormuz</div><div class="kpi-val r">${hormuzStatus}</div><div class="kpi-sub">until further notice · 3 tàu bị tấn công</div></div>
+  <div class="kpi"><div class="kpi-lbl">Fed Rate</div><div class="kpi-val b">${v(D.fed.rate_range)}%</div><div class="kpi-sub">Dot plot 3.8% · US10Y 4,59% · CPI Mỹ 14/7</div></div>`;
+})();
+
+// I. FX
+document.getElementById('fx-ts').textContent=`VCB: ${u(D.fx.vcb_mua)} · TC: ${u(D.fx.nhnn_tc)}`;
+document.getElementById('fx-split').innerHTML=`
+  <div class="fx-side">
+    <div class="fx-lbl">↑ Mua vào · Xuất khẩu bán USD</div>
+    <div class="fx-rate g">${fmt(v(D.fx.vcb_mua))}</div>
+    <div class="fx-meta">VCB CK · ${u(D.fx.vcb_mua)}</div>
+    <div class="fx-fc">Dự báo: <strong>${v(D.fx.forecast_mua)}</strong><br><span style="font-size:11px;color:var(--dim2)">${n(D.fx.forecast_mua)}</span></div>
+    <div class="mono" style="font-size:12px;color:var(--dim2);margin-top:6px">Tiền mặt: ${fmt(v(D.fx.vcb_tienmat))}</div>
+  </div>
+  <div class="fx-side">
+    <div class="fx-lbl">↓ Bán ra · Nhập khẩu mua USD</div>
+    <div class="fx-rate r">${fmt(v(D.fx.vcb_ban))}</div>
+    <div class="fx-meta">VCB · ${u(D.fx.vcb_ban)}</div>
+    <div class="fx-fc">Dự báo: <strong>${v(D.fx.forecast_ban)}</strong><br><span style="font-size:11px;color:var(--dim2)">${n(D.fx.forecast_ban)}</span></div>
+    <div class="mono" style="font-size:12px;color:var(--dim2);margin-top:6px">Dự báo tổ chức giữ để đối chiếu — UOB Q2: ${fmt(v(D.fx.uob_q2))}</div>
+  </div>`;
+document.getElementById('fx-bottom').innerHTML=`
+  <div class="g3" style="gap:6px;margin-bottom:6px">
+    ${mbox(`NHNN TC (${u(D.fx.nhnn_tc)})`,fmt(v(D.fx.nhnn_tc)),'','y')}
+    ${mbox('NHNN Trần ±5%',fmt(v(D.fx.nhnn_tran)),'','r')}
+    ${mbox('NHNN Sàn ±5%',fmt(v(D.fx.nhnn_san)),'','g')}
+  </div>
+  <div class="mono" style="font-size:12px;color:var(--dim2)">
+    Bid–Ask VCB: <strong class="y">${fmt(v(D.fx.vcb_ban)-v(D.fx.vcb_mua))}đ</strong>
+    &nbsp;·&nbsp; Spread TC↔VCBbán: <strong class="y">${fmt(v(D.fx.vcb_ban)-v(D.fx.nhnn_tc))}đ</strong>
+    &nbsp;·&nbsp; UOB Q2 target: <strong class="b">${fmt(v(D.fx.uob_q2))}</strong>
+  </div>
+  <div class="co co-y" style="margin-top:8px;font-size:11px;line-height:1.6"><strong>Diễn biến TC NHNN:</strong> ${n(D.fx.nhnn_tc)}</div>
+  <div class="co co-b" style="margin-top:6px;font-size:11px;line-height:1.6"><strong>🏛️ Tỷ giá tham khảo Cục QLNH:</strong> ${v(D.fx.tg_cucqlnh)}<br><span style="color:var(--dim2);font-size:10px">${n(D.fx.tg_cucqlnh)}</span></div>`;
+
+// EMP vars computed above (moved before kpi-strip)
+document.getElementById('fx-tudo').innerHTML=`
+  ${drow('TG tự do mua',fmt(v(D.fx.tg_tu_do_mua))+'đ','g',u(D.fx.tg_tu_do_mua))}
+  ${drow('TG tự do bán',fmt(v(D.fx.tg_tu_do_ban))+'đ','r',n(D.fx.tg_tu_do_ban))}
+  ${drow('EMP Spread',fmt(emp)+'đ',empC,'Ngưỡng: >600đ ALERT · >800đ CRITICAL')}
+  <div class="emp-bar"><div class="emp-fill" style="width:${empInverted?'100':empPct.toFixed(1)}%;background:${empInverted?'linear-gradient(90deg,var(--blue),rgba(59,130,246,0.3))':empColor};opacity:${empInverted?'0.5':'1'}"></div></div>
+  <div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--dim)"><span>0</span><span>600đ</span><span>800đ</span><span>1.000đ</span></div>
+  <div class="co co-${empC}" style="margin-top:8px"><strong>EMP: ${empLbl} (${fmt(emp)}đ)</strong><br>${n(D.fx.spread_emp)}</div>`;
+
+document.getElementById('panel-dxy').innerHTML=`
+  ${drow('DXY Index',v(D.dxy.value),'y',u(D.dxy.value)+' · '+n(D.dxy.value))}
+  <div class="co co-y" style="margin-top:8px"><strong>DXY ${v(D.dxy.value)}</strong> · cập nhật ${u(D.dxy.value)}<br>Brent ${v(D.oil.brent)} · war premium ${v(D.ppp_war.war_premium)} trên nền ${v(D.ppp_war.base_brent)} USD</div>`;
+document.getElementById('panel-gold').innerHTML=`
+  ${drow('Vàng TG',v(D.gold.tg_usd)+' USD/oz','y',u(D.gold.tg_usd))}
+  ${drow('SJC Mua',v(D.gold.sjc_mua),'g',u(D.gold.sjc_mua))}
+  ${drow('SJC Bán',v(D.gold.sjc_ban),'r',u(D.gold.sjc_ban))}`;
+
+// II. OIL
+document.getElementById('panel-oil').innerHTML=`
+  ${drow('Brent crude','$'+v(D.oil.brent)+'/thùng','y',u(D.oil.brent)+' · '+n(D.oil.brent))}
+  ${drow('WTI crude','$'+v(D.oil.wti)+'/thùng','y',u(D.oil.wti))}
+  ${drow('Spread Spot–T5',v(D.oil.spread_futures),'r',n(D.oil.spread_futures))}
+  ${drow('IEA Release',v(D.oil.iea_release),'b',n(D.oil.iea_release))}
+  ${drow('Goldman Q3/2026',v(D.oil.goldman_q1),'y',n(D.oil.goldman_q1))}
+  ${drow('Goldman Q4/2026',v(D.oil.goldman_q2),'g',n(D.oil.goldman_q2))}`;
+
+// FIX JS #3: renderOilPath — dùng var màu đúng
+// KB_DESC — mo ta kich ban, SUA O DAY la doi het nhan (tranh hardcode rai rac)
+const KB_DESC = {
+  A: 'Deal thật sự — Hormuz mở lại bình thường',
+  B: 'Xung đột chu kỳ — mặt bằng giá cũ ($88-100)',
+  C: '⭐ BASE CASE — đình trệ kéo dài, Hormuz vẫn đóng',
+  D: 'Leo thang toàn diện — chiến dịch quân sự lớn'
+};
+
+function renderOilPath(){
+  const el=document.getElementById('panel-oil-path');
+  if(!el)return;
+  const kbs=[
+    {label:`KB-A (${v(D.hormuz.kba)}) · ${KB_DESC.A}`,cls:'g',value:v(D.oil.price_path_kba),note:n(D.oil.price_path_kba)},
+    {label:`KB-B (${v(D.hormuz.kbb)}) · ${KB_DESC.B}`,cls:'y',value:v(D.oil.price_path_kbb),note:n(D.oil.price_path_kbb)},
+    {label:`KB-C (${v(D.hormuz.kbc)}) · ${KB_DESC.C}`,cls:'r',value:v(D.oil.price_path_kbc),note:n(D.oil.price_path_kbc)},
+    {label:`KB-D (${v(D.hormuz.kbd)}) · ${KB_DESC.D}`,cls:'r',value:v(D.oil.price_path_kbd),note:n(D.oil.price_path_kbd)},
+    {label:'Lưu lượng tàu qua Hormuz (UKMTO)',cls:'b',value:v(D.oil.hormuz_tau),note:u(D.oil.hormuz_tau)+' · '+n(D.oil.hormuz_tau)},
+  ];
+  const refs=[
+    {label:'Pre-war base (Feb 2026)',cls:'d',value:v(D.oil.brent_baseline),note:n(D.oil.brent_baseline)},
+    {label:'EIA Q3-Q4 (post-deal)',cls:'d',value:v(D.oil.eia_q3_base),note:n(D.oil.eia_q3_base)},
+    {label:'Goldman Q3-Q4 (revised)',cls:'b',value:v(D.oil.goldman_q2),note:n(D.oil.goldman_q2)},
+  ];
+  let html=`<div style="margin-bottom:8px;font-size:11px;color:var(--dim)">Nguồn: Goldman · IEA · EIA STEO · Macquarie · cập nhật ${[D.oil.brent_baseline,D.oil.eia_q3_base,D.oil.goldman_q2].map(u).sort((x,y)=>x.split('/').reverse().join().localeCompare(y.split('/').reverse().join())).pop()}</div>`;
+  html+=`<table class="tbl" style="margin-bottom:8px"><thead><tr><th>Kịch bản</th><th>Brent Q4/2026 – Q1/2027</th></tr></thead><tbody>`;
+  kbs.forEach(k=>{html+=`<tr><td class="${k.cls}" style="font-size:11px">${k.label}</td><td class="${k.cls}" style="font-weight:600">${k.value}</td></tr>`;});
+  html+=`</tbody></table>`;
+  kbs.forEach(k=>{html+=`<div style="margin-bottom:5px"><span class="${k.cls}" style="font-size:11px;font-weight:600">${k.label}:</span> <span style="font-size:11px;color:var(--dim2)">${k.note}</span></div>`;});
+  html+=`<div style="border-top:0.5px solid var(--border);margin:6px 0"></div>`;
+  refs.forEach(r=>{html+=`<div style="margin-bottom:4px"><span class="${r.cls}" style="font-size:11px;font-weight:600">${r.label}: ${r.value}</span> <span style="font-size:11px;color:var(--dim2)">· ${r.note}</span></div>`;});
+  el.innerHTML=html;
+}
+renderOilPath();
+
+
+
+// FIX JS #4: PPP Premium — dùng midpoint
+(function(){
+  const bRaw=String(v(D.oil.brent)).replace(/[~$\s]/g,'').split('–');
+  const bMid=(parseFloat(bRaw[0])+parseFloat(bRaw[1]||bRaw[0]))/2;
+  const fRaw=String(v(D.ppp_war.fair_brent)).replace(/[~$\s]/g,'').split('–');
+  const fMid=(parseFloat(fRaw[0])+parseFloat(fRaw[1]||fRaw[0]))/2;
+  const _sf=(x)=>{const n=parseFloat(x);return isNaN(n)?0:n;};
+  const premLo=Math.max(0,_sf(bRaw[0])-_sf(fRaw[1]||fRaw[0]));
+  const premHi=Math.max(0,_sf(bRaw[1]||bRaw[0])-_sf(fRaw[0]));
+  document.getElementById('panel-ppp-war').innerHTML=`
+    ${drow('Base Brent (pre-war)','$'+v(D.ppp_war.base_brent),'d',u(D.ppp_war.base_brent))}
+    ${drow('War Premium','$'+v(D.ppp_war.war_premium),'r','So peak $53 (30/4): +35,8% · '+u(D.ppp_war.war_premium))}
+    ${drow('IEA offset','−$'+v(D.ppp_war.iea_offset),'b',n(D.ppp_war.iea_offset))}
+    ${drow('Fair value Brent','$'+v(D.ppp_war.fair_brent),'y',n(D.ppp_war.fair_brent))}
+    ${drow('Brent thực tế','$'+v(D.oil.brent),'r',`Premium so fair: ~$${fmt(premLo,0)}–$${fmt(premHi,0)}/thùng (midpoint ~$${fmt(bMid-fMid,1)})`)}
+    <div class="co co-p" style="margin-top:8px"><strong>Công thức:</strong> War Premium = Brent thực − Fair value · Fair = Base + OPEC+ − IEA release</div>`;
+})();
+
+document.getElementById('panel-cpi-trans').innerHTML=`
+  <div class="g4" style="gap:8px;margin-bottom:10px">
+    ${mbox('CPI Sensitivity (23/6)',v(D.cpi_trans.sensitivity),'UOB calibrated','y')}
+    ${mbox('Brent TB (xem note)',v(D.cpi_trans.brent_avg_t3),'xem value de biet ky','r')}
+    ${mbox('CPI Impact (ky moi nhat)',v(D.cpi_trans.cpi_impact_t5),'doi chieu du bao vs thuc te','g')}
+    ${mbox('Lag','1–2 tháng','Brent→Xăng→CPI (nhanh hơn do Xăng 25/6)','b')}
+  </div>
+  <div class="co co-g"><strong style="color:var(--ok)">✅ Chuỗi truyền dẫn post-deal (23/6):</strong> ${v(D.cpi_trans.chain)}</div>
+  <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:11px">
+    <div style="background:rgba(15,110,86,.1);border-radius:3px;padding:6px 8px;border-left:2px solid var(--ok)">
+      <div style="color:var(--ok);font-weight:600">T6 (25/6)</div>
+      <div style="color:var(--dim2)">Xăng kỳ 25/6: RON95 −400-560đ</div>
+      <div style="color:var(--ok)">CPI T6: 4.0-4.5%</div>
+    </div>
+    <div style="background:rgba(15,110,86,.1);border-radius:3px;padding:6px 8px;border-left:2px solid var(--ok)">
+      <div style="color:var(--ok);font-weight:600">T7-T8</div>
+      <div style="color:var(--dim2)">Brent $70-78 · Hormuz flows</div>
+      <div style="color:var(--ok)">CPI T7: 3.0-3.5% · NHNN hạ T8</div>
+    </div>
+    <div style="background:rgba(59,130,246,.08);border-radius:3px;padding:6px 8px;border-left:2px solid var(--blue)">
+      <div style="color:var(--blue);font-weight:600">Q4/2026</div>
+      <div style="color:var(--dim2)">NHNN hạ 25-50bps T8 → TT2↓ → TT1 lag</div>
+      <div style="color:var(--blue)">TT1 Big4: 6.0-6.5%</div>
+    </div>
+  </div>`;
+
+document.getElementById('panel-xang').innerHTML=`
+  <div class="g4" style="gap:8px">
+    ${mbox('E10 RON95 ('+u(D.oil.xang_ron95)+')',fmt(v(D.oil.xang_ron95))+'đ/lít',n(D.oil.xang_ron95),'y')}
+    ${mbox('E5 RON92 ('+u(D.oil.xang_e5ron92)+')',fmt(v(D.oil.xang_e5ron92))+'đ/lít','','y')}
+    ${mbox('Kỳ điều hành tiếp',v(D.oil.ky_tiep),n(D.oil.ky_tiep),'r')}
+    ${mbox('Quỹ BÔXD',v(D.oil.booxd_status),n(D.oil.booxd_status),'r')}
+  </div>`;
+
+// III. YIELD CURVE
+const ycData=[
+  {k:'O/N',v:v(D.yield_curve.on)},{k:'1W',v:v(D.yield_curve.w1)},{k:'2W',v:v(D.yield_curve.w2)},
+  {k:'1M',v:v(D.yield_curve.m1)},{k:'3M',v:v(D.yield_curve.m3)},{k:'6M',v:v(D.yield_curve.m6)},
+];
+const ycMax=8.5;
+const ycBars=ycData.map(d=>{
+  const raw=(d.v.split('–')[1]||d.v).replace(/[~%]/g,'').replace(',','.').trim();
+  const hi=parseFloat(raw);const pct=Math.max(8,(hi/ycMax*100)).toFixed(0);
+  const cls=hi>=7.5?'r':hi>=6.5?'y':'b';
+  const bg=hi>=7.5?'rgba(239,68,68,.55)':hi>=6.5?'rgba(245,158,11,.55)':'rgba(59,130,246,.55)';
+  return `<div class="yc-col"><div class="yc-val ${cls}">${d.v}%</div><div style="flex:1;width:100%;display:flex;align-items:flex-end;"><div class="yc-bar-inner" style="height:${pct}%;background:${bg};width:100%"></div></div><div class="yc-lbl">${d.k}</div></div>`;
+}).join('');
+document.getElementById('panel-yc').innerHTML=`
+  <div class="g2" style="gap:10px">
+    <div>
+      <div class="ctitle" style="border:none;padding-bottom:4px">YIELD CURVE TT2 (${u(D.yield_curve.on)})</div>
+      <div class="yc-bar">${ycBars}</div>
+      <div class="co co-y" style="margin-top:4px"><strong>Shape:</strong> ${v(D.yield_curve.shape)}</div>
+    </div>
+    <div>
+      <div class="ctitle" style="border:none;padding-bottom:4px">GAP IRP VND–USD</div>
+      ${drow('LS TT2 O/N VND',v(D.yield_curve.on),'y',u(D.yield_curve.on))}
+      ${drow('Fed funds rate',v(D.irp.ls_usd_fed)+'%','b',u(D.irp.ls_usd_fed))}
+      ${drow('GAP CCS 1M (liên NH)','+'+v(D.irp.gap_vnd_usd)+'%','y','TT2 1M − Fed funds')}
+      ${drow('GAP CCS TT1 (huy động)','+'+v(D.irp.gap_tt1)+'%','r',n(D.irp.gap_tt1).substring(0,90))}
+      ${drow('Thực tế',v(D.irp.thuc_te),'g',n(D.irp.thuc_te))}
+      ${drow('Dự báo IRP',v(D.irp.du_bao_irp),'b',n(D.irp.du_bao_irp))}
+      ${drow('⚠️ Cảnh báo REER',v(D.irp.reer_canhbao),'r',u(D.irp.reer_canhbao)+' · '+n(D.irp.reer_canhbao))}
+    </div>
+  </div>
+  ${drow('TPCP 10 năm',v(D.yield_curve.tpcp_10y)+'%/năm','','HNX')}`;
+
+document.getElementById('panel-omo').innerHTML=`
+  <div style="margin-bottom:8px;padding:8px 12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);border-left:3px solid var(--amber);border-radius:3px">
+    <strong style="color:var(--amber)">🏗️ RỦI RO CẤU TRÚC DÀI HẠN:</strong> <span style="color:var(--dim2)">LDR 114% không phụ thuộc Iran/Fed — chỉ giải quyết qua outside money thực sự (ĐTC + NHNN mua USD).</span>
+  </div>
+  <div style="margin-bottom:10px;padding:7px 12px;background:rgba(139,92,246,.07);border-left:2px solid var(--purple,#a78bfa);border-radius:0 3px 3px 0;font-size:11px">
+    <strong style="color:var(--purple,#a78bfa)">⚠️ OMO = QUẢN LÝ DỰ TRỮ (Reserve Management) — KHÔNG tạo tiền mới:</strong>
+    <span style="color:var(--dim2)"> NHNN bơm OMO chỉ dịch chuyển <em>thành phần</em> bảng cân đối NH (dự trữ ↑, nợ NHNN ↑) — không làm tổng bảng cân đối nền kinh tế tăng. So sánh: ĐTC giải ngân 100k tỷ → tiền từ KBNN ra dân → dân gửi NH → D↑ → LDR↓ THỰC CHẤT. OMO 100k tỷ → chỉ giúp NH có thanh khoản trong ngày, không cải thiện LDR.</span>
+  </div>
+  ${drow('OMO lưu hành (mới nhất)',fmt(v(D.omo.luu_hanh_moi))+' tỷ','y',u(D.omo.luu_hanh_moi)+' · '+n(D.omo.luu_hanh_moi))}
+  ${drow('OMO lưu hành (trước đó)',fmt(v(D.omo.luu_hanh_truoc))+' tỷ','d',u(D.omo.luu_hanh_truoc))}
+  ${drow('Trạng thái',v(D.omo.trang_thai),'g',u(D.omo.trang_thai))}
+  ${drow('LS OMO',v(D.omo.ls_omo)+'%/năm','b',n(D.omo.ls_omo))}
+  ${drow('⭐ Cơ cấu kỳ hạn OMO',v(D.omo.co_cau_ky_han_omo),'y',u(D.omo.co_cau_ky_han_omo)+' · '+n(D.omo.co_cau_ky_han_omo))}
+  ${drow('⚠️ Vách đá đáo hạn T12',v(D.omo.dao_han_t12),'r',u(D.omo.dao_han_t12)+' · '+n(D.omo.dao_han_t12))}
+  ${drow('⭐ Test "bơm đủ"',v(D.omo.bom_du_test),'y',u(D.omo.bom_du_test)+' · '+n(D.omo.bom_du_test))}
+  ${drow('Gap swap thị trường',v(D.omo.gap_swap_mkt),'b',u(D.omo.gap_swap_mkt)+' · '+n(D.omo.gap_swap_mkt))}
+  ${drow('Hoán đổi NT 182 ngày',v(D.omo.fx_swap_182d),'g',u(D.omo.fx_swap_182d)+' · '+n(D.omo.fx_swap_182d))}
+  ${drow('⭐ Mua NT giao ngay 25.500',v(D.omo.mua_spot_25500),'g',u(D.omo.mua_spot_25500)+' · '+n(D.omo.mua_spot_25500))}
+  ${drow('Trạng thái USD 26 NH (Q3)',v(D.omo.trangthai_usd_q3),'y',u(D.omo.trangthai_usd_q3)+' · '+n(D.omo.trangthai_usd_q3))}
+  ${drow('⭐ Lãi/lỗ ngoại hối 9T',v(D.omo.lailo_ngoaihoi_9t),'g',u(D.omo.lailo_ngoaihoi_9t)+' · '+n(D.omo.lailo_ngoaihoi_9t))}
+  <div class="co co-y" style="margin-top:8px"><strong>Cơ chế đọng/bơm ngân quỹ:</strong> ${v(D.omo.co_che)}</div>
+  <div style="margin-top:10px;background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.25);border-left:3px solid var(--blue);border-radius:3px;padding:10px 12px;font-size:12px">
+    <strong style="color:var(--blue)">🔗 CƠ CHẾ TRUYỀN DẪN Q3/Q4 — Hai kịch bản</strong>
+    <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div style="background:rgba(15,110,86,.08);border-radius:3px;padding:8px">
+        <div style="color:var(--ok);font-weight:600;margin-bottom:4px">✅ KB-B: Deal MOU (xác suất 42%)</div>
+        <div style="color:var(--dim2);line-height:1.8">
+          T6/19: DEAL KY SWITZERLAND<br>
+          → Brent $75-82 (-$5-12/thùng tuan 16-20/6)<br>
+          → Xăng 25/6: giảm 3.000-5.000đ/lít<br>
+          → CPI T6: 4,5-5,0% | CPI T7: 3,5-4,0%<br>
+          → <strong style="color:var(--ok)">Tín hiệu #5 XANH</strong><br>
+          → NHNN hạ LS OMO 25-50bps (T8/2026 · sớm hơn)<br>
+          → TT2 giảm 1-1,5% (T8-T9)<br>
+          → TT1 Big4 giảm 0,3-0,5% (lag 4-8T)<br>
+          → <strong style="color:var(--ok)">TT1 Q4: 6,0-6,5%</strong>
+        </div>
+      </div>
+      <div style="background:rgba(239,68,68,.06);border-radius:3px;padding:8px">
+        <div style="color:var(--red);font-weight:600;margin-bottom:4px">❌ KB-D: Escalation (22%)</div>
+        <div style="color:var(--dim2);line-height:1.8">
+          T6-T7: US tiếp tục không kích<br>
+          → Brent &gt;$100 (war premium tăng)<br>
+          → Xăng 25/6-10/7: tăng 1-2k đ/lít<br>
+          → CPI T6: 5,5-6,0%<br>
+          → <strong style="color:var(--red)">Tín hiệu #5 ĐỎ</strong><br>
+          → NHNN giữ LS cao (không thể hạ)<br>
+          → TT1 duy trì 8-9%<br>
+          → LDR tiếp tục tăng (&gt;115%)<br>
+          → <strong style="color:var(--red)">Rủi ro hệ thống Q4</strong>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:8px;border-top:1px solid rgba(255,255,255,.07);padding-top:6px">
+      <div style="color:var(--amber);font-weight:600;margin-bottom:4px">🗓 Key Catalyst Dates Q3/2026</div>
+      <div style="color:var(--dim2);line-height:2;display:grid;grid-template-columns:1fr 1fr">
+        <span>15/6: NHNN USD Swap đáo hạn ($1tỷ)</span>
+        <span>16-17/6: Fed FOMC Warsh (HOLD · dot plot mới)</span>
+        <span>19/6: Ký deal Iran tại Switzerland ⭐</span>
+        <span>30/6: Hết thuế 0% xăng dầu</span>
+        <span>~25/6: CPI T6 release</span>
+        <span>T7-T8: ĐTC mùa cao điểm</span>
+        <span>T8/2026: NHNN họp LS (KB-B)</span>
+        <span>21/9: FTSE VN upgrade evaluation</span>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:8px;padding:10px 12px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.25);border-left:3px solid var(--blue);border-radius:3px;font-size:13px;line-height:1.9">
+    <strong style="color:var(--blue)">📌 Tại sao TT2 hạ mà LS ngân hàng (TT1) vẫn cao?</strong><br>
+    <span style="color:var(--dim2)">
+    <strong style="color:var(--ok)">TT2 (Liên ngân hàng)</strong> — NH cho nhau vay qua đêm khi thiếu tiền mặt tức thời<br>
+    → LS O/N bơm ròng sau spike 8,8% → <strong>hạ nhiệt tạm thời ✅</strong><br><br>
+    <strong style="color:var(--red)">TT1 (Huy động từ dân)</strong> — NH trả lãi tiền gửi 6–12 tháng để có vốn ổn định<br>
+    → LDR <strong>~100%</strong> · huy động T2 âm → NH PHẢI cạnh tranh → <strong>LS 6T–12T không thể giảm ❌</strong><br><br>
+    <em>→ TT2 hạ nhiệt KHÔNG đồng nghĩa TT1 sẽ giảm — 2 thị trường khác nhau</em>
+    </span>
+  </div>
+  <div style="margin-top:8px;padding:10px 12px;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);border-left:3px solid var(--red);border-radius:3px;font-size:13px;line-height:1.85">
+    <strong style="color:var(--red)">🔗 CHUỖI NHÂN QUẢ CẤU TRÚC — Tại sao LS VND không thể về mức thấp cũ</strong><br>
+    <span style="color:var(--dim2)">
+    <strong style="color:var(--yellow)">① Ổn định tỷ giá = mục tiêu ưu tiên</strong><br>
+    → NHNN không thể bơm thanh khoản đủ quy mô (bơm VND → áp lực tỷ giá)<br><br>
+    <strong style="color:var(--yellow)">② LDR toàn hệ thống ~100%</strong><br>
+    → Tín dụng +2,65% Q1 · Không thể mở rộng tài sản nếu không huy động thêm<br><br>
+    <strong style="color:var(--yellow)">③ NHNN bán USD forward 180 ngày @26.750</strong><br>
+    → Tạo NGHĨA VỤ thanh toán VND ~Sep 2026 → NH phải đảm bảo funding từ sớm<br>
+    → Đường cong TT2 dốc lên nhanh từ 1M → 6M<br><br>
+    <strong style="color:var(--yellow)">④ Cạnh tranh huy động 6T+ leo thang</strong><br>
+    → Kỳ hạn 6T là "tâm điểm cạnh tranh" đúng như cơ chế forward dự báo<br><br>
+    <strong style="color:var(--yellow)">⑤ Khi forward đáo hạn Q3/2026</strong><br>
+    → VND thực sự bị rút khỏi hệ thống để nhận USD → TT2 spike đợt 2<br><br>
+    <strong style="color:var(--red)">⑥ KẾT LUẬN: LS VND phản ánh chi phí duy trì cân bằng</strong><br>
+    → Khi 3 ràng buộc chưa tháo gỡ: <strong>LS là trạng thái cân bằng mới, không phải spike tạm thời</strong>
+    </span>
+  </div>
+  <div style="margin-top:12px;padding:8px 12px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);border-radius:3px">
+    <div style="font-size:11px;letter-spacing:1px;color:var(--yellow);margin-bottom:8px">🎯 MONITOR TT1 GIẢM — Q3/Q4 2026 · Cập nhật 6/8</div>
+
+    <!-- HEADER: Framework thay đổi -->
+    <div style="margin-bottom:10px;padding:7px 12px;background:rgba(59,130,246,.07);border-left:3px solid var(--blue);border-radius:0 3px 3px 0;font-size:11px;color:var(--dim2)">
+      <span style="color:var(--blue);font-weight:600">📐 Framework mới (Q3/2026):</span> TT1 đã đỉnh T6 → chuyển sang theo dõi <strong style="color:var(--ok)">tốc độ & điều kiện giảm</strong>.
+      Bộ cũ (O/N &lt;3%, TT08, M2/TD) không còn phù hợp → thay bằng 3 tầng chỉ tiêu action-based.
+      <strong style="color:var(--red)">Re-assess 27/7: 2 LỰC ĐỐI NGHỊCH MẠNH — CME Fed T9 hike prob VỌT 62,8%→82,4% (xấu cho A2/B1) trong khi TT2 O/N XÁC NHẬN dưới 6% ổn định 2 tuần (tốt cho A3) lần đầu tiên. B1 (trigger chính) vẫn hút ròng tuần thứ 3 liên tiếp — Fed hawkish hơn càng làm NHNN khó có room hành động.</strong>
+    </div>
+
+    <!-- TẦNG 1: ĐIỀU KIỆN TIÊN QUYẾT -->
+    <div style="margin-bottom:8px">
+      <div style="font-size:10px;letter-spacing:1.5px;color:var(--amber);font-weight:600;margin-bottom:5px;padding:3px 8px;background:rgba(245,158,11,.08);border-radius:2px;display:inline-block">
+        TẦNG 1 — ĐIỀU KIỆN TIÊN QUYẾT (cần đủ cả 3 để NHNN hành động)
+      </div>
+      <table class="tbl" style="font-size:11px">
+        <thead><tr><th style="width:32px">#</th><th>Chỉ tiêu</th><th style="width:42px">Ngưỡng</th><th>Trạng thái 27/7</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:var(--ok)">A1</td>
+            <td><strong>CPI ≤4,0%</strong> trong ≥2 tháng liên tiếp · Không phải dự báo — phải là số thực tế GSO</td>
+            <td class="r" style="text-align:center;font-weight:700">&lt;4,0%</td>
+            <td class="r">❌ Chưa đổi: CPI vẫn 4,69% YoY (GSO T7 ra ~3/8) · Brent đã đảo chiều giảm về $90,28 (27/7, từ đỉnh $97-100+ giữa tuần) — áp lực giao thông CPI giảm bớt so 23/7, nhưng chưa đủ để đổi trạng thái</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--ok)">A2</td>
+            <td><strong>Fed không tăng LS</strong> trong kỳ họp gần nhất · DXY &lt;103 · EMP ổn định</td>
+            <td class="r" style="text-align:center;font-weight:700">&lt;103</td>
+            <td class="r">❌ XẤU ĐI RÕ RỆT: DXY 101,2 vẫn &lt;103 ✓ · EMP −100đ bớt âm nhẹ ✓ · NHƯNG <strong>CME Fed T9 hike prob VỌT lên 82,4%</strong> (từ 62,8% ngày 21/7, 52,4% ngày 16/7) — leo gần 30 điểm % trong 11 ngày do Iran leo thang + core PCE dai dẳng + AI boom · FOMC tuần này (28-29/7) vẫn kỳ vọng Hold (61,3%) nhưng xác suất hike đã leo 16,6%→36-39%</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--ok)">A3</td>
+            <td><strong>TT2 O/N &lt;6% ổn định</strong> ≥2 tuần (không spike đầu tuần/kỳ thuế) · Signal thanh khoản hệ thống thực sự tốt</td>
+            <td class="g" style="text-align:center;font-weight:700">&lt;6%</td>
+            <td class="g">✅ XÁC NHẬN LẦN ĐẦU: TT2 O/N giảm sâu — 3,33% (22/7) → 3,65% (24/7), dưới ngưỡng 6% ổn định 2+ tuần liên tiếp (từ ~5,21% tuần 6-10/7) · Đáng chú ý: ở kỳ hạn O/N, Gap CCS với Fed funds (3,50-3,75%) đã GẦN BẰNG 0 hoặc ÂM — hiện tượng chưa từng thấy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TẦNG 2: CATALYST THÚC ĐẨY -->
+    <div style="margin-bottom:8px">
+      <div style="font-size:10px;letter-spacing:1.5px;color:var(--blue);font-weight:600;margin-bottom:5px;padding:3px 8px;background:rgba(59,130,246,.08);border-radius:2px;display:inline-block">
+        TẦNG 2 — CATALYST THÚC ĐẨY (càng nhiều xanh → TT1 giảm càng nhanh)
+      </div>
+      <table class="tbl" style="font-size:11px">
+        <thead><tr><th style="width:32px">#</th><th>Chỉ tiêu</th><th style="width:42px">Mục tiêu</th><th>Trạng thái 27/7</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:var(--blue)">B1</td>
+            <td><strong>NHNN hạ LS OMO ≥25bps</strong> · Gate signal quan trọng nhất · TT2 giảm 2-4T sau · TT1 giảm 4-8T sau</td>
+            <td class="r" style="text-align:center;font-weight:700">≥25bps</td>
+            <td class="y">⚠️ CẢI THIỆN NHƯNG CHƯA ĐỦ: tuần 27-31/7 NHNN ĐẢO CHIỀU BƠM RÒNG 12.323 tỷ — chấm dứt chuỗi 3 tuần hút ròng (13-17/7, 20-24/7, tuần trước) · LS OMO vẫn giữ nguyên 4,5% (chưa hạ ≥25bps như điều kiện B1 yêu cầu) — đây là bơm THANH KHOẢN, không phải hạ LÃI SUẤT chính sách, nên CHƯA tính đủ điều kiện B1 xanh, nhưng là tín hiệu tích cực đầu tiên sau nhiều tuần</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--blue)">B2</td>
+            <td><strong>ĐTC giải ngân ≥40% kế hoạch</strong> (T7-T8 mùa vụ) · Outside money → D↑ → LDR↓ → room NH giảm HĐ</td>
+            <td class="g" style="text-align:center;font-weight:700">≥40%</td>
+            <td class="g">✅ ĐẠT NGƯỠNG (6/8): 7 tháng 2026 (đến 31/7) đạt 425.312 tỷ = 41,9% KH Thủ tướng giao — VƯỢT ngưỡng 40% lần đầu tiên · Tăng tốc rõ nửa cuối T7: 16/7 mới 37,3% (378.010 tỷ) → 31/7 đã 41,9% (+47.302 tỷ chỉ trong 15 ngày, nhanh hơn hẳn nhịp đầu tháng) · Cao hơn cùng kỳ 2025 +3,6đpt, +86.813 tỷ tuyệt đối · Công cụ mới: QĐ 1129/QĐ-TTg (24/6) lần đầu áp dụng chấm điểm giải ngân theo bộ/ngành/địa phương, tạo áp lực trách nhiệm cụ thể</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--blue)">B3</td>
+            <td><strong>FTSE VN upgrade 21/9</strong> → FPI vào &gt;1 tỷ USD · D↑ → LDR↓ · VND mạnh → NHNN có room hơn</td>
+            <td class="y" style="text-align:center;font-weight:700">21/9</td>
+            <td class="y">⏳ Còn ~56 ngày · Vẫn là catalyst duy nhất chưa xấu đi, nhưng giờ phải "gánh" nhiều hơn vì cả A2 và B1 cùng xấu — áp lực dồn hết vào 1 sự kiện</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--blue)">B4</td>
+            <td><strong>[XÁC NHẬN CHÍNH THỨC, CÓ SỐ LIỆU] Quyết định 1743/QĐ-NHNN (30/7): KBNN trong LDR 20%→50%</strong> — CAO HƠN CẢ rumour 40% · D↑ trực tiếp → LDR/CDR↓ cơ học</td>
+            <td class="r" style="text-align:center;font-weight:700">50%</td>
+            <td class="r">✅ ĐÃ BAN HÀNH, ĐÃ ĐỊNH LƯỢNG. <strong style="color:var(--amber)">[CẬP NHẬT 21/8 — QUY MÔ LỚN HƠN NHIỀU SỐ CŨ]</strong> Bộ Tài chính (đầu T8): dư nợ tiền gửi có kỳ hạn KBNN hiện <strong>~740.000 tỷ</strong>, TĂNG hơn 250.000 tỷ so đầu năm; cộng ~40.000 tỷ mua bán lại TPCP → tổng <strong>~780.000 tỷ</strong> đang cung ứng ra thị trường. Số cũ 626.716 tỷ (cuối T3/2026, NHTM nhà nước giữ 99,6%) đã lạc hậu ~113.000 tỷ. <strong style="color:var(--red)">⚠️ RỦI RO RÚT TRƯỚC HẠN (mặt trái ít được chú ý):</strong> chính QĐ 1743 yêu cầu NHTM "kiểm soát chênh lệch quy mô/kỳ hạn... bảo đảm khả năng chi trả, KỂ CẢ KHI KBNN THU HỒI TRƯỚC HẠN" — NHNN xác định rủi ro này CÓ THẬT. 3 tình huống rút: (1) đáo hạn ≤3T không tái tục (2) NH không trúng thầu lại (3) rút gấp khi cần chi ngân sách. Cơ chế nhận: đấu thầu cạnh tranh LS qua 2 vòng sàng lọc (danh sách NHNN → 4 tiêu chí TT64/2019), LS "thấp hơn đáng kể huy động thị trường" nhưng KẾT QUẢ TỪNG PHIÊN KHÔNG CÔNG BỐ. <strong>Nâng 20%→50% = tính nhiều hơn vào LDR NHƯNG rủi ro rút đột ngột cũng tăng tương ứng</strong> · Riêng nhóm quốc doanh ~554.000 tỷ kỳ hạn → trước 1/8 chỉ 110.800 tỷ (20%) tính vào D, từ 1/8 tăng lên ~277.000 tỷ (50%) — <strong>D TĂNG THÊM ~166.200 TỶ chỉ từ nới tỷ lệ, riêng 3 NH quốc doanh</strong> · <strong>NHƯNG THAM SỐ LÕI VẪN GIỮ NGUYÊN: kỳ hạn tối đa 3 tháng</strong> (xác nhận qua số liệu giám sát chính thức) — trong khi áp lực TT1 tập trung 6-12 tháng. <strong>[CẬP NHẬT 12/8, ~2 tuần sau hiệu lực] Kết quả test PHÂN HÓA, không phải "không tác động" thuần túy:</strong> ACB (dẫn đầu) giữ nguyên 7,6/7,7/7,8% — nhưng VCBNeo (Big4-affiliated) MỚI TĂNG mạnh +0,5-0,8đpt lên khớp ACB (leo thang, không phải hạ nhiệt), trong khi LPBank MỚI GIẢM toàn bộ kỳ hạn (-0,1 đến -0,3đpt) — tín hiệu hạ nhiệt đầu tiên trong nhóm theo dõi. Bức tranh phức tạp hơn dự kiến — 3 hướng trái chiều cùng lúc, chưa đủ để kết luận B4 có tác dụng rõ ràng hay không. <strong>[CẬP NHẬT 14/8, sau chỉ đạo Thủ tướng 13/8]</strong> Nam A Bank là NH ĐẦU TIÊN giảm LS huy động ngay sau cuộc họp Thủ tướng-NHNN-NHTM (2-5T: -0,05đpt còn 4,7%), LPBank+VPBank tiếp tục giảm — nhưng VCBNeo/ACB vẫn giữ nguyên (VCBNeo còn ẩn luôn biểu lãi suất trực tuyến). <strong style="color:var(--red)">QUAN TRỌNG — SSI Research (14/8) đánh giá ĐỘC LẬP khớp đúng luận điểm model:</strong> "đây là hỗ trợ TẠM THỜI, có thời hạn, chủ yếu tác động các NHTM Nhà nước đang nắm gần như toàn bộ khoản tiền gửi này... KHÔNG phải tín hiệu nới lỏng vốn trên toàn hệ thống" — xác nhận từ bên thứ 3 độc lập cho kết luận "tác động hạn chế, tập trung nhóm quốc doanh" đã chốt. <strong>[15/8] Yuanta Việt Nam định lượng ĐỘC LẬP THỨ 2:</strong> B4 giúp NHTM có thêm dư địa mở rộng tín dụng ~160-180 nghìn tỷ (~6-6,5% tổng room tín dụng 2026) — KHỚP cùng bậc độ lớn với ước tính D+166.200 tỷ đã tính riêng cho nhóm quốc doanh, củng cố độ tin cậy số liệu. <strong>Bối cảnh rộng hơn (ACBS, đến 10/7):</strong> tín dụng tăng 7,91% vs huy động chỉ 6,07% — khoảng trống thanh khoản hệ thống ước tính lên tới ~2,7 triệu tỷ đồng, giải thích tại sao B4 (160-180k tỷ) dù đáng kể vẫn nhỏ so quy mô khoảng trống tổng thể (~6-7%) — khớp đúng lý do TT1 khó hạ dù đã bơm thêm dư địa. <strong>[17/8, ĐẢO NGƯỢC LỚN] VCBNeo CẮT MẠNH -0,8đpt</strong> kỳ hạn 12-60T về lại 7%/năm (từ 7,8% chỉ hơn 1 tuần trước) — 6-11T giảm 0,5đpt. Đảo ngược hoàn toàn đợt tăng vọt trước đó, xác nhận: NH vừa mới đổi hướng gần đây có xu hướng đảo ngược nhanh hơn NH ổn định lâu (ACB) — bài học đã rút vào scorecard tuần này. <strong>MỞ RỘNG DANH SÁCH NH GIẢM (10-14/8):</strong> LPBank, VPBank, SeABank, <strong style="color:var(--ok)">BIDV (Big4!)</strong> và Nam A Bank đồng loạt giảm LS huy động — BIDV là NH quốc doanh ĐẦU TIÊN tham gia xu hướng giảm, diễn ra đồng thời với NHNN hút ròng 11.593 tỷ tuần này (xác nhận thanh khoản ngắn hạn bớt căng). Nguồn chính thức (stockbiz/vietbao 17/8) lưu ý: "chưa thể khẳng định mặt bằng lãi suất huy động đã bước vào xu hướng giảm bền vững" — cần thêm dữ liệu</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HEADWIND/TAILWIND: CDR (đính chính) + Fed (xác nhận) + B4 moi -->
+    <div style="margin-bottom:8px;padding:7px 12px;background:rgba(239,68,68,.06);border-left:3px solid var(--red);border-radius:0 3px 3px 0;font-size:11px;color:var(--dim2)">
+      <span style="color:var(--red);font-weight:600">⚠️ Lực cản/hỗ trợ, phân biệt mức độ chắc chắn (30/7, ĐÍNH CHÍNH so 27/7):</span>
+      (1) <strong>Khung CDR/KBNN — ĐÃ XÁC NHẬN CÓ HIỆU LỰC, nhưng GIẢ THUYẾT NHÂN QUẢ (a) VỪA BỊ SUY YẾU MẠNH (30/7):</strong> Thông tư 25/2026/TT-NHNN (hiệu lực 1/7/2026) đã CHÍNH THỨC thay Thông tư 22 — nâng SFL 30%→40% VÀ tính 20% tiền gửi kỳ hạn KBNN vào mẫu số huy động (D). Nhưng mức 20% này thực ra ĐÃ CÓ HIỆU LỰC TỪ 15/5/2026 (Thông tư 08/2026, Thông tư 25 chỉ giữ nguyên) — tức đã chạy được <strong>2,5 THÁNG</strong>. Đây là một natural experiment: nếu ràng buộc CDR/LDR thực sự là lực đẩy chính cho TT1 tăng (giả thuyết a — anticipatory positioning), nới ràng buộc đó 2,5 tháng phải để lại dấu vết cải thiện. KHÔNG thấy — ACB niêm yết còn tăng thêm (20/7), TC NHNN lập đỉnh lịch sử (28/7), thỏa thuận thực tế vẫn neo 8,3-9,1%. → Trọng số giả thuyết (a) HẠ, dịch sang (b) mùa vụ H2 và (c) cạnh tranh thị phần TMCP. Nguyên nhân khả dĩ: quy mô nới quá nhỏ (~112.600 tỷ so nhu cầu tín dụng 2 con số hàng triệu tỷ) VÀ lệch nơi nhận (tập trung nhóm quốc doanh vốn đã LS thấp, TMCP đang căng lại ít hưởng).
+      (2) <strong>[RUMOUR, KỲ VỌNG ĐÃ HẠ 30/7] B4: tin đồn nâng tỷ lệ KBNN trong LDR từ 20%→40%</strong> — theo nguồn interbank hôm nay, mục tiêu hỗ trợ tăng trưởng GDP "2 con số". Về THỦ TỤC đáng tin hơn rumour thường (Thống đốc quyết định, không cần thông tư mới). NHƯNG áp dụng bài học natural experiment ở mục (1): nếu liều 20% đầu không tạo hiệu ứng quan sát được, liều gấp đôi (40%) với CÙNG cách phân phối (lệch quốc doanh) và CÙNG bối cảnh OMO hút ròng song song nhiều khả năng cũng hạn chế — trừ khi đi kèm thay đổi phân phối hoặc NHNN giảm hút ròng OMO cùng lúc. Đã hạ kỳ vọng tác động, KHÔNG còn coi là tailwind chắc chắn dù rumour có xác nhận.
+      (3) <strong>Fed T9 hike prob — 82,4% (27/7) → post-FOMC 29/7 mâu thuẫn 57% vs phản ứng yield diều hâu (10Y+5bp/30Y+9bp), CHƯA reconcile được</strong> — vẫn là lực cản đo lường được cho A2, dù con số cụ thể đang nhiễu.
+    </div>
+
+    <!-- TẦNG 3: KẾT QUẢ DỰ BÁO -->
+    <div style="margin-bottom:8px">
+      <div style="font-size:10px;letter-spacing:1.5px;color:var(--ok);font-weight:600;margin-bottom:5px;padding:3px 8px;background:rgba(15,110,86,.08);border-radius:2px;display:inline-block">
+        TẦNG 3 — KẾT QUẢ DỰ BÁO TT1 THEO KỊCH BẢN (tái cân trọng số 27/7, định tính)
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:11px">
+        <div style="background:rgba(15,110,86,.08);border-radius:3px;padding:8px 10px;border-top:2px solid var(--ok)">
+          <div style="color:var(--ok);font-weight:700;margin-bottom:4px">✅ KB Cơ sở (20%, giảm từ 30%)</div>
+          <div style="color:var(--dim2);line-height:1.8">
+            A2 khó xanh hơn do Fed T9 82,4%<br>
+            B1 hạ muộn nhất T10-T11 nếu có<br>
+            TT1 Big4 giảm T11-T12<br>
+            <strong style="color:var(--ok)">Q4: 7,0-7,5%</strong>
+          </div>
+        </div>
+        <div style="background:rgba(245,158,11,.06);border-radius:3px;padding:8px 10px;border-top:2px solid var(--amber)">
+          <div style="color:var(--amber);font-weight:700;margin-bottom:4px">⚠️ KB Trì hoãn (65%, tăng từ 55%)</div>
+          <div style="color:var(--dim2);line-height:1.8">
+            B1 tiếp tục trễ · TT1-TT2 tiếp tục lệch pha (CDR là giả thuyết dẫn đầu, chưa xác nhận)<br>
+            Fed T9 hike thực hiện (82,4%) → DXY &gt;103, Gap CCS thu hẹp<br>
+            TT1 giữ hoặc tăng thêm đến hết 2026<br>
+            <strong style="color:var(--amber)">Q4: 8,0-8,5%+</strong>
+          </div>
+        </div>
+        <div style="background:rgba(59,130,246,.06);border-radius:3px;padding:8px 10px;border-top:2px solid var(--blue)">
+          <div style="color:var(--blue);font-weight:700;margin-bottom:4px">🚀 KB Tích cực (15%, B4 KHÔNG còn tính là wildcard tăng tốc)</div>
+          <div style="color:var(--dim2);line-height:1.8">
+            FTSE 21/9 thành công BÙ ĐẮP Fed T9 hike<br>
+            TT2 &lt;6% ổn định đã xác nhận → B1 kích hoạt dù Fed hawkish<br>
+            <span style="color:var(--amber)">B4 (KBNN 20%→40%) — HẠ kỳ vọng 30/7: liều 20% chạy 2,5 tháng không thấy hiệu ứng, khó tin liều 40% sẽ khác nhiều nếu không đổi cách phân phối</span><br>
+            VND mạnh nhờ dòng vốn FTSE, LDR về &lt;110%<br>
+            <strong style="color:var(--blue)">Q4: 6,5-7,0%</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCORE + TIMELINE -->
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;font-size:11px;margin-top:6px">
+      <div style="background:rgba(0,0,0,.2);border-radius:3px;padding:8px 10px">
+        <div style="color:var(--yellow);font-weight:600;margin-bottom:4px">📊 Score 6/8</div>
+        <div style="color:var(--dim2);line-height:2">
+          Tầng 1: 1/3 (A1 đỏ · A2 đỏ (Fed hawkish) · A3 xanh — TT2 kỷ lục thấp)<br>
+          Tầng 2: <strong style="color:var(--ok)">1/3 — B2 MỚI ĐẠT</strong> (ĐTC 41,9% 7T, vượt ngưỡng 40%) · B1 cải thiện nhẹ (OMO bơm ròng) nhưng chưa đủ · B3 còn chờ 21/9<br>
+          <span style="color:var(--amber)">→ Lần đầu Tầng 2 có điểm dương kể từ khi lập panel — nhưng B2 là "outside money" một lần (giải ngân dồn), khác B1 (thay đổi chính sách lãi suất bền vững) — CẦN xác nhận TT1 có phản ứng thật trước khi nâng kỳ vọng cả kịch bản</span>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,.2);border-radius:3px;padding:8px 10px">
+        <div style="color:var(--yellow);font-weight:600;margin-bottom:4px">📅 Timeline kỳ vọng (cập nhật 6/8)</div>
+        <div style="color:var(--dim2);line-height:2">
+          <span style="color:var(--blue)">28-29/7 (TUẦN NÀY): FOMC — kỳ vọng Hold 61,3%, theo dõi statement cho tín hiệu T9</span><br>
+          <span style="color:var(--blue)">30/7: Core PCE T6 — dữ liệu vừa đẩy CME T9 lên 82,4%, số mới có thể xác nhận/đảo ngược</span><br>
+          <span style="color:var(--dim2)">~3/8: CPI T7 official (GSO) → xác nhận A1</span><br>
+          <span style="color:var(--red)">16-17/9: FOMC — xác suất hike ĐÃ 82,4%, rủi ro cao nhất nhiều tuần qua</span><br>
+          <span style="color:var(--blue)">21/9: FTSE evaluation → B3, giờ phải gánh vai trò đảo chiều nặng hơn</span>
+        </div>
+      </div>
+    </div>
+`;
+
+// III-b. TRUYEN DAN LAI SUAT THEO KY HAN
+const TRM=[
+  {k:'O/N', hs:1.00, r0:'3,00', r1:'1,89', ts:'96%'},
+  {k:'1 Tuần', hs:2.51, r0:'5,86', r1:'3,08', ts:'2%'},
+  {k:'2 Tuần', hs:1.42, r0:'5,70', r1:'4,12', ts:'2% (cả nhóm ≥2T)'},
+  {k:'1 Tháng', hs:0.95, r0:'6,05', r1:'5,00', ts:'—'},
+  {k:'3 Tháng', hs:0.21, r0:'6,81', r1:'6,58', ts:'—'},
+  {k:'6 Tháng', hs:-1.99, r0:'6,34', r1:'8,55', ts:'—'},
+  {k:'9 Tháng', hs:null, r0:'1,71', r1:'không GD', ts:'0%'},
+  {k:'12 Tháng', hs:null, r0:'không GD', r1:'không GD', ts:'0%'},
+];
+const trmRows=TRM.map(d=>{
+  const hs = d.hs===null ? '—' : d.hs.toFixed(2);
+  const cls = d.hs===null ? 'dim2' : (d.hs<0 ? 'r' : d.hs<0.3 ? 'r' : d.hs<1 ? 'y' : 'b');
+  const col = d.hs===null ? 'var(--dim2)' : (d.hs<0.3 ? 'var(--red)' : d.hs<1 ? 'var(--amber)' : 'var(--blue)');
+  return `<tr>
+    <td style="padding:5px 8px;font-weight:600">${d.k}</td>
+    <td style="padding:5px 8px;text-align:right;color:var(--dim2)">${d.r0}</td>
+    <td style="padding:5px 8px;text-align:right">${d.r1}</td>
+    <td style="padding:5px 8px;text-align:right;color:${col};font-weight:700">${hs}</td>
+    <td style="padding:5px 8px;text-align:right;color:var(--dim2)">${d.ts}</td>
+  </tr>`;
+}).join('');
+
+document.getElementById('panel-transmission').innerHTML=`
+  <div style="margin-bottom:8px;font-size:11px;color:var(--dim2)">
+    Hệ số truyền dẫn = (Δ lãi suất kỳ hạn) ÷ (Δ lãi suất qua đêm), giữa 2 tuần NHNN 28.9–02.10 và 05–09.10.2026.
+    Số gốc: PDF công bố tuần của NHNN.
+  </div>
+  <table style="width:100%;border-collapse:collapse;font-size:12px">
+    <thead><tr style="border-bottom:1px solid rgba(148,163,184,.25);color:var(--dim2);font-size:10px;text-transform:uppercase">
+      <th style="padding:5px 8px;text-align:left">Kỳ hạn</th>
+      <th style="padding:5px 8px;text-align:right">28.9–02.10</th>
+      <th style="padding:5px 8px;text-align:right">05–09.10</th>
+      <th style="padding:5px 8px;text-align:right">Hệ số TD</th>
+      <th style="padding:5px 8px;text-align:right">Tỷ trọng DS</th>
+    </tr></thead>
+    <tbody>${trmRows}</tbody>
+  </table>
+  <div class="g3" style="gap:8px;margin-top:10px">
+    ${mbox('Doanh số BQ/ngày',v(D.transmission.doanh_so),n(D.transmission.doanh_so),'r')}
+    ${mbox('Tỷ trọng kỳ hạn',v(D.transmission.ty_trong),n(D.transmission.ty_trong),'r')}
+    ${mbox('TT2 vs OMO',v(D.transmission.vs_omo),n(D.transmission.vs_omo),'r')}
+  </div>
+  <div class="g2" style="gap:8px;margin-top:8px">
+    ${mbox('Đối chiếu USD',v(D.transmission.usd_shift),n(D.transmission.usd_shift),'y')}
+    ${mbox('Quy tắc chấm tuần',v(D.transmission.cham_tuan),n(D.transmission.cham_tuan),'b')}
+  </div>
+  ${drow('Hệ số truyền dẫn (số gốc)',v(D.transmission.he_so),'y',u(D.transmission.he_so)+' · '+n(D.transmission.he_so))}
+  ${drow('Chuỗi O/N theo tuần',v(D.transmission.chuoi),'b',u(D.transmission.chuoi)+' · '+n(D.transmission.chuoi))}`;
+
+
+// IV. TT1 & CPI
+document.getElementById('panel-tt1').innerHTML=`
+  <div style="margin-bottom:10px;padding:8px 12px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.2);border-radius:3px;font-size:12px">
+    <strong style="color:var(--blue)">📌 TT1 = Tiền gửi của dân & doanh nghiệp</strong>
+    <span style="color:var(--dim2)"> — khác với LS liên ngân hàng TT2 (NH cho nhau vay)</span>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>Kỳ hạn</th><th>Big4 Nhà nước</th><th>Tư nhân lớn</th><th>Tư nhân vừa</th></tr></thead>
+    <tbody>
+      <tr><td>&lt;6T</td><td class="y">&lt;${v(D.rates_tt1.tran_ngan_han)}%</td><td class="y">&lt;${v(D.rates_tt1.tran_ngan_han)}%</td><td class="y">&lt;${v(D.rates_tt1.tran_ngan_han)}%</td></tr>
+      <tr><td>6–12T</td><td class="y">${v(D.rates_tt1.big4_6_12t)}%</td><td class="r">${v(D.rates_tt1.tn_lon_6_12t)}%</td><td class="r">${v(D.rates_tt1.tn_vua_6_12t)}%</td></tr>
+      <tr style="background:rgba(239,68,68,.04)"><td>12T đỉnh</td><td class="r">~7,5%</td><td class="r" colspan="2">${v(D.rates_tt1.tn_12t_dinh)}%</td></tr>
+    </tbody>
+  </table>
+  ${drow('Niêm yết 1–3T',v(D.rates_tt1.nm_1_3t)+'%','y',u(D.rates_tt1.nm_1_3t)+' · '+n(D.rates_tt1.nm_1_3t))}
+  ${drow('Niêm yết 3–6T',v(D.rates_tt1.nm_3_6t)+'%','r',u(D.rates_tt1.nm_3_6t)+' · '+n(D.rates_tt1.nm_3_6t))}
+  ${drow('LDR hệ thống',v(D.rates_tt1.ldr),'r',n(D.rates_tt1.ldr))}
+  <div class="co co-g" style="margin-top:8px"><strong>TREND 9/4:</strong> ${v(D.rates_tt1.nhan_xet)}</div>
+  <div style="margin-top:8px;padding:9px 12px;background:rgba(139,92,246,.05);border:1px solid rgba(139,92,246,.22);border-left:3px solid var(--purple,#8b5cf6);border-radius:3px;font-size:12px;line-height:1.85">
+    <strong style="color:#a78bfa">📜 KHUNG ĐIỀU HÀNH ĐANG CÓ HIỆU LỰC</strong>
+    ${drow('CV 9608/NHNN-CSTT',short(v(D.rates_tt1.cv9608)),'y',u(D.rates_tt1.cv9608)+' · '+v(D.rates_tt1.cv9608))}
+    ${drow('CV 9736/NHNN-CSTT',short(v(D.rates_tt1.cv9736)),'y',u(D.rates_tt1.cv9736)+' · '+v(D.rates_tt1.cv9736))}
+    ${drow('Lỗ hổng TT 21/2024',short(v(D.rates_tt1.lc_noidia)),'r',u(D.rates_tt1.lc_noidia)+' · '+v(D.rates_tt1.lc_noidia))}
+    ${drow('⚠️ Bằng chứng ngược',short(v(D.rates_tt1.vpbank_0611)),'r',u(D.rates_tt1.vpbank_0611)+' · '+v(D.rates_tt1.vpbank_0611))}
+    <div style="color:var(--dim2);margin-top:6px"><em>→ CV 9736 giám sát lãi suất thực tế chứ không phải lãi suất niêm yết; VPBank 06/11 là quan sát hành vi phản ứng đầu tiên sau thông báo.</em></div>
+  </div>
+  <div style="margin-top:8px;padding:9px 12px;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);border-left:3px solid var(--red);border-radius:3px;font-size:13px;line-height:1.85">
+    <strong style="color:var(--red)">📊 LDR PHÂN TẦNG — Nơi rủi ro thanh khoản tích tụ</strong><br>
+    <span style="color:var(--dim2)">
+    <strong style="color:var(--ok)">Big4 (VCB/BIDV/VietinBank/Agribank):</strong> ${v(D.rates_tt1.ldr_big4)} · Còn trong ngưỡng kiểm soát<br>
+    <strong style="color:var(--red)">Tư nhân lớn (MB/VPBank/TCB...):</strong> ${v(D.rates_tt1.ldr_tu_nhan)} · 🔴 Vượt trần — đây là nơi "gãy" đầu tiên<br>
+    <em>→ Tư nhân cạn tiền → tăng LS mạnh hơn → kéo Big4 tăng theo → vòng xoáy leo thang</em>
+    </span>
+  </div>
+  <div style="margin-top:8px;padding:9px 12px;background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2);border-left:3px solid var(--yellow);border-radius:3px;font-size:13px;line-height:1.85">
+    <strong style="color:var(--yellow)">📐 LÃI SUẤT THỰC r = LS_TT1 − CPI_forecast</strong><br>
+    <span style="color:var(--dim2)">
+    LS TT1 Big4: <strong style="color:var(--red)">${v(D.rates_tt1.big4_6_12t)}%</strong> · CPI T3/2026: <strong style="color:var(--yellow)">${v(D.cpi.t3_forecast)}</strong><br>
+    → <strong>Lãi suất thực ≈ ${v(D.rates_tt1.real_rate)}</strong> · ${n(D.rates_tt1.real_rate)}<br>
+    <em>→ Khi CPI tăng nhanh hơn LS → dòng tiền chạy sang Vàng & USD → EMP spread tăng</em>
+    </span>
+  </div>
+  <div style="margin-top:8px;padding:9px 12px;background:rgba(6,182,212,.05);border:1px solid rgba(6,182,212,.2);border-left:3px solid var(--cyan);border-radius:3px;font-size:13px">
+    <strong style="color:var(--cyan)">⏱ TIME-TO-IMPACT:</strong>
+    <span style="color:var(--dim2)"> ${v(D.rates_tt1.time_to_impact)}</span>
+  </div>
+  <div style="margin-top:8px;padding:9px 12px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);border-left:3px solid var(--yellow);border-radius:3px;font-size:12px;line-height:1.9">
+    <strong style="color:var(--yellow)">📌 Forward USD @26.750 → áp lực chi phí vốn TT1</strong><br>
+    <span style="color:var(--dim2)">
+    NHNN bán USD forward 180 ngày @26.750 → NH nhận VND, trả USD ~Sep 2026<br>
+    → NH phải GIỮ tiền gửi 6T+ ngay từ bây giờ để đảm bảo nghĩa vụ<br>
+    → Đây là lý do kỳ hạn 6T là "tâm điểm cạnh tranh" và LS 6T tăng mạnh nhất<br>
+    → Forward giảm @26.750 (từ 26.850) = áp lực đang giảm dần sau ceasefire<br><br>
+    <em>→ Forward đáo hạn ~Sep 2026: VND bị rút thực → TT2 spike đợt 2 · cần theo dõi</em>
+    </span>
+  </div>`;
+
+document.getElementById('panel-cpi').innerHTML=`
+  <div class="g3" style="gap:6px;margin-bottom:10px">
+    ${mbox('CPI T1/2026',fmt(v(D.cpi.t1_2026),2)+'%','YoY','y')}
+    ${mbox('CPI T2–T5/2026 (lịch sử)',v(D.cpi.t2_2026),'YoY thực tế','y')}
+    ${mbox(`BQ ${u(D.cpi.bq_2t)}`,v(D.cpi.bq_2t)+'%','Bình quân lũy kế · CHÍNH THỨC','y')}
+    ${mbox(`CPI mới nhất (${u(D.cpi.t3_forecast)})`,v(D.cpi.t3_forecast),'Số công bố gần nhất','r')}
+    ${mbox('Mục tiêu 2026',fmt(v(D.cpi.muc_tieu),1)+'%/năm',n(D.cpi.muc_tieu),'r')}
+  </div>
+  ${drow('Core CPI (kênh cầu kéo)', short(v(D.cpi.core_cpi)), 'r', n(D.cpi.core_cpi).substring(0,80), u(D.cpi.core_cpi))}
+  ${drow('Base effect (kênh 3)', short(v(D.cpi.base_effect)), 'y', '', u(D.cpi.base_effect))}
+  ${drow('Forecast v2 (3 kênh)', short(v(D.cpi.forecast_v2)), 'b', n(D.cpi.forecast_v2).substring(0,80), u(D.cpi.forecast_v2))}
+`;
+
+// V. BOP & CƯỚC
+const canCan=v(D.bop.can_can_2t);const canCls=canCan<0?'r':'g';
+document.getElementById('panel-bop').innerHTML=`
+  <div class="g4" style="gap:6px;margin-bottom:10px">
+    ${mbox('XK 7T/2026',fmt(v(D.bop.xk_2t),1)+' tỷ USD',n(D.bop.xk_2t),'g')}
+    ${mbox('NK 7T/2026',fmt(v(D.bop.nk_2t),1)+' tỷ USD',n(D.bop.nk_2t),'r')}
+    ${mbox('Cán cân TM 7T','NHẬP SIÊU '+fmt(Math.abs(canCan),2)+' tỷ',u(D.bop.can_can_2t),canCls)}
+    ${mbox('Tổng XNK 7T',fmt(v(D.bop.tong_xnk_2t),1)+' tỷ USD',n(D.bop.tong_xnk_2t),'y')}
+  </div>
+  <div class="co co-r" style="margin-bottom:8px;font-size:11px"><strong>⭐ BOP vs CÁN CÂN THƯƠNG MẠI — dùng cái nào để dự báo tỷ giá:</strong> ${v(D.bop.bop_vs_trade)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:10px;line-height:1.65">${n(D.bop.bop_vs_trade)}</div>
+  <div class="co co-y" style="margin-bottom:8px;font-size:11px"><strong>🏭 IIP & Bán lẻ (8T/2026):</strong> ${v(D.bop.iip_banle)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:10px;line-height:1.6">${n(D.bop.iip_banle)}</div>
+  <div class="co co-b" style="margin-bottom:8px;font-size:11px"><strong>🏛️ BOP Q1/2026 (nguồn gốc NHNN):</strong> ${v(D.bop.bop_q1)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.bop.bop_q1)}</div>
+  <div class="g4" style="gap:6px">
+    ${mbox('FDI giải ngân 7T',fmt(v(D.bop.fdi_giai_ngan),2)+' tỷ',n(D.bop.fdi_giai_ngan),'g')}
+    ${mbox('FDI đăng ký Q1',fmt(v(D.bop.fdi_dang_ky),2)+' tỷ',n(D.bop.fdi_dang_ky),'y')}
+    ${mbox('Kiều hối 2025',v(D.bop.kieu_hoi_2025)+' tỷ USD',n(D.bop.kieu_hoi_2025),'')}
+    ${mbox('DTNH',fmt(v(D.bop.du_tru))+' tỷ USD',n(D.bop.du_tru),'g')}
+    ${drow('⭐ Moody\'s xếp hạng',v(D.bop.moodys_ba1),'g',u(D.bop.moodys_ba1)+' · '+n(D.bop.moodys_ba1))}
+  </div>
+  <div style="margin-top:10px;padding:8px 12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:3px">
+    <div style="font-size:11px;font-weight:700;color:var(--yellow);margin-bottom:4px">⚡ GOODS FLOW ≠ CASH FLOW (framework 13/7)</div>
+    <div style="font-size:11px;line-height:1.5">${v(D.bop.fx_flow_vs_trade)}</div>
+  </div>
+  ${drow('Deferred demand (dồn toa)', short(v(D.bop.deferred_demand)), 'r', n(D.bop.deferred_demand).substring(0,90), u(D.bop.deferred_demand))}
+  ${drow('4 proxy đọc net flow', short(v(D.bop.flow_proxies)), 'b', '', u(D.bop.flow_proxies))}
+`;
+document.getElementById('panel-freight').innerHTML=`
+  ${drow('Cước HP→Rotterdam',v(D.freight.hp_rotterdam),'r',n(D.freight.hp_rotterdam))}
+  ${drow('So với 2025',v(D.freight.vs_2025),'y',n(D.freight.vs_2025))}
+  ${drow('Route',v(D.freight.route),'g',n(D.freight.route))}
+  ${drow('Houthi',v(D.freight.houthi),'y',n(D.freight.houthi))}
+  <div class="co co-g" style="margin-top:8px"><strong>CPI Impact:</strong> ${v(D.freight.cpi_impact)}</div>`;
+
+// VI. M2 & NSNN
+document.getElementById('panel-m2').innerHTML=`
+  <!-- HEADER: Cơ chế tạo tiền nội sinh -->
+  <div style="margin-bottom:10px;padding:8px 12px;background:rgba(139,92,246,.08);border-left:3px solid var(--purple,#a78bfa);border-radius:0 3px 3px 0;font-size:11px">
+    <strong style="color:var(--purple,#a78bfa)">🏦 Tiền Nội Sinh (Endogenous Money):</strong>
+    <span style="color:var(--dim2)"> Phần lớn tiền trong nền kinh tế do <strong>NH thương mại tạo ra</strong> qua bút toán cho vay — không phải NHTW bơm ra. NHTW kiểm soát <strong>GIÁ</strong> (lãi suất), không kiểm soát <strong>SỐ LƯỢNG</strong> trực tiếp (Bank of England 2014).</span>
+  </div>
+
+  <!-- ROW 1: Inside Money flow -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+    <div style="background:rgba(239,68,68,.06);border-radius:3px;padding:8px 10px;border-left:2px solid var(--red)">
+      <div style="font-size:10px;color:var(--red);font-weight:600;margin-bottom:3px;letter-spacing:1px">INSIDE MONEY — NH TẠO RA</div>
+      <div style="font-size:13px;color:var(--red);font-weight:700">TD ${v(D.m2.yoy_2025)}</div>
+      <div style="font-size:10px;color:var(--dim2);line-height:1.7;margin-top:3px">${v(D.m2.abs_2025)}<br>Qua bút toán: Cho vay ↑ = Tiền gửi ↑ (đồng thời)<br>Giới hạn: CAR ~10-11% · NPL ~2.5-3%</div>
+    </div>
+    <div style="background:rgba(15,110,86,.06);border-radius:3px;padding:8px 10px;border-left:2px solid var(--ok)">
+      <div style="font-size:10px;color:var(--ok);font-weight:600;margin-bottom:3px;letter-spacing:1px">OUTSIDE MONEY — TỪ NGOÀI VÀO</div>
+      <div style="font-size:13px;color:var(--ok);font-weight:700">${v(D.m2.outside_money_flow)}</div>
+      <div style="font-size:10px;color:var(--dim2);line-height:1.7;margin-top:3px">${n(D.m2.outside_money_flow)}</div>
+    </div>
+  </div>
+
+  <!-- NET FLOW + LDR CONNECTION -->
+  <div style="background:rgba(0,0,0,.2);border-radius:3px;padding:8px 10px;margin-bottom:8px;font-size:11px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="color:var(--red);font-weight:700">${v(D.m2.net_money_flow)}</div>
+    </div>
+    <div style="color:var(--dim2);margin-top:4px;font-size:10px">
+      ${n(D.m2.net_money_flow)}
+    </div>
+  </div>
+
+  <!-- TGA/TGKB — co che kho bac -->
+  <div class="co co-b" style="margin-bottom:8px;font-size:11px"><strong>🔁 Cơ chế đảo nợ thuần:</strong> ${v(D.m2.co_che)}</div>
+  <div class="co co-y" style="margin-bottom:8px;font-size:11px"><strong>🏛️ TGA/TGKB — cơ chế kho bạc:</strong> ${v(D.m2.tga_tgkb)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.m2.tga_tgkb)}</div>
+
+  <!-- FED FRAMEWORK — khung phan tich Warsh -->
+  <div class="co co-b" style="margin-bottom:8px;font-size:11px"><strong>🎯 Khung Fed dưới thời Warsh:</strong> ${v(D.m2.fed_framework)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.m2.fed_framework)}</div>
+
+  <!-- MULTI-MISMATCH — khung phan tich moi -->
+  <div class="co co-r" style="margin-bottom:8px;font-size:11px"><strong>🏚️ Tín dụng BĐS cơ cấu — nguyên nhân gốc:</strong> ${v(D.m2.bds_co_cau)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.m2.bds_co_cau)}</div>
+  <div class="co co-r" style="margin-bottom:8px;font-size:11px"><strong>📋 TT50 — tiêu chí tính tổng mức dư nợ (3 khoản mục MỚI):</strong> ${v(D.m2.tt50_dunno)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.m2.tt50_dunno)}</div>
+  <div class="co co-y" style="margin-bottom:8px;font-size:11px"><strong>📐 Lộ trình LCR/NSFR — có giải quyết mismatch không:</strong> ${v(D.m2.lcr_nsfr)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.m2.lcr_nsfr)}</div>
+  <div class="co co-b" style="margin-bottom:8px;font-size:11px"><strong>🏦 Asset-driven funding — vì sao đường cong TT2 đứt gãy:</strong> ${v(D.m2.asset_driven)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.m2.asset_driven)}</div>
+  <div class="co co-y" style="margin-bottom:8px;font-size:11px"><strong>⚖️ Multi-Mismatch trên BCĐ:</strong> ${v(D.m2.multi_mismatch)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.m2.multi_mismatch)}</div>
+
+  <!-- GLOBAL BOND REPRICING — bien so ngoai moi -->
+  <div class="co co-r" style="margin-bottom:8px;font-size:11px"><strong>🌐 Global Bond Repricing:</strong> ${v(D.m2.global_bond)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.m2.global_bond)}</div>
+
+  <!-- NFA: DU TRU NGOAI HOI — rang buoc ngoai -->
+  <div class="co co-r" style="margin-bottom:8px;font-size:11px"><strong>NFA — Dự trữ ngoại hối:</strong> ${v(D.m2.nfa_dtnh)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.m2.nfa_dtnh)}</div>
+
+  <!-- WF: VON BAN BUON / GTCG — manh ghep thu 3 -->
+  <div class="co co-r" style="margin-bottom:8px;font-size:11px"><strong>WF — Vốn bán buôn/GTCG:</strong> ${v(D.m2.wf_gtcg)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.m2.wf_gtcg)}</div>
+
+  <!-- ROOM TIN DUNG — tran hanh chinh dang chuyen doi -->
+  <div class="co co-y" style="margin-bottom:8px;font-size:11px"><strong>Room tín dụng:</strong> ${v(D.m2.room_tindung)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.m2.room_tindung)}</div>
+
+  <!-- ROW 2: CAR + NPL + Giới hạn thực -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;font-size:11px">
+    <div style="background:rgba(59,130,246,.06);border-radius:3px;padding:7px 8px">
+      <div style="color:var(--blue);font-weight:600;font-size:10px;margin-bottom:3px">CAR theo nhóm</div>
+      <div style="color:var(--amber);font-size:14px;font-weight:700">9,0% / 12,3%</div>
+      <div style="color:var(--dim2);font-size:10px">NHNN: 9,04% · TMCP: 12,29%<br>TT14/2025: min 8%, CET1 4,5%</div>
+    </div>
+    <div style="background:rgba(239,68,68,.06);border-radius:3px;padding:7px 8px">
+      <div style="color:var(--red);font-weight:600;font-size:10px;margin-bottom:3px">NPL Hệ Thống</div>
+      <div style="color:var(--amber);font-size:14px;font-weight:700">~2,5-3%</div>
+      <div style="color:var(--dim2);font-size:10px">Ẩn: ~5-7%<br>+1% NPL = hủy 140k tỷ</div>
+    </div>
+    <div style="background:rgba(245,158,11,.06);border-radius:3px;padding:7px 8px">
+      <div style="color:var(--amber);font-weight:600;font-size:10px;margin-bottom:3px">Money Multiplier</div>
+      <div style="color:var(--red);font-size:12px;font-weight:700">❌ Lỗi thời</div>
+      <div style="color:var(--dim2);font-size:10px">BoE 2014 bác bỏ<br>NH vay trước, dự trữ sau</div>
+    </div>
+  </div>
+
+  <!-- SEQUENCE DIAGRAM -->
+  <div style="font-size:10px;color:var(--dim2);background:rgba(0,0,0,.15);border-radius:3px;padding:7px 10px">
+    <div style="color:var(--yellow);font-weight:600;margin-bottom:4px">📐 Chuỗi nhân quả THỰC TẾ (ngược lý thuyết cũ):</div>
+    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;line-height:2">
+      <span style="background:rgba(239,68,68,.15);padding:1px 6px;border-radius:2px;color:var(--red)">NH quyết định cho vay</span>
+      <span>→</span>
+      <span style="background:rgba(139,92,246,.15);padding:1px 6px;border-radius:2px">Tạo tiền gửi mới (đồng thời)</span>
+      <span>→</span>
+      <span style="background:rgba(59,130,246,.15);padding:1px 6px;border-radius:2px">Tìm dự trữ SAU</span>
+      <span>→</span>
+      <span style="background:rgba(15,110,86,.15);padding:1px 6px;border-radius:2px;color:var(--ok)">NHNN cấp qua OMO (nếu thiếu)</span>
+    </div>
+    <div style="margin-top:4px;color:var(--dim2)">⚠️ Data: NHNN chỉ công bố M2 theo quý. Dùng TD growth làm proxy real-time tốt hơn.</div>
+  </div>
+  <div style="margin-top:12px;padding:10px 12px;background:linear-gradient(135deg,rgba(239,68,68,.08),rgba(59,130,246,.08));border:1px solid rgba(239,68,68,.28);border-radius:4px">
+    <div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:5px">⚖️ LIQUIDITY PARADOX — USD thừa cục bộ / VND khan hiếm hệ thống</div>
+    <div style="font-size:11px;line-height:1.55">${v(D.m2.liquidity_paradox)}</div>
+  </div>
+  <div style="margin-top:8px;padding:8px 12px;background:rgba(245,158,11,.07);border-left:3px solid var(--yellow);border-radius:3px">
+    <div style="font-size:11px;font-weight:700;color:var(--yellow);margin-bottom:4px">🚰 3 VAN XẢ THANH KHOẢN</div>
+    <div style="font-size:11px;line-height:1.5">${v(D.m2.leakage_3van)}</div>
+  </div>
+  ${drow('Hàm ý điều hành & NIM', short(v(D.m2.paradox_implication)), 'r', n(D.m2.paradox_implication).substring(0,100), u(D.m2.paradox_implication))}
+
+  <div style="margin-top:12px;padding:10px 12px;background:linear-gradient(135deg,rgba(139,92,246,.09),rgba(59,130,246,.06));border:1px solid rgba(139,92,246,.3);border-radius:4px">
+    <div style="font-size:12px;font-weight:700;color:#a78bfa;margin-bottom:5px">🔐 PLEDGEABILITY MODEL — thanh khoản bị chặn bởi tài sản cầm cố được</div>
+    <div style="font-size:11px;line-height:1.55">${v(D.m2.pledgeability_test)}</div>
+    <div style="font-size:10px;color:var(--dim);margin-top:6px;padding-top:5px;border-top:1px dotted rgba(255,255,255,.1)">${n(D.m2.pledgeability_test)}</div>
+  </div>
+  ${drow('① Carry TPCP vs COF', short(v(D.m2.carry_tpcp_cof)), 'r', n(D.m2.carry_tpcp_cof).substring(0,90), u(D.m2.carry_tpcp_cof))}
+  ${drow('② Chênh LS huy động theo nhóm NH', short(v(D.m2.npl_rate_spread)), 'y', n(D.m2.npl_rate_spread).substring(0,90), u(D.m2.npl_rate_spread))}
+  ${drow('③ Tỷ lệ TS cầm cố được OMO', short(v(D.m2.obligability_ratio)), 'b', n(D.m2.obligability_ratio).substring(0,90), u(D.m2.obligability_ratio))}
+`;
+
+// III-b: Tiền Nội Sinh
+document.getElementById('panel-endogenous').innerHTML=`
+  <!-- Sơ đồ cơ chế tạo tiền thực tế -->
+  <div style="font-size:11px;margin-bottom:10px">
+    <div style="color:var(--yellow);font-weight:600;margin-bottom:8px;font-size:12px">🔄 Bút Toán Kép — Tiền Được Tạo Ra Như Thế Nào:</div>
+    
+    <!-- Bước 1: NH quyết định cho vay -->
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:6px;margin-bottom:8px;align-items:start">
+      <div style="background:var(--blue);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:10px">1</div>
+      <div>
+        <div style="color:var(--blue);font-weight:600">Ngân hàng quyết định cho vay (không cần tiền gửi trước)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px;font-size:10px">
+          <div style="background:rgba(15,110,86,.08);border:1px solid rgba(15,110,86,.3);border-radius:3px;padding:5px 8px">
+            <div style="color:var(--ok);font-weight:600;margin-bottom:2px">TÀI SẢN (Assets) ↑</div>
+            <div style="color:var(--dim2)">+ Dư nợ cho vay: 100M</div>
+          </div>
+          <div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:3px;padding:5px 8px">
+            <div style="color:var(--red);font-weight:600;margin-bottom:2px">NỢ PHẢI TRẢ (Liabilities) ↑</div>
+            <div style="color:var(--dim2)">+ Tiền gửi KH: 100M</div>
+          </div>
+        </div>
+        <div style="color:var(--amber);margin-top:3px;font-size:10px">→ Bút toán ghi ĐỒNG THỜI cả 2 phía. Tiền gửi và khoản vay ra đời cùng lúc!</div>
+      </div>
+    </div>
+
+    <!-- Bước 2: Tiền gửi mới chi tiêu -->
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:6px;margin-bottom:8px;align-items:start">
+      <div style="background:var(--ok);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:10px">2</div>
+      <div>
+        <div style="color:var(--ok);font-weight:600">KH sử dụng tiền → chuyển sang NH khác hoặc chi tiêu</div>
+        <div style="color:var(--dim2);margin-top:2px;font-size:10px">Tiền gửi mới được tạo ra (100M) đi vào lưu thông, tạo cầu trong nền kinh tế. GDP có thể tăng.</div>
+      </div>
+    </div>
+
+    <!-- Bước 3: NH tìm dự trữ SAU -->
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:6px;margin-bottom:8px;align-items:start">
+      <div style="background:var(--amber);color:#000;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:10px">3</div>
+      <div>
+        <div style="color:var(--amber);font-weight:600">NH tìm dự trữ SAU khi cho vay (không phải trước)</div>
+        <div style="color:var(--dim2);margin-top:2px;font-size:10px">Nếu thiếu dự trữ → vay trên TT2 (TT2 O/N tăng) → NHNN bơm OMO. Đây là lý do TT2 spike khi TD tăng mạnh.</div>
+        <div style="color:var(--purple,#a78bfa);margin-top:2px;font-size:10px">→ VN hiện tại: LDR 114% = TD tăng nhanh hơn HĐ → NH liên tục thiếu dự trữ → TT2 O/N 6.6-9.5%</div>
+      </div>
+    </div>
+
+    <!-- Bước 4: Tiền bị hủy -->
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:6px;margin-bottom:10px;align-items:start">
+      <div style="background:var(--red);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:10px">4</div>
+      <div>
+        <div style="color:var(--red);font-weight:600">KH trả nợ → Tiền bị HỦY (ngược chiều tạo ra)</div>
+        <div style="color:var(--dim2);margin-top:2px;font-size:10px">Trả nợ gốc 100M → Dư nợ -100M / Tiền gửi -100M → M2 GIẢM. NPL xóa nợ = tiền cũng bị hủy.</div>
+        <div style="color:var(--red);margin-top:2px;font-size:10px">→ Gross credit creation - Repayment/Writeoff = NET M2 change (đây mới là số quan trọng)</div>
+      </div>
+    </div>
+
+    <!-- Đối chiếu lý thuyết cũ vs thực tế -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <div style="background:rgba(239,68,68,.06);border-radius:3px;padding:8px;border-top:2px solid var(--red)">
+        <div style="color:var(--red);font-weight:600;margin-bottom:5px;font-size:10px">❌ LÝ THUYẾT CŨ (Lỗi thời)</div>
+        <div style="color:var(--dim2);font-size:10px;line-height:1.8">
+          NHNN bơm M0<br>
+          ↓ Dự trữ → NH nhân lên<br>
+          ↓ Tiền gửi → Cho vay<br>
+          <span style="color:var(--red)">Nhân tố giới hạn: Dự trữ bắt buộc</span>
+        </div>
+      </div>
+      <div style="background:rgba(15,110,86,.06);border-radius:3px;padding:8px;border-top:2px solid var(--ok)">
+        <div style="color:var(--ok);font-weight:600;margin-bottom:5px;font-size:10px">✅ THỰC TẾ (Bank of England 2014)</div>
+        <div style="color:var(--dim2);font-size:10px;line-height:1.8">
+          NH quyết định cho vay<br>
+          ↓ Tạo tiền gửi đồng thời<br>
+          ↓ Tìm dự trữ sau (NHNN cấp)<br>
+          <span style="color:var(--ok)">Nhân tố giới hạn: CAR + NPL + Cầu TD</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Hệ lụy Thực Tiễn cho VN -->
+    <div style="background:rgba(0,0,0,.15);border-radius:3px;padding:8px 10px">
+      <div style="color:var(--yellow);font-weight:600;margin-bottom:5px">📌 3 Hệ Lụy Thực Tiễn Cho VN 2026:</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:10px">
+        <div style="padding:5px;background:rgba(59,130,246,.06);border-radius:2px;border-left:2px solid var(--blue)">
+          <div style="color:var(--blue);font-weight:600;margin-bottom:2px">LDR 114%</div>
+          <div style="color:var(--dim2)">TD tăng nhanh hơn HĐ = Inside > Outside. OMO không cứu được — cần ĐTC thực sự.</div>
+        </div>
+        <div style="padding:5px;background:rgba(245,158,11,.06);border-radius:2px;border-left:2px solid var(--amber)">
+          <div style="color:var(--amber);font-weight:600;margin-bottom:2px">TT2 Spike</div>
+          <div style="color:var(--dim2)">NH cho vay trước → thiếu dự trữ → vay TT2 spike → NHNN bơm OMO. Pattern lặp mỗi tuần.</div>
+        </div>
+        <div style="padding:5px;background:rgba(15,110,86,.06);border-radius:2px;border-left:2px solid var(--ok)">
+          <div style="color:var(--ok);font-weight:600;margin-bottom:2px">QE Không Lạm Phát</div>
+          <div style="color:var(--dim2)">Fed QE 2008-15: bơm dự trữ nhưng NH không cho vay → M2 không tăng → không lạm phát.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+`;
+
+document.getElementById('panel-nsnn').innerHTML=`
+  ${drow('Thu NSNN Q1',v(D.nsnn.thu_2t)+' nghìn tỷ','g',u(D.nsnn.thu_2t))}
+  ${drow('Chi NSNN Q1',v(D.nsnn.chi_2t)+' nghìn tỷ','r',u(D.nsnn.chi_2t))}
+  ${drow('Thặng dư KBNN',v(D.nsnn.dong_kbnn)+' nghìn tỷ','y',u(D.nsnn.dong_kbnn))}
+  <div class="co co-r" style="margin-top:8px"><strong>Cơ chế → LS LNH:</strong> ${v(D.nsnn.co_che)}</div>`;
+document.getElementById('panel-dtc').innerHTML=`
+  ${drow('KH 2026',v(D.dtc.ke_hoach_2026)+' nghìn tỷ','b',n(D.dtc.ke_hoach_2026))}
+  ${drow('Giải ngân 2T/2026',fmt(v(D.dtc.giai_ngan_2t))+' tỷ','r',u(D.dtc.giai_ngan_2t)+' · 5,5% KH')}
+  ${drow('Dự báo Q2','250–300 nghìn tỷ','g','Mùa XD + Chỉ thị 12/CT-TTg')}
+  <div class="co co-g" style="margin-top:8px"><strong>Catalyst Q2:</strong> ${n(D.dtc.du_bao_q2)}</div>`;
+
+// VII. LỊCH THUẾ
+// LICH THUE — tinh truc tiep, khong luu field.
+// Truoc day 6 field tax_cal chi chep lai bon ngay cuoi quy va mot chuoi
+// "con ~44 ngay" viet tay — lac hau ngay hom sau khi viet.
+document.getElementById('panel-tax').innerHTML=(()=>{
+  const MO={T3:'Spike 8,8% (quyết toán Q1)',T6:'Spike lệch sang đầu T7',
+            T9:'Quyết toán Q3',T12:'Spike lớn nhất năm (quyết toán năm)'};
+  const now=new Date(), Y=now.getFullYear();
+  const mk=y=>[[2,31,'T3'],[5,30,'T6'],[8,30,'T9'],[11,31,'T12']]
+    .map(([m,d,lbl])=>({lbl,dt:new Date(y,m,d)}));
+  let ky=mk(Y); if(ky.every(k=>k.dt<now)) ky=mk(Y+1);
+  ky=ky.map(k=>({...k,con:Math.ceil((k.dt-now)/86400000)}));
+  const tiep=ky.find(k=>k.con>=0);
+  const dd=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+  const o=ky.map(k=>{
+    const qua=k.con<0;
+    const cls=qua?'d':k.con<=15?'r':k.con<=45?'y':'b';
+    const sub=qua?MO[k.lbl]+' · đã qua':MO[k.lbl]+' · còn '+k.con+' ngày';
+    return mbox('Kỳ '+k.lbl+(qua?' (ĐÃ QUA)':tiep&&tiep.lbl===k.lbl?' (SẮP TỚI)':''),dd(k.dt),sub,cls);
+  }).join('');
+  // Quy tac auto-watch: 15 ngay truoc ky thue -> nang du bao spike TT2 1-2dpt
+  const canh = tiep && tiep.con<=15
+    ? '🔴 Trong vùng 15 ngày trước kỳ '+tiep.lbl+' — nâng dự báo spike TT2 thêm 1–2đpt'
+    : tiep ? 'Ngoài vùng cảnh báo · kỳ '+tiep.lbl+' còn '+tiep.con+' ngày' : '—';
+  return `<div class="g4" style="gap:8px;margin-bottom:10px">${o}</div>
+  <div class="co co-y"><strong>Hiện tại:</strong> ${tiep?'Kỳ tiếp theo '+tiep.lbl+' ngày '+dd(tiep.dt)+' · còn '+tiep.con+' ngày':'—'}</div>
+  <div class="co co-b" style="margin-top:6px"><strong>Quy tắc auto-watch:</strong> ${canh}</div>`;
+})();
+
+// VIII. RISK MATRIX
+(function(){
+  const sorted=[...D.risk_matrix].sort((a,b)=>b.score-a.score);
+  const tot=sorted.reduce((s,r)=>s+r.score,0)/sorted.length;
+  const rows=sorted.map(r=>{
+    const cls=r.color==='ok'?'g':r.color==='err'?'r':'y';
+    return `<div class="risk-item ri-${r.color}">
+      <div class="ri-lbl">${r.label}<span class="ri-score ${cls}">${r.score}</span></div>
+      <div class="ri-level ${cls}">${r.level}</div>
+      <div class="ri-note">${r.note}</div>
+      <div class="mono" style="font-size:11px;color:var(--dim);margin-top:3px">${r.updated}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('panel-risk').innerHTML=`
+    <div class="co co-g" style="margin-bottom:10px">
+      <strong>Score TB: ${tot.toFixed(1)}/10</strong>
+      · ${sorted.filter(r=>r.score>=7).length} CAO+ (≥7)
+      · ${sorted.filter(r=>r.score>=4&&r.score<7).length} TRUNG BÌNH (4–6)
+      · ${sorted.filter(r=>r.score<4).length} THẤP (<4)
+      · <span style="color:var(--ok)">Giảm từ 7,8 → ${tot.toFixed(1)} sau ceasefire 7/4</span>
+    </div>
+    <div class="risk-grid">${rows}</div>`;
+})();
+
+// IX. CONFLUENCE
+// [v4.04] panel-confluence removed — gộp về Signal A1/A2/A3 + KB framework (user approved 13/7)
+
+
+// X. FED & KB
+document.getElementById('panel-fed').innerHTML=`
+  <div style="margin-bottom:10px;padding:8px 12px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-left:3px solid var(--red);border-radius:3px"><strong style="color:var(--red)">⭐ DRIVER VĨ MÔ CHÍNH (từ 18/6/2026):</strong> <span style="color:var(--dim2)">Sau khi xung đột Iran về cơ bản kết thúc (deal ký 19/6), Fed/FOMC dot plot trở thành biến số quan trọng nhất ảnh hưởng Gap CCS VND/USD và TT1. Theo dõi sát mỗi kỳ họp.</span></div>
+  <div class="g3" style="gap:6px;margin-bottom:10px">
+    ${mbox('Fed Rate',v(D.fed.rate_range)+'%','HOLD · '+u(D.fed.rate_range),'b')}
+    ${mbox('FOMC tiếp',v(D.fed.meeting_now),v(D.fed.prob_hold)+'% HOLD','y')}
+    ${mbox('Next cut',v(D.fed.next_cut),n(D.fed.next_cut),'g')}
+  </div>
+  <div class="co co-b"><strong>Dot plot:</strong> ${v(D.fed.dot_plot)} · ${n(D.fed.dot_plot)}</div>`;
+
+(function(){
+  const kbData=[
+    {lbl:'KB-A',oil:'<$80',tau:'>30/ngày',xs:'45%',vni:'2.150–2.300',cls:'g',desc:'Deal hoàn tất, ký 19/6 Bürgenstock · Hormuz reopening',isNow:true},
+    {lbl:'KB-B',oil:'$78–85',tau:'15–30/ngày',xs:'45%',vni:'2.050–2.150',cls:'y',desc:'Hormuz mở dần (mines+infrastructure 4-8 tuần)'},
+    {lbl:'KB-C',oil:'$85–95',tau:'5–15/ngày',xs:'7%',vni:'1.900–2.000',cls:'r',desc:'Trở ngại trong 60 ngày đàm phán chi tiết'},
+    {lbl:'KB-D',oil:'>$100',tau:'0–5/ngày',xs:'3%',vni:'1.700–1.850',cls:'r',desc:'Deal đổ vỡ (rủi ro thấp, gần zero)'},
+  ];
+  const hdr=`<div style="display:grid;grid-template-columns:80px 1fr 90px 80px 60px;gap:8px;padding:5px 10px 8px;border-bottom:1px solid var(--border);font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:var(--dim);letter-spacing:1px;text-transform:uppercase"><div>Kịch bản</div><div>Mô tả</div><div>Dầu / Tàu</div><div>VN-Index</div><div style="text-align:right">XS</div></div>`;
+  const rows=kbData.map(k=>`
+    <div style="display:grid;grid-template-columns:80px 1fr 90px 80px 60px;gap:8px;align-items:center;padding:9px;border-radius:3px;margin-bottom:4px;border:1px solid ${k.isNow?'rgba(245,158,11,.3)':'transparent'};background:${k.isNow?'rgba(245,158,11,.05)':'var(--card2)'}">
+      <div><div class="${k.cls}" style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;font-weight:700">${k.lbl}${k.isNow?' 📍':''}</div></div>
+      <div><div style="font-size:12px">${k.desc}</div></div>
+      <div><div class="${k.cls}" style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;font-weight:600">${k.oil}</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:var(--dim)">${k.tau}</div></div>
+      <div class="${k.cls}" style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;font-weight:700">${k.vni}</div>
+      <div class="${k.cls}" style="text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:16px;font-weight:700">${k.xs}</div>
+    </div>`).join('');
+  document.getElementById('panel-kb').innerHTML=hdr+rows+`<div class="co co-g" style="margin-top:8px"><strong>✅ DEAL ĐÃ KÝ 19/6:</strong> Xung đột về cơ bản kết thúc · Theo dõi mức tối thiểu — chỉ cập nhật khi có biến động lớn (Israel-Lebanon, vi phạm 60 ngày đàm phán chi tiết)</div>`;
+})();
+
+// Trump Tracker
+document.getElementById('panel-trump').innerHTML=`
+  <div style="padding:10px 14px;margin-bottom:10px;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.25);border-left:3px solid var(--ok);border-radius:3px">
+    <div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:var(--dim);letter-spacing:1px;margin-bottom:4px">TRUMP POLICY VECTOR · ${u(D.trump.vector)}</div>
+    <div style="font-size:13px;font-weight:600;color:var(--ok)">${v(D.trump.vector)}</div>
+    <div style="font-size:12px;color:var(--dim2);margin-top:3px">${n(D.trump.vector)}</div>
+  </div>
+  <div class="g2" style="gap:10px;margin-bottom:10px">
+    <div>
+      ${drow('Iran / Ceasefire',v(D.trump.iran_policy),'g',n(D.trump.iran_policy))}
+      ${drow('Oil action',v(D.trump.oil_action),'y',n(D.trump.oil_action))}
+      ${drow('Hormuz plan',v(D.trump.hormuz_plan),'y',n(D.trump.hormuz_plan))}
+    </div>
+    <div>
+      ${drow('Fed / Powell',v(D.trump.fed_signal),'b',n(D.trump.fed_signal))}
+      ${drow('Tariff VN',v(D.trump.tariff_status),'y',n(D.trump.tariff_status))}
+      ${drow('Market risk',v(D.trump.market_risk),'y',n(D.trump.market_risk))}
+    </div>
+  </div>
+  <div style="padding:8px 12px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.25);border-left:3px solid var(--yellow);border-radius:3px">
+    <span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:var(--yellow);letter-spacing:1px">⚡ WATCH NEXT</span>
+    <div style="font-size:12px;font-weight:600;color:var(--yellow);margin-top:3px">${v(D.trump.watch_next)}</div>
+  </div>`;
+
+// XI. SIGNALS
+document.getElementById('panel-signals').innerHTML=`
+  <div class="g4" style="gap:8px;margin-bottom:10px">
+    ${mbox('Tuần theo dõi',v(D.signals.tuan_nay),n(D.signals.tuan_nay),'y')}
+    ${mbox('⚡ Trump Watch',v(D.signals.trump_watch),n(D.signals.trump_watch),'r')}
+    ${mbox('Dự báo TG Q2',v(D.signals.q2_du_bao_ty_gia),n(D.signals.q2_du_bao_ty_gia),'y')}
+    ${mbox('Dự báo LS Q2',v(D.signals.q2_du_bao_ls),n(D.signals.q2_du_bao_ls),'y')}
+  </div>
+  <div class="co co-y"><strong>Dự báo CPI Q2:</strong> ${v(D.signals.q2_du_bao_cpi)}</div>
+  <div class="co co-b" style="margin-top:8px"><strong>📊 ĐỘ CHÍNH XÁC THEO KHUNG LÝ THUYẾT:</strong> ${v(D.signals.khung_scorecard)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-top:6px;line-height:1.65">${n(D.signals.khung_scorecard)}</div>
+  <div class="co co-r" style="margin-top:8px"><strong>⭐ DỰ BÁO Q4/2026 – Q1/2027 (đặt 31/8):</strong> ${v(D.signals.q4_q1_forecast)}</div>
+  <div style="color:var(--dim2);font-size:10px;margin-top:6px;line-height:1.65">${n(D.signals.q4_q1_forecast)}</div>`;
+
+// XI-B. BANG THEO DOI GIA DINH NEN
+document.getElementById('panel-assumptions').innerHTML = (()=>{
+  const badge = (t) => t==='DUNG' ? '<span style="color:var(--ok);font-weight:700">✅ ĐANG ĐÚNG</span>'
+                     : t==='VO'  ? '<span style="color:var(--red);font-weight:700">❌ ĐÃ VỠ</span>'
+                     : '<span style="color:var(--amber);font-weight:700">⏳ CHỜ</span>';
+  const rows = ASSUMPTIONS.map(a => `
+    <tr>
+      <td style="font-weight:600;color:var(--blue)">${a.gt}</td>
+      <td>${badge(a.trangThai)}</td>
+      <td style="font-size:10px;color:var(--dim2)">${a.hienTai}</td>
+      <td style="font-size:10px;color:var(--red)">${a.nguongVo}</td>
+      <td style="font-size:10px;color:var(--dim2)">${a.duBaoPhuThuoc}</td>
+      <td style="font-size:10px">${a.mocKiemChung}</td>
+    </tr>`).join('');
+  const nVo = ASSUMPTIONS.filter(a=>a.trangThai==='VO').length;
+  const nCho = ASSUMPTIONS.filter(a=>a.trangThai==='CHO').length;
+  return `
+  <div style="margin-bottom:8px;padding:8px 12px;background:rgba(59,130,246,.08);border-left:3px solid var(--blue);border-radius:0 3px 3px 0;font-size:11px">
+    <strong style="color:var(--blue)">🎯 GIẢ ĐỊNH NỀN — vì sao cần theo dõi:</strong>
+    <span style="color:var(--dim2)"> Bảng chấm điểm cho thấy CPI 3 kênh chỉ đạt 27% <strong>không phải do model sai</strong> (dự báo CPI T7 lệch chỉ 0,05đpt) mà do <strong>giả định đầu vào sai</strong> — Brent dự báo $65-72 vs thực tế $92-96. Bảng này phát hiện giả định vỡ SỚM thay vì chờ đến kỳ chấm điểm.</span>
+  </div>
+  <div style="font-size:11px;margin-bottom:6px">
+    Tổng ${ASSUMPTIONS.length} giả định · <span style="color:var(--ok)">${ASSUMPTIONS.length-nVo-nCho} đang đúng</span>
+    · <span style="color:var(--amber)">${nCho} chờ</span> · <span style="color:var(--red)">${nVo} đã vỡ</span>
+  </div>
+  <table class="tbl" style="font-size:11px">
+    <thead><tr><th>Giả định</th><th>Trạng thái</th><th>Hiện tại</th><th>Ngưỡng VỠ</th><th>Dự báo phụ thuộc</th><th>Mốc</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+})();
+
+// FIX BUG #2: XII Changelog — thêm v316, v317, v318
+// CHANGELOG mo ta CODE chu khong mo ta nen kinh te, nen no thuoc lop render,
+// khong thuoc data.js. Chuyen ra day 23/11 cung voi viec bo nhom `review`.
+const CHANGELOG = [
+  'v3.4: Dashboard khởi tạo · D object · Dark theme · IRP·EMP',
+  'v3.5: CPI truyền dẫn · Xăng dầu VN · Lạm phát chain',
+  'v3.11: EMP gauge · FX section split mua/bán · Forecast',
+  'v3.12: Yield curve · IRP · Real rate · Gap VND-USD',
+  'v3.13: BOP · Freight · Cước container proxy CPI',
+  'v3.14: OMO tracker · TT1 peak signals · LDR analysis',
+  'v3.15: KB scenarios Hormuz · Ceasefire tracker · Brent path',
+  'v3.16: US10Y + CNH/USD + Scorecard weekly history',
+  'v3.17: Trump tracker · Bessent/Navarro Index · Pain Threshold',
+  'v3.18: Fix daysSince() · DOMContentLoaded race · KB render',
+  'v5.82: Tách data.js khỏi index.html · bộ kiểm tra 7 lớp',
+  'v5.99: Hợp đồng mô hình (tools/models.json) · TIER_MAP và lưới an toàn sinh tự động · bỏ nhóm review/tax_cal/trump_tracker',
+];
+document.getElementById('panel-changelog').innerHTML=`
+  <div class="mono" style="font-size:12px;line-height:2;color:var(--dim2)">
+    ${CHANGELOG.map(r=>`<div>📋 ${r}</div>`).join('')}
+  </div>`;
+// [v4.05] roadmap render fixed: data đổi từ array sang object ở v3.45 nhưng render không đổi theo → chết ngầm từ đó
+(function(){
+  const rm = D.review && D.review.roadmap;
+  const el = document.getElementById('panel-roadmap');
+  if(!el) return;
+  if(Array.isArray(rm)){
+    el.innerHTML = rm.map(r=>`<div class="rm-item"><div class="rm-status">${r.status}</div><div class="rm-text">${r.item}</div></div>`).join('');
+  } else if(rm && rm.value){
+    el.innerHTML = `<div class="rm-item"><div class="rm-text">${rm.value}</div></div><div style="font-size:10px;color:var(--dim);margin-top:6px">${rm.note||''} · updated ${rm.updated||''}</div>`;
+  } else { el.innerHTML = '<div style="color:var(--dim)">Không có dữ liệu roadmap</div>'; }
+})();
+
+// XIII. CHECKLIST — daysSince() đã fix
+const fl={daily:'fd',weekly:'fw',monthly:'fm',quarterly:'fq',adhoc:'fa'};
+const fl2={daily:'Hàng ngày',weekly:'Hàng tuần',monthly:'Hàng tháng',quarterly:'Hàng quý',adhoc:'Theo kỳ'};
+const maxAge={daily:1,weekly:7,monthly:35,quarterly:100,adhoc:12};
+let ok=0,warn=0,err=0;
+document.getElementById('cl-body').innerHTML=D.checklist.map(item=>{
+  const days=daysSince(item.updated),max=maxAge[item.frequency]||7;
+  const st=!item.ok?'err':days>max*1.5?'err':days>max?'warn':'ok';
+  if(st==='ok')ok++;else if(st==='warn')warn++;else err++;
+  return `<tr>
+    <td><span class="cl-dot cl-${st}"></span></td>
+    <td style="font-weight:500">${item.label}</td>
+    <td class="mono${st==='err'?' stale':''}" style="font-size:12px">${item.updated} <span class="d">(${days}d)</span></td>
+    <td class="d" style="font-size:12px">${item.source}</td>
+    <td><span class="freq-badge ${fl[item.frequency]}">${fl2[item.frequency]}</span></td>
+  </tr>`;
+}).join('');
+document.getElementById('cl-sum').textContent=`✅${ok} ⚠${warn} ❌${err}`;
+document.getElementById('f-cl').textContent=`Checklist: ${ok}/${D.checklist.length} up-to-date`;
+const staleList=D.checklist.filter(i=>{const d=daysSince(i.updated),m=maxAge[i.frequency]||7;return!i.ok||d>m*1.5;}).map(i=>i.label);
+document.getElementById('stat-body').innerHTML=`
+  ${drow('Tổng biến số',D.checklist.length,'','')}
+  ${drow('Up-to-date ✅',ok,'g','')}
+  ${drow('Cần cập nhật ⚠',warn,'y','')}
+  ${drow('Quá hạn ❌',err,'r',staleList.join(', ')||'Không có')}`;
+
+// ═══════════════════════════════════════════════════════════
+// XIV. AUTO-REVIEW ENGINE — FIX JS #1: AR_MODEL đúng
+// ═══════════════════════════════════════════════════════════
+const AR_STORAGE_KEY='vn_macro_scorecard_v1';
+const AR_MODEL='claude-haiku-4-5-20251001'; // FIX: model name đúng
+
+function extractForecasts(){
+  const staleFields=D.checklist.filter(item=>{
+    if(!item.updated)return true;
+    const d=daysSince(item.updated),m=maxAge[item.frequency]||7;
+    return d>m*1.5;
+  }).map(i=>i.label);
+  return {
+    dashboardDate:D.meta.date, staleFields,
+    forecasts:[
+      {id:'nhnn_tc',   label:'Tỷ giá NHNN TC',         predicted:String(D.fx.nhnn_tc?.value||'?'),         unit:'VND/USD'},
+      {id:'vcb_ban',   label:'Tỷ giá VCB bán',          predicted:String(D.fx.vcb_ban?.value||'?'),          unit:'VND/USD'},
+      {id:'cho_den',   label:'TG tự do / chợ đen',      predicted:String(D.fx.tg_tu_do_ban?.value||'?'),     unit:'VND/USD'},
+      {id:'emp',       label:'EMP Spread',               predicted:String(D.fx.spread_emp?.value||'?'),       unit:'đồng'},
+      {id:'brent',     label:'Giá dầu Brent',            predicted:String(D.oil.brent?.value||'?'),           unit:'USD/thùng'},
+      {id:'ls_tt1',    label:'Lãi suất TT1 Big4 6-12T', predicted:String(D.rates_tt1.big4_6_12t?.value||'?')+'%',unit:'%/năm'},
+      {id:'ls_tt2_on', label:'Lãi suất TT2 O/N',        predicted:String(D.yield_curve.on?.value||'?'),       unit:'%/năm'},
+      {id:'kb_hormuz', label:'Kịch bản Hormuz',          predicted:String(D.hormuz.kb_now?.value||'?'),       unit:'KB'},
+    ]
+  };
+}
+
+function buildReviewPrompt(forecasts){
+  const fList=forecasts.forecasts.map((f,i)=>`${i+1}. ${f.label} (${f.unit}): dashboard ghi "${f.predicted}"`).join('\n');
+  const staleNote=forecasts.staleFields.length>0
+    ?`\n⚠️ CÁC TRƯỜNG CÓ THỂ STALE: ${forecasts.staleFields.join(', ')}\n`
+    :'\n✅ Tất cả checklist trong hạn\n';
+  return `Bạn là chuyên gia macro Việt Nam. Dashboard cập nhật ngày ${forecasts.dashboardDate}.
+${staleNote}
+Search web tìm số liệu THỰC TẾ hôm nay ${new Date().toLocaleDateString('vi-VN')} và đánh giá dashboard còn đúng không:
+
+${fList}
+
+Trả về CHỈ JSON này, không text nào khác:
+{"week":"28/04–02/05/2026","reviewed_at":"${new Date().toISOString()}","dashboard_date":"${forecasts.dashboardDate}","stale_fields":${JSON.stringify(forecasts.staleFields)},"forecasts":[{"id":"nhnn_tc","label":"Tỷ giá NHNN TC","predicted":"25108","actual":"tìm được","hit":true,"note":"ngắn gọn"}],"score":6,"total":8,"pct":75,"summary":"1-2 câu: dashboard còn đúng không?","miss_note":"biến nào lệch nhiều nhất","data_health":"GOOD/STALE/CRITICAL"}
+
+Tiêu chí HIT: Tỷ giá TC ±20đ · VCB/chợ đen ±100đ · EMP ±100đ · Brent ±$5 · LS ±0.5% · KB đúng kịch bản`;
+}
+
+async function callClaudeReview(prompt){
+  let apiKey=localStorage.getItem('anthropic_api_key');
+  if(!apiKey){
+    apiKey=window.prompt('Nhập Anthropic API Key (sk-ant-...):\n(Lưu vào localStorage)');
+    if(!apiKey)throw new Error('Cần API key');
+    localStorage.setItem('anthropic_api_key',apiKey.trim());
+  }
+  const res=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':apiKey.trim(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:AR_MODEL,max_tokens:2000,messages:[{role:'user',content:prompt}]})
+  });
+  if(!res.ok){const err=await res.text();if(res.status===401||res.status===403)localStorage.removeItem('anthropic_api_key');const hint=res.status===400?' · Model='+AR_MODEL+' · Key có quyền web_search?':res.status===429?' · Rate limit—thử lại 60s':res.status===401?' · Key sai→nhấn 🔑 Đổi API Key':'';throw new Error(`API ${res.status}: ${err.slice(0,100)}${hint}`);}
+  const data=await res.json();
+  const text=data.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+  const match=text.match(/\{[\s\S]*\}/);
+  if(!match)throw new Error('Không tìm được JSON trong response');
+  return JSON.parse(match[0]);
+}
+
+function saveReview(result){
+  try{
+    const ex=JSON.parse(localStorage.getItem(AR_STORAGE_KEY)||'{"weeks":[]}');
+    ex.weeks=ex.weeks.filter(w=>w.week!==result.week);
+    ex.weeks.unshift(result);ex.weeks=ex.weeks.slice(0,12);
+    ex.lastRun=new Date().toISOString();
+    ex.lastRunDate=new Date().toLocaleDateString('vi-VN');
+    localStorage.setItem(AR_STORAGE_KEY,JSON.stringify(ex));return ex;
+  }catch(e){console.error(e);return null;}
+}
+
+function loadReviews(){
+  try{return JSON.parse(localStorage.getItem(AR_STORAGE_KEY)||'{"weeks":[]}');}
+  catch(e){return{weeks:[]};}
+}
+
+function calcOverall(weeks){
+  const h=weeks.reduce((s,w)=>s+(w.score||0),0);
+  const t=weeks.reduce((s,w)=>s+(w.total||0),0);
+
+  // Confidence-weighted accuracy
+  const allForecasts = weeks.flatMap(w=>w.forecasts||[]).filter(f=>f.hit!=null);
+  const confWeights = {H:1.5, M:1.0, L:0.5};
+  const wHits = allForecasts.reduce((s,f)=>s+(f.hit?1:0)*(confWeights[f.conf]||1.0),0);
+  const wTotal = allForecasts.reduce((s,f)=>s+(confWeights[f.conf]||1.0),0);
+  const wPct = wTotal>0?Math.round(wHits/wTotal*100):0;
+
+  // Category breakdown
+  const cats = ['FX','OIL','IRAN','RATES','VN'];
+  const catStats = {};
+  cats.forEach(cat=>{
+    const fc = allForecasts.filter(f=>f.cat===cat);
+    const ch = fc.filter(f=>f.hit).length;
+    catStats[cat] = {h:ch, t:fc.length, pct:fc.length>0?Math.round(ch/fc.length*100):null};
+  });
+
+  // High-confidence accuracy separately
+  const hcFc = allForecasts.filter(f=>f.conf==='H');
+  const hcPct = hcFc.length>0?Math.round(hcFc.filter(f=>f.hit).length/hcFc.length*100):null;
+
+  return{total_forecasts:t,total_hits:h,accuracy_pct:t>0?Math.round(h/t*100):0,
+    weighted_pct:wPct, hc_pct:hcPct, cat_stats:catStats,
+    weeks_tracked:weeks.length,
+    next_review:'Thứ Hai tuần tới',
+    note:weeks.length<4?`Cần thêm ${4-weeks.length} tuần nữa`:`Dữ liệu ${weeks.length} tuần`,
+    caveat:'Một số dự báo có tính directional (chiều hướng đúng) không phải chính xác tuyệt đối'};
+}
+
+async function runAutoReview(isAuto=false){
+  const btn=document.getElementById('ar-run-btn');
+  const status=document.getElementById('ar-last-run');
+  const icon=document.getElementById('ar-btn-icon');
+  btn.disabled=true;icon.textContent='⏳';icon.classList.add('ar-dot');
+  const prefix=isAuto?'🤖 Auto · ':'👤 Manual · ';
+  document.getElementById('scorecard-weeks').innerHTML=`<div class="ar-loading"><span class="ar-dot">⚙️</span> ${prefix}Claude đang search số liệu thực tế và so sánh với dashboard...</div>`;
+  status.textContent=prefix+'Đang chạy...';
+  try{
+    const forecasts=extractForecasts();
+    const prompt=buildReviewPrompt(forecasts);
+    const result=await callClaudeReview(prompt);
+    const stored=saveReview(result);
+    renderScorecard(stored?stored.weeks:[result]);
+    const health=result.data_health||'';
+    const hIcon=health.includes('CRITICAL')?'🔴':health.includes('STALE')?'🟡':'🟢';
+    status.textContent=`✅ ${prefix}${new Date().toLocaleString('vi-VN')} · ${result.score}/${result.total} hit · Data: ${hIcon} ${health}`;
+    icon.textContent='✅';
+  }catch(err){
+    console.error('runAutoReview error:',err);
+    status.textContent=`❌ Lỗi: ${err.message.slice(0,80)}`;
+    icon.textContent='⚠️';
+    document.getElementById('scorecard-weeks').innerHTML=`<div class="ar-loading" style="color:var(--red)">❌ ${err.message}<br><span style="font-size:11px;color:var(--dim2)">Kiểm tra: API key đúng? Console (F12) để xem chi tiết</span></div>`;
+    renderScorecard(null);
+  }
+  icon.classList.remove('ar-dot');btn.disabled=false;
+  if(icon.textContent==='⏳')icon.textContent='🔄';
+}
+
+function renderScorecard(weeksFromStorage){
+  const sc=D.scorecard;
+  const weeks=weeksFromStorage&&weeksFromStorage.length>0?weeksFromStorage:sc.weeks;
+  const ov=weeksFromStorage?calcOverall(weeksFromStorage):sc.overall;
+  const pctColor=ov.accuracy_pct>=80?'var(--ok)':ov.accuracy_pct>=60?'var(--amber)':'var(--red)';
+  const wColor=ov.weighted_pct>=80?'var(--ok)':ov.weighted_pct>=60?'var(--amber)':'var(--red)';
+  const cats=['FX','OIL','IRAN','RATES','VN'];
+  const catColors={'FX':'var(--blue)','OIL':'var(--amber)','IRAN':'var(--red)','RATES':'var(--ok)','VN':'var(--blue)'};
+  const catBar=(pct)=>{if(pct==null)return'<span style="color:var(--dim2)">—</span>';
+    const col=pct>=80?'var(--ok)':pct>=60?'var(--amber)':'var(--red)';
+    return `<span style="font-weight:600;color:${col}">${pct}%</span>`;};
+  const catRows=(ov.cat_stats&&Object.keys(ov.cat_stats).length)?cats.map(cat=>{
+    const s=ov.cat_stats[cat]||{h:0,t:0,pct:null};
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px">
+      <span style="color:${catColors[cat]||'var(--dim2)'};font-weight:500;width:50px">${cat}</span>
+      <span style="color:var(--dim2)">${s.h}/${s.t}</span>
+      ${catBar(s.pct)}
+    </div>`;}).join(''):'';
+  document.getElementById('scorecard-overview').innerHTML=`
+    <div class="sc-overview">
+      <div class="sc-kpi"><div class="sc-kpi-val" style="color:${pctColor}">${ov.accuracy_pct}%</div><div class="sc-kpi-lbl">ĐỘ CHÍNH XÁC</div></div>
+      <div class="sc-kpi"><div class="sc-kpi-val" style="color:${wColor}">${ov.weighted_pct||'—'}%</div><div class="sc-kpi-lbl">WEIGHTED (H=1.5×)</div></div>
+      <div class="sc-kpi"><div class="sc-kpi-val" style="color:var(--ok)">${ov.total_hits}</div><div class="sc-kpi-lbl">ĐÚNG / ${ov.total_forecasts} TỔNG</div></div>
+      <div class="sc-kpi"><div class="sc-kpi-val" style="color:var(--blue)">${ov.weeks_tracked}</div><div class="sc-kpi-lbl">TUẦN REVIEW</div></div>
+      <div class="sc-kpi"><div class="sc-kpi-val" style="color:var(--amber);font-size:13px">${ov.hc_pct!=null?ov.hc_pct+'%':'—'}</div><div class="sc-kpi-lbl">HIGH-CONF ACCURACY</div></div>
+    </div>
+    ${catRows?`<div style="background:var(--card2);border-radius:4px;padding:10px 14px;margin-top:8px"><div style="font-size:11px;color:var(--dim2);letter-spacing:1px;margin-bottom:6px">ACCURACY THEO DANH MỤC</div>${catRows}</div>`:''}
+    <div class="sc-caveat">⚠ ${ov.caveat}<br>📝 ${ov.note}</div>`;
+  const weeksEl=document.getElementById('scorecard-weeks');
+  if(!weeks||!weeks.length){weeksEl.innerHTML='<div class="ar-loading">Chưa có review. Bấm "CHẠY REVIEW NGAY" để bắt đầu.</div>';return;}
+  weeksEl.innerHTML=[...weeks].filter(w=>w&&w.forecasts).map(w=>{
+    const hits=w.score!=null?w.score:(w.forecasts||[]).filter(f=>f&&f.hit).length;
+    const total=w.total||(w.forecasts||[]).length||1;
+    const pct=w.pct||Math.round(hits/total*100);
+    const barColor=pct>=80?'var(--ok)':pct>=60?'var(--amber)':'var(--red)';
+    const isAI=!!w.reviewed_at;
+    return `<div class="sc-week">
+      <div class="sc-week-hdr">
+        <div>
+          <div class="sc-week-title">${isAI?'<span class="ar-auto-badge">🤖 AI</span>&nbsp;':''}TUẦN ${w.week}</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--dim2);margin-top:2px">${hits}/${total} dự báo chính xác${isAI&&w.reviewed_at?' · Reviewed: '+new Date(w.reviewed_at).toLocaleString('vi-VN'):''}</div>
+        </div>
+        <div class="sc-week-score" style="color:${barColor};font-size:22px;font-weight:600">${pct}%</div>
+      </div>
+      <div class="sc-bar-wrap"><div class="sc-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+      <div class="sc-items">${(w.forecasts||[]).map(f=>f?`<div class="sc-item">
+        <div class="sc-dot ${f.hit===true?'sc-dot-hit':f.hit===false?'sc-dot-miss':'sc-dot-pend'}">${f.hit===true?'✓':f.hit===false?'✗':'?'}</div>
+        <div class="sc-item-body">
+          <div class="sc-item-label">${f.label}${f.conf?`<span style="margin-left:6px;font-size:10px;padding:1px 5px;border-radius:2px;font-weight:600;background:${f.conf==='H'?'rgba(34,197,94,.2)':f.conf==='M'?'rgba(234,179,8,.2)':'rgba(100,116,139,.2)'};color:${f.conf==='H'?'var(--ok)':f.conf==='M'?'var(--amber)':'var(--dim2)'}">${f.conf}</span>`:''}${f.cat?`<span style="margin-left:4px;font-size:10px;padding:1px 5px;border-radius:2px;background:rgba(59,130,246,.15);color:var(--blue)">${f.cat}</span>`:''}</div>
+          <div class="sc-item-vals"><span class="sc-pred">Dự báo: ${f.predicted}</span><span class="sc-actual" style="color:${f.hit===true?'var(--ok)':f.hit===false?'var(--red)':'var(--dim2)'}">Thực tế: ${f.actual||'⏳ chờ'}</span></div>
+          ${f.note?`<div class="sc-item-note">${f.note}</div>`:''}
+        </div>
+      </div>`:'').join('')}</div>
+      ${w.summary?`<div class="sc-summary"><strong style="color:var(--blue)">Tóm tắt:</strong> ${w.summary}</div>`:''}
+      ${w.miss_note?`<div class="sc-summary" style="background:rgba(245,158,11,.04);border-color:rgba(245,158,11,.2)"><strong style="color:var(--amber)">Miss:</strong> ${w.miss_note}</div>`:''}
+    </div>`;
+  }).join('');
+
+  // Render calibration panel
+  renderCalibration(weeks, ov);
+}
+
+function renderCalibration(weeks, ov){
+  const el=document.getElementById('scorecard-calibration');
+  if(!el)return;
+  const allFc=weeks.flatMap(w=>w.forecasts||[]).filter(f=>f.hit!=null);
+  if(allFc.length<3){el.innerHTML='';return;}
+  const kbFc=allFc.filter(f=>f.cat==='IRAN');
+  const kbPct=kbFc.length>0?Math.round(kbFc.filter(f=>f.hit).length/kbFc.length*100):null;
+  const empFc=allFc.filter(f=>f.id==='emp');
+  const brentFc=allFc.filter(f=>f.id==='brent');
+  const fxFc=allFc.filter(f=>f.cat==='FX');
+  const empPct=empFc.length>0?Math.round(empFc.filter(f=>f.hit).length/empFc.length*100):null;
+  const brentPct=brentFc.length>0?Math.round(brentFc.filter(f=>f.hit).length/brentFc.length*100):null;
+  const fxPct=fxFc.length>0?Math.round(fxFc.filter(f=>f.hit).length/fxFc.length*100):null;
+  const byConf=['H','M','L'].map(conf=>{
+    const fc=allFc.filter(f=>(f.conf||'M')===conf);
+    return{conf,h:fc.filter(f=>f.hit).length,t:fc.length,pct:fc.length>0?Math.round(fc.filter(f=>f.hit).length/fc.length*100):null};
+  });
+  const pctTxt=(p,w)=>p==null?'<span style="color:var(--dim2)">—</span>':`<span style="font-weight:600;color:${p>=80?'var(--ok)':p>=60?'var(--amber)':'var(--red)'}">${p}%</span><div style="display:inline-block;height:5px;width:${w||'40px'};background:var(--border);border-radius:2px;vertical-align:middle;margin-left:5px"><div style="height:100%;width:${p}%;background:${p>=80?'var(--ok)':p>=60?'var(--amber)':'var(--red)'};border-radius:2px"></div></div>`;
+  const wPct=ov.weighted_pct||0, aPct=ov.accuracy_pct||0;
+  el.innerHTML=`<div style="background:var(--card2);border-radius:4px;padding:10px 14px;border-left:2px solid var(--blue)">
+  <div style="font-size:11px;color:var(--dim2);letter-spacing:1px;margin-bottom:10px">📊 MODEL CALIBRATION — ${allFc.length} dự báo đã chấm điểm</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:12px">
+    <div>
+      <div style="color:var(--dim2);margin-bottom:6px;font-size:11px">ĐỘ TIN CẬY (CONF)</div>
+      ${byConf.map(b=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+        <span style="width:14px;font-weight:600;color:${b.conf==='H'?'var(--ok)':b.conf==='M'?'var(--amber)':'var(--dim2)'}">${b.conf}</span>
+        <span style="color:var(--dim2);font-size:11px;width:30px">${b.h}/${b.t}</span>
+        ${pctTxt(b.pct,'35px')}
+      </div>`).join('')}
+      <div style="margin-top:8px;font-size:11px;color:var(--dim);border-top:1px solid var(--border);padding-top:6px">
+        ${wPct>aPct+3?'✅ High-conf outperforms':'⚠ High-conf không outperform'}
+      </div>
+    </div>
+    <div>
+      <div style="color:var(--dim2);margin-bottom:6px;font-size:11px">SIGNAL QUALITY</div>
+      <div style="margin-bottom:5px;display:flex;align-items:center;justify-content:space-between"><span style="color:var(--dim2)">EMP spread</span>${pctTxt(empPct,'35px')}</div>
+      <div style="margin-bottom:5px;display:flex;align-items:center;justify-content:space-between"><span style="color:var(--dim2)">FX tổng</span>${pctTxt(fxPct,'35px')}</div>
+      <div style="margin-bottom:5px;display:flex;align-items:center;justify-content:space-between"><span style="color:var(--dim2)">Brent crude</span>${pctTxt(brentPct,'35px')}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between"><span style="color:var(--dim2)">KB Iran</span>${pctTxt(kbPct,'35px')}</div>
+    </div>
+    <div>
+      <div style="color:var(--dim2);margin-bottom:6px;font-size:11px">INSIGHT & ĐỀ XUẤT</div>
+      <div style="font-size:11px;color:var(--dim);line-height:1.8">
+        ${empPct!=null&&empPct>=70?'✅ EMP = leading indicator tốt nhất':'⚠ EMP: cần review method'}<br>
+        ${kbPct!=null&&kbPct<60?'⚠ KB/Iran: underperform → giảm conf':'✅ KB/Iran accuracy OK'}<br>
+        ${brentPct!=null&&brentPct<60?'⚠ Brent: oil market khó predict':'✅ Brent accuracy OK'}<br>
+        ${fxPct!=null&&fxPct>=75?'✅ FX predictions ổn định':'⚠ FX: cần mở rộng range'}
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+// FIX: checkAutoTrigger — dùng date string thay vì milliseconds+getDay()
+function checkAutoTrigger(){
+  const today=new Date();
+  const isMonday=today.getDay()===1;
+  const todayStr=today.toLocaleDateString('vi-VN');
+  const stored=loadReviews();
+  const lastRun=stored.lastRun?new Date(stored.lastRun):null;
+  const alreadyRunToday=stored.lastRunDate===todayStr; // FIX: so sánh date string
+  const statusEl=document.getElementById('ar-last-run');
+  if(stored.weeks&&stored.weeks.length>0){
+    renderScorecard(stored.weeks);
+    statusEl.textContent=`📁 Từ localStorage · Lần cuối: ${lastRun?lastRun.toLocaleString('vi-VN'):'?'}`;
+  }else{
+    renderScorecard(null);
+    statusEl.textContent='📋 Chưa có review · Bấm nút để AI chạy lần đầu';
+  }
+  if(isMonday&&!alreadyRunToday){
+    statusEl.textContent='🤖 Thứ Hai → Tự động chạy review sau 3 giây...';
+    setTimeout(()=>runAutoReview(true),3000);
+  }else if(isMonday&&alreadyRunToday){
+    statusEl.textContent+=' · (Đã chạy hôm nay)';
+  }else{
+    const d=(8-today.getDay())%7||7;
+    statusEl.textContent+=` · Auto-review sau ${d} ngày (Thứ Hai)`;
+  }
+}
+checkAutoTrigger();
+
+// ── TRUMP POLICY TRACKER — da bo 23/11/2026 ──
+// Ly do: ba trong sau field da chet (cnh_usd va gas_price_us deu 'N/A',
+// midterm_countdown dem nguoc toi 03/11 da qua). Panel hien N/A va mot
+// dong ho dem toi su kien trong qua khu thi te hon la khong co panel.
+// Nhom trump_tracker cung bi xoa khoi data.js. Khung phan tich chinh
+// sach My van con o nhom `trump` (panel-trump), do kb_hormuz goi.
+
+
+// ═══ LƯỚI AN TOÀN RENDER ═══
+// Field được một mô hình trong tools/models.json gọi tên nhưng không panel nào vẽ.
+// Trước đây những field này nằm im trong data.js, qua đủ bảy lớp kiểm tra mà
+// không ai nhìn thấy (gặp 13/11: bốn field khuất một tuần). Giờ chúng rơi xuống
+// đây. Thẻ này trống khi mọi field đã có chỗ đúng — trống là trạng thái mong muốn.
+// ═══ AUTO-GEN tu tools/models.json — KHONG SUA TAY ═══
+const FIELD_CHUA_RENDER = [];
+// ═══ /AUTO-GEN ═══
+(()=>{
+  const el=document.getElementById('panel-luoi-antoan');
+  if(!el)return;
+  const co=FIELD_CHUA_RENDER.map(p=>{
+    const[g,f]=p.split('.');const o=D?.[g]?.[f];
+    return o?{p,o}:null;
+  }).filter(Boolean);
+  if(!co.length){const c=el.closest&&el.closest('.card'); if(c)c.style.display='none'; return;}
+  el.innerHTML=co.map(({p,o})=>
+    drow(p,v(o),'y',u(o)+(n(o)?' · '+n(o):''))
+  ).join('');
+})();
+
+// ═══ DATA FRESHNESS AUDIT (v4.03) ═══
+// FREQ map: tần suất cập nhật kỳ vọng cho từng field
+
+// ═══ TIER MAP (2/9/2026) — phan tang field theo TAN SUAT BAT BUOC cap nhat ═══
+// Ly do: 176 field deu "binh dang" -> khong co uu tien -> field quan trong bi bo quen
+// Script check_all.py kiem theo TIER nay, khong theo tu khoa (bit vung mu)
+
+
+
+
+
+const TIER_MAP = {
+  CORE: {  // nguong 2 ngay — bien dong hang ngay, quyet dinh nhan dinh
+    days: 2,
+    fields: ['fx.spread_emp','fx.tg_tu_do_ban','fx.vcb_ban','gold.sjc_ban','gold.sjc_mua','gold.tg_usd']
+  },
+  WEEKLY: {  // nguong 8 ngay — chu ky tuan
+    days: 8,
+    fields: ['cpi.t3_forecast','dxy.value','fed.prob_hold','fx.nhnn_san','fx.nhnn_tc','fx.nhnn_tran','fx.tg_tu_do_mua','fx.vcb_mua',
+             'hormuz.kb_now','irp.du_bao_irp','irp.gap_tt1','irp.gap_vnd_usd','irp.thuc_te','oil.brent','oil.price_path_kba',
+             'oil.price_path_kbb','oil.price_path_kbc','oil.price_path_kbd','omo.bom_du_test','omo.fx_swap_182d','omo.gap_swap_mkt',
+             'omo.luu_hanh_moi','omo.mua_spot_25500','omo.trang_thai','ppp_war.fair_brent','ppp_war.war_premium','rates_tt1.big4_6_12t',
+             'rates_tt1.nm_1_3t','rates_tt1.nm_3_6t','rates_tt1.real_rate','rates_tt1.tn_12t_dinh','rates_tt1.tn_lon_6_12t','rates_tt1.tn_vua_6_12t',
+             'signals.khung_scorecard','signals.q2_du_bao_cpi','signals.q2_du_bao_ls','signals.q2_du_bao_ty_gia','signals.q4_q1_forecast',
+             'signals.trump_watch','signals.tuan_nay','transmission.chuoi','transmission.doanh_so','transmission.he_so','transmission.ty_trong',
+             'transmission.vs_omo','yield_curve.m1','yield_curve.m3','yield_curve.m6','yield_curve.on','yield_curve.w1']
+  },
+  MONTHLY: {  // nguong 35 ngay — cong bo hang thang
+    days: 35,
+    fields: ['cpi_trans.cpi_impact_t5','dtc.du_bao_q2','dtc.giai_ngan_2t','fed.dot_plot','fed.meeting_now','fed.next_cut','fed.rate_range',
+             'freight.cpi_impact','freight.houthi','freight.hp_rotterdam','freight.route','fx.forecast_ban','fx.forecast_mua',
+             'fx.tg_cucqlnh','fx.vcb_tienmat','m2.abs_2025','m2.fed_framework','m2.global_bond','m2.net_money_flow','m2.nfa_dtnh',
+             'm2.outside_money_flow','m2.room_tindung','m2.tga_tgkb','m2.yoy_2025','nsnn.chi_2t','nsnn.co_che','nsnn.dong_kbnn',
+             'nsnn.thu_2t','oil.brent_baseline','oil.hormuz_tau','oil.iea_release','oil.spread_futures','oil.wti','oil.xang_e5ron92',
+             'oil.xang_ron95','omo.co_cau_ky_han_omo','omo.co_che','omo.dao_han_t12','omo.lailo_ngoaihoi_9t','omo.luu_hanh_truoc',
+             'omo.trangthai_usd_q3','ppp_war.iea_offset','rates_tt1.cv9608','rates_tt1.cv9736','rates_tt1.lc_noidia','rates_tt1.ldr',
+             'rates_tt1.ldr_big4','rates_tt1.ldr_tu_nhan','rates_tt1.nhan_xet','rates_tt1.vpbank_0611','transmission.usd_shift',
+             'trump.fed_signal','trump.hormuz_plan','trump.iran_policy','trump.market_risk','trump.oil_action','trump.tariff_status',
+             'trump.vector','trump.watch_next','yield_curve.shape','yield_curve.tpcp_10y','yield_curve.w2']
+  },
+  QUARTERLY: {  // nguong 100 ngay — cong bo theo quy
+    days: 100,
+    fields: ['bop.bop_q1','bop.bop_vs_trade','bop.can_can_2t','bop.deferred_demand','bop.du_tru','bop.fdi_dang_ky','bop.fdi_giai_ngan',
+             'bop.flow_proxies','bop.fx_flow_vs_trade','bop.iip_banle','bop.moodys_ba1','bop.nk_2t','bop.tong_xnk_2t','bop.xk_2t',
+             'cpi_trans.brent_avg_t3','cpi_trans.chain','dtc.ke_hoach_2026','irp.reer_canhbao','m2.asset_driven','m2.bds_co_cau',
+             'm2.co_che','m2.lcr_nsfr','m2.multi_mismatch','m2.tt50_dunno','m2.wf_gtcg','oil.booxd_status','oil.ky_tiep','rates_tt1.time_to_impact']
+  }
+  // tham_so, lich_su, doi_chieu = KHONG kiem tuoi (xem tools/models.json)
+};
+
+const FREQ_MAP = {
+  daily: ['nhnn_tc','vcb_mua','vcb_ban','vcb_tienmat','nhnn_tran','tg_tu_do_mua','tg_tu_do_ban','spread_emp','brent','wti','tg_usd','dxy_index','sjc_mua','sjc_ban','net_signal','tuan_nay'],
+  weekly: ['carry_tpcp_cof','npl_rate_spread','tt2_on','omo_net','fed_signal','war_premium','trang_thai','nhan_xet','iran_policy','tau_ngay','freight_index','kba','kbb','kbc','kbd','a1','a2','a3','b1','b2','b3','forecast_mua','forecast_ban','du_bao_irp','irp_forward','risk_premium','gap_ccs'],
+  weekly_extra_placeholder: [], monthly: ['pledgeability_test','obligability_ratio','liquidity_paradox','leakage_3van','paradox_implication','t3_forecast','tin_dung','yoy_2025','abs_2025','cpi_yoy','core_cpi','dan_cu','tckt','cash_m2','xang_ron95','xang_e5ron92','booxd_status','ky_tiep','ca_4m','fdi_5m','kieu_hoi_2025','du_tru','nhap_sieu'],
+  event: ['fomc','dot_plot','ky_t3','tb33nh','uob_q2','goldman_q1','goldman_q2'],
+  static: ['co_che','multiplier','data_limit','tpcp','luat_thue','v34_changes','v35_changes','v311_changes','v312_changes','v313_changes','v314_changes','v315_changes','v316_changes','v317_changes','v318_changes','v320_changes','v321_changes']
+};
+const FREQ_THRESHOLD = { daily: 2, weekly: 9, monthly: 35, event: 9999, static: 9999 };
+function fieldFreq(name){
+  for(const [freq, list] of Object.entries(FREQ_MAP)){
+    if(list.includes(name)) return freq;
+  }
+  return 'weekly'; // default
+}
+function auditFreshness(){
+  const stale = { daily: [], weekly: [], monthly: [] };
+  let total = 0, fresh = 0;
+  function walk(obj, path){
+    for(const key in obj){
+      const val = obj[key];
+      if(val && typeof val === 'object'){
+        if('updated' in val && 'value' in val){
+          total++;
+          const freq = fieldFreq(key);
+          const days = daysSince(val.updated);
+          const thresh = FREQ_THRESHOLD[freq];
+          if(days > thresh && freq !== 'event' && freq !== 'static'){
+            if(stale[freq]) stale[freq].push({name: path+'.'+key, days, updated: val.updated});
+          } else { fresh++; }
+        } else { walk(val, path ? path+'.'+key : key); }
+      }
+    }
+  }
+  walk(D, '');
+  return { stale, total, fresh };
+}
+try {
+  const fr = auditFreshness();
+  const el = document.getElementById('panel-freshness');
+  if(el){
+    const staleCount = fr.stale.daily.length + fr.stale.weekly.length + fr.stale.monthly.length;
+    const pct = Math.round((fr.total - staleCount) / fr.total * 100);
+    const pctColor = pct >= 90 ? 'var(--ok)' : pct >= 70 ? 'var(--yellow)' : 'var(--red)';
+    let html = `<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <div style="font-size:26px;font-weight:700;color:${pctColor}">${pct}%</div>
+      <div style="font-size:12px;color:var(--dim)">dữ liệu tươi theo tần suất kỳ vọng<br>${fr.total - staleCount}/${fr.total} fields đạt chuẩn</div>
+    </div>`;
+    const renderGroup = (title, items, color) => {
+      if(!items.length) return '';
+      let h = `<div style="margin-top:8px;font-size:11px;font-weight:600;color:${color}">${title} (${items.length})</div>`;
+      items.sort((a,b)=>b.days-a.days);
+      for(const it of items.slice(0,10)){
+        h += `<div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0;border-bottom:1px dotted rgba(255,255,255,.06)">
+          <span class="mono" style="color:var(--dim)">${it.name}</span>
+          <span style="color:${color}">${it.days}d (${it.updated})</span></div>`;
+      }
+      if(items.length > 10) h += `<div style="font-size:10px;color:var(--dim);padding:2px 0">... +${items.length-10} fields khác</div>`;
+      return h;
+    };
+    html += renderGroup('🔴 DAILY quá hạn (cập nhật mỗi ngày)', fr.stale.daily, 'var(--red)');
+    html += renderGroup('🟡 WEEKLY quá hạn (>9 ngày)', fr.stale.weekly, 'var(--yellow)');
+    html += renderGroup('🔵 MONTHLY quá hạn (>35 ngày)', fr.stale.monthly, 'var(--blue)');
+    if(!staleCount) html += '<div style="color:var(--ok);font-size:12px;margin-top:8px">✅ Tất cả fields đạt chuẩn tần suất</div>';
+    html += `<div style="margin-top:10px;font-size:10px;color:var(--dim)">Đây là checklist sống: khi "cập nhật dashboard", các field trong danh sách này PHẢI được xử lý (cập nhật số mới hoặc xác nhận không đổi với updated mới)</div>`;
+    el.innerHTML = html;
+  }
+} catch(e) { console.error('Freshness audit error:', e); }
+</script>
+</body>
+</html>

@@ -37,7 +37,7 @@ LOP_CHAN = {'truoc-commit': ('[1]', '[2]', '[3]', '[4]'),
             'sau-commit': ('[5]', '[6]')}.get(_pha)
 
 ROOT = _args[0] if _args else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IDX = os.path.join(ROOT, 'index.html')
+IDX = os.path.join(ROOT, 'chuyen-sau.html')   # trang chuyen sau; index.html la trang de doc
 DAT = os.path.join(ROOT, 'data.js')
 for f in (IDX, DAT):
     if not os.path.isfile(f):

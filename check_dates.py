@@ -8,7 +8,7 @@ import re, sys
 from collections import Counter
 from datetime import datetime, timedelta
 
-filepath = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
+filepath = sys.argv[1] if len(sys.argv) > 1 else 'chuyen-sau.html'
 with open(filepath, 'r', encoding='utf-8') as f:
     c = f.read()
 
