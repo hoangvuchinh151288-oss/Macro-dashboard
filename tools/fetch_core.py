@@ -51,7 +51,7 @@ def vn(x, dec=2):
 _vcb_cache = {}
 
 def src_vcb():
-    """XML ty gia cong khai cua Vietcombank. Tra ve (mua_chuyen_khoan, ban).
+    """XML ty gia cong khai cua Vietcombank. Tra ve (mua_chuyen_khoan, ban, ngay, mua_tien_mat).
     Dinh dang so trong XML la kieu My: '25,610.00' — phay la phan cach nghin."""
     if 'v' in _vcb_cache:
         return _vcb_cache['v']
@@ -62,6 +62,9 @@ def src_vcb():
     tag = m.group(0)
     tr = re.search(r'Transfer="([\d.,]+)"', tag)
     sl = re.search(r'Sell="([\d.,]+)"', tag)
+    # Buy = gia MUA TIEN MAT (11/12/2026 them cho fx.vcb_tienmat). Thieu thi
+    # chi field tien mat bo qua, khong lam hong mua/ban chuyen khoan.
+    bu = re.search(r'\bBuy="([\d.,]+)"', tag)
     if not (tr and sl):
         raise ValueError('thieu thuoc tinh Transfer/Sell: ' + tag[:140])
     f = lambda s: float(s.replace(',', ''))          # CHI xoa phay, giu dau cham thap phan
@@ -92,9 +95,20 @@ def src_vcb():
         if ng is None:
             report.setdefault('ghi_chu', []).append(
                 'VCB <DateTime> khong khop dinh dang nao: %r' % raw[:40])
-    out = (out[0], out[1], ng)
+    cash = f(bu.group(1)) if bu else None
+    if cash is not None and not (1000 < cash < 100000):
+        cash = None
+    out = (out[0], out[1], ng, cash)
     _vcb_cache['v'] = out
     return out
+
+
+
+def vcb_cash():
+    v = src_vcb()
+    if v[3] is None:
+        raise ValueError('XML VCB khong co thuoc tinh Buy (mua tien mat) hop ly')
+    return (v[3], v[2]) if v[2] else v[3]
 
 
 def yahoo(sym):
@@ -263,6 +277,9 @@ SOURCES = {
     # tier di vao chuoi source cua field — PRIMARY = co quan cong bo truc tiep.
     'fx.vcb_mua':  ([('VCB XML', 'MARKET', lambda: (src_vcb()[0], src_vcb()[2]) if src_vcb()[2] else src_vcb()[0])],              20000, 32000, 0),
     'fx.vcb_ban':  ([('VCB XML', 'MARKET', lambda: (src_vcb()[1], src_vcb()[2]) if src_vcb()[2] else src_vcb()[1])],              20000, 32000, 0),
+    # Mua tien mat (thuoc tinh Buy, cung dong USD cua XML). Them 11/12/2026:
+    # truoc day go tay, nguong 35 ngay nen hay cu.
+    'fx.vcb_tienmat': ([('VCB XML', 'MARKET', lambda: vcb_cash())],                                                                20000, 32000, 0),
 
     # Brent/WTI: MOT cong cu duy nhat — gia GIAO NGAY cua EIA (RBRTE/RWTC).
     # FRED truoc day phat hanh lai chuoi cua EIA, nay FRED timeout tu runner

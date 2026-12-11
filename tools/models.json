@@ -663,6 +663,25 @@
       "cham_diem": "so huong premium voi huong EMP trong 10 phien",
       "ghi_chu": "CAN BO SUNG: chua co field luu ket qua premium, hien phai tinh tay",
       "chuan_so_sanh": "giu_nguyen"
+    },
+    "bien_do_nhnn": {
+      "ten": "Bien do ty gia NHNN - ty gia trung tam va tran +5%",
+      "nhom": "dung_thuong",
+      "cong_thuc": "fx.nhnn_tran = fx.nhnn_tc x 1,05 (bien do +-5%); tools/fetch_core.py tinh tu dong moi lan chay, lay ngay cua TC",
+      "input": [
+        "fx.nhnn_tc"
+      ],
+      "input_phu": [],
+      "output": [
+        "fx.nhnn_tran"
+      ],
+      "doi_chieu": [],
+      "chieu_dau": "TC tang = NHNN dieu chinh huong VND yeu di; tran dich cung chieu",
+      "nguong": "khong co nguong rieng; la moc cho cac mo hinh khac (emp, irp_covered)",
+      "tan_suat": "CORE",
+      "cham_diem": "khong cham: phep tinh co hoc, khong dua ra du bao",
+      "chuan_so_sanh": "giu_nguyen",
+      "ghi_chu": "[11/12/2026] Tach thanh mo hinh rieng theo _quy_tac_tan_suat de dat fx.nhnn_tc o CORE (nguong 2 ngay). Truoc day TC chi nam trong doi_chieu cua emp va input_phu cua irp_covered nen bi ap nguong 35 ngay, trong khi NHNN cong bo moi ngay lam viec. TC van nhap tay (sbv.gov.vn); sang thu Hai so thu Sau da 3 ngay nen se bao do cho den khi nhap."
     }
   },
   "da_bo": {

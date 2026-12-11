@@ -8,6 +8,8 @@ Vàng miếng trong nước cũng không lấy được từ runner: SJC `PriceS
 
 **Bốn field CORE còn lại phải nhập tay**: `fx.tg_tu_do_ban` và `fx.spread_emp` (giá chợ đen, không có nguồn gốc công khai nào) · `gold.sjc_mua` và `gold.sjc_ban` (SJC và BTMC đều không gọi được từ runner).
 
+**Cập nhật 11/12/2026:** `fx.vcb_tienmat` (mua tiền mặt) tự lấy từ cùng dòng USD của VCB XML (thuộc tính `Buy`); thiếu `Buy` thì chỉ field này bỏ qua. `fx.nhnn_tc` lên CORE (ngưỡng 2 ngày) qua mô hình `bien_do_nhnn` trong `models.json`, kéo theo `fx.nhnn_tran`; TC vẫn nhập tay vì runner chưa gọi được sbv.gov.vn, nên sáng thứ Hai số thứ Sáu sẽ báo đỏ đến khi nhập.
+
 **Chuỗi nguồn đang dùng:**
 
 | Field | Nguồn 1 | Dự phòng |
@@ -16,6 +18,7 @@ Vàng miếng trong nước cũng không lấy được từ runner: SJC `PriceS
 | `oil.wti` | EIA RWTC giao ngay `[PRIMARY]` | datasets/oil-prices → CNBC @CL.1 |
 | `gold.tg_usd` | api.gold-api.com XAU giao ngay | CNBC @GC.1 |
 | `dxy.value` | CNBC `.DXY` (chỉ số ICE) | ECB → công thức DXY `[DERIVED]` |
+| `fx.vcb_tienmat` | VCB XML, thuộc tính `Buy` | không có |
 
 Ba điều phải nhớ khi sửa chuỗi này:
 
