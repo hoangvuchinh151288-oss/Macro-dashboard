@@ -773,6 +773,7 @@ document.getElementById('panel-omo').innerHTML=`
   </div>
   <div style="margin-top:12px;padding:8px 12px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);border-radius:3px">
     <div style="font-size:11px;letter-spacing:1px;color:var(--yellow);margin-bottom:8px">🎯 MONITOR TT1 GIẢM — Q3/Q4 2026 · Cập nhật 6/8</div>
+    <div class="co co-r" style="margin-bottom:10px;font-size:11px"><strong>⚠ Bảng dưới chấm lần cuối 27/7, chưa chấm lại.</strong> Bản chấm lại đề xuất 11/12 (ĐÁNH GIÁ — chờ duyệt): A1 chưa đạt (CPI T11 3,14% nhưng T10 5,09%, mới 1 tháng ≤4,0%, Cục Thống kê 03/12) · A2 chưa đạt (Fed tăng 25bp ngày 09/12; DXY 105,36 ngày 10/12; EMP 0đ ngày 11/12, trong ±200đ nhưng chưa đủ 2 tuần) · A3 chưa đạt (O/N 7,16% ngày 30/11, 4,00% ngày 07/12) · B1 chưa đạt (LS OMO giữ 4,5%) · B2 đạt (giải ngân ĐTC ~84% KH đến 30/11, Bộ Tài chính).</div>
 
     <!-- HEADER: Framework thay đổi -->
     <div style="margin-bottom:10px;padding:7px 12px;background:rgba(59,130,246,.07);border-left:3px solid var(--blue);border-radius:0 3px 3px 0;font-size:11px;color:var(--dim2)">
@@ -996,8 +997,8 @@ document.getElementById('panel-tt1').innerHTML=`
   <div style="margin-top:8px;padding:9px 12px;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);border-left:3px solid var(--red);border-radius:3px;font-size:13px;line-height:1.85">
     <strong style="color:var(--red)">📊 LDR PHÂN TẦNG — Nơi rủi ro thanh khoản tích tụ</strong><br>
     <span style="color:var(--dim2)">
-    <strong style="color:var(--ok)">Big4 (VCB/BIDV/VietinBank/Agribank):</strong> ${v(D.rates_tt1.ldr_big4)} · Còn trong ngưỡng kiểm soát<br>
-    <strong style="color:var(--red)">Tư nhân lớn (MB/VPBank/TCB...):</strong> ${v(D.rates_tt1.ldr_tu_nhan)} · 🔴 Vượt trần — đây là nơi "gãy" đầu tiên<br>
+    <strong style="color:var(--ok)">Big4 (VCB/BIDV/VietinBank/Agribank):</strong> ${v(D.rates_tt1.ldr_big4)}<br>
+    <strong style="color:var(--red)">Tư nhân lớn (MB/VPBank/TCB...):</strong> ${v(D.rates_tt1.ldr_tu_nhan)}<br>
     <em>→ Tư nhân cạn tiền → tăng LS mạnh hơn → kéo Big4 tăng theo → vòng xoáy leo thang</em>
     </span>
   </div>
@@ -1293,15 +1294,14 @@ document.getElementById('panel-endogenous').innerHTML=`
 `;
 
 document.getElementById('panel-nsnn').innerHTML=`
-  ${drow('Thu NSNN Q1',v(D.nsnn.thu_2t)+' nghìn tỷ','g',u(D.nsnn.thu_2t))}
-  ${drow('Chi NSNN Q1',v(D.nsnn.chi_2t)+' nghìn tỷ','r',u(D.nsnn.chi_2t))}
-  ${drow('Thặng dư KBNN',v(D.nsnn.dong_kbnn)+' nghìn tỷ','y',u(D.nsnn.dong_kbnn))}
+  ${drow('Thu NSNN lũy kế',v(D.nsnn.thu_2t)+' nghìn tỷ','g',u(D.nsnn.thu_2t))}
+  ${drow('Chi NSNN lũy kế',v(D.nsnn.chi_2t)+' nghìn tỷ','r',u(D.nsnn.chi_2t))}
+  ${drow('Chênh thu–chi NSNN',v(D.nsnn.dong_kbnn)+' nghìn tỷ','y',u(D.nsnn.dong_kbnn))}
   <div class="co co-r" style="margin-top:8px"><strong>Cơ chế → LS LNH:</strong> ${v(D.nsnn.co_che)}</div>`;
 document.getElementById('panel-dtc').innerHTML=`
   ${drow('KH 2026',v(D.dtc.ke_hoach_2026)+' nghìn tỷ','b',n(D.dtc.ke_hoach_2026))}
-  ${drow('Giải ngân 2T/2026',fmt(v(D.dtc.giai_ngan_2t))+' tỷ','r',u(D.dtc.giai_ngan_2t)+' · 5,5% KH')}
-  ${drow('Dự báo Q2','250–300 nghìn tỷ','g','Mùa XD + Chỉ thị 12/CT-TTg')}
-  <div class="co co-g" style="margin-top:8px"><strong>Catalyst Q2:</strong> ${n(D.dtc.du_bao_q2)}</div>`;
+  ${drow('Giải ngân ĐTC lũy kế',fmt(v(D.dtc.giai_ngan_2t))+' tỷ','r',u(D.dtc.giai_ngan_2t))}
+  <div class="co co-g" style="margin-top:8px"><strong>Chấm dự báo:</strong> ${v(D.dtc.du_bao_q2)}</div>`;
 
 // VII. LỊCH THUẾ
 // LICH THUE — tinh truc tiep, khong luu field.
