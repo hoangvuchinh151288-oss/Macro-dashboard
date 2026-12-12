@@ -1049,22 +1049,25 @@ document.getElementById('panel-cpi').innerHTML=`
 
 // V. BOP & CƯỚC
 const canCan=v(D.bop.can_can_2t);const canCls=canCan<0?'r':'g';
+// Nhan ky lay tu chinh note/value cua field (vd '11T/2026', 'Q2/2026') de nhan khong lech so khi cap nhat.
+const kyBop=(o,re=/\d{1,2}T\/\d{4}/)=>((String(o&&o.value||'')+' '+String(o&&o.note||'')).match(re)||['?'])[0];
+const kyX=kyBop(D.bop.xk_2t);
 document.getElementById('panel-bop').innerHTML=`
   <div class="g4" style="gap:6px;margin-bottom:10px">
-    ${mbox('XK 7T/2026',fmt(v(D.bop.xk_2t),1)+' tỷ USD',n(D.bop.xk_2t),'g')}
-    ${mbox('NK 7T/2026',fmt(v(D.bop.nk_2t),1)+' tỷ USD',n(D.bop.nk_2t),'r')}
-    ${mbox('Cán cân TM 7T','NHẬP SIÊU '+fmt(Math.abs(canCan),2)+' tỷ',u(D.bop.can_can_2t),canCls)}
-    ${mbox('Tổng XNK 7T',fmt(v(D.bop.tong_xnk_2t),1)+' tỷ USD',n(D.bop.tong_xnk_2t),'y')}
+    ${mbox('XK '+kyX,fmt(v(D.bop.xk_2t),1)+' tỷ USD',n(D.bop.xk_2t),'g')}
+    ${mbox('NK '+kyBop(D.bop.nk_2t),fmt(v(D.bop.nk_2t),1)+' tỷ USD',n(D.bop.nk_2t),'r')}
+    ${mbox('Cán cân TM '+kyBop(D.bop.can_can_2t),(canCan<0?'NHẬP SIÊU ':'XUẤT SIÊU ')+fmt(Math.abs(canCan),2)+' tỷ',u(D.bop.can_can_2t),canCls)}
+    ${mbox('Tổng XNK '+kyBop(D.bop.tong_xnk_2t),fmt(v(D.bop.tong_xnk_2t),1)+' tỷ USD',n(D.bop.tong_xnk_2t),'y')}
   </div>
   <div class="co co-r" style="margin-bottom:8px;font-size:11px"><strong>⭐ BOP vs CÁN CÂN THƯƠNG MẠI — dùng cái nào để dự báo tỷ giá:</strong> ${v(D.bop.bop_vs_trade)}</div>
   <div style="color:var(--dim2);font-size:10px;margin-bottom:10px;line-height:1.65">${n(D.bop.bop_vs_trade)}</div>
-  <div class="co co-y" style="margin-bottom:8px;font-size:11px"><strong>🏭 IIP & Bán lẻ (8T/2026):</strong> ${v(D.bop.iip_banle)}</div>
+  <div class="co co-y" style="margin-bottom:8px;font-size:11px"><strong>🏭 IIP & Bán lẻ (${kyBop(D.bop.iip_banle)}):</strong> ${v(D.bop.iip_banle)}</div>
   <div style="color:var(--dim2);font-size:10px;margin-bottom:10px;line-height:1.6">${n(D.bop.iip_banle)}</div>
-  <div class="co co-b" style="margin-bottom:8px;font-size:11px"><strong>🏛️ BOP Q1/2026 (nguồn gốc NHNN):</strong> ${v(D.bop.bop_q1)}</div>
+  <div class="co co-b" style="margin-bottom:8px;font-size:11px"><strong>🏛️ BOP ${kyBop(D.bop.bop_q1,/Q\d\/\d{4}/)}:</strong> ${v(D.bop.bop_q1)}</div>
   <div style="color:var(--dim2);font-size:10px;margin-bottom:8px;line-height:1.6">${n(D.bop.bop_q1)}</div>
   <div class="g4" style="gap:6px">
-    ${mbox('FDI giải ngân 7T',fmt(v(D.bop.fdi_giai_ngan),2)+' tỷ',n(D.bop.fdi_giai_ngan),'g')}
-    ${mbox('FDI đăng ký Q1',fmt(v(D.bop.fdi_dang_ky),2)+' tỷ',n(D.bop.fdi_dang_ky),'y')}
+    ${mbox('FDI thực hiện '+kyBop(D.bop.fdi_giai_ngan),fmt(v(D.bop.fdi_giai_ngan),2)+' tỷ',n(D.bop.fdi_giai_ngan),'g')}
+    ${mbox('FDI đăng ký '+kyBop(D.bop.fdi_dang_ky),fmt(v(D.bop.fdi_dang_ky),2)+' tỷ',n(D.bop.fdi_dang_ky),'y')}
     ${mbox('Kiều hối 2025',v(D.bop.kieu_hoi_2025)+' tỷ USD',n(D.bop.kieu_hoi_2025),'')}
     ${mbox('DTNH',fmt(v(D.bop.du_tru))+' tỷ USD',n(D.bop.du_tru),'g')}
     ${drow('⭐ Moody\'s xếp hạng',v(D.bop.moodys_ba1),'g',u(D.bop.moodys_ba1)+' · '+n(D.bop.moodys_ba1))}
@@ -1434,10 +1437,10 @@ document.getElementById('panel-signals').innerHTML=`
     ${mbox('Tuần theo dõi',v(D.signals.tuan_nay),n(D.signals.tuan_nay),'y')}
     ${mbox('Signal B — điều kiện thắt (tự tính)',v(D.signals.signal_b),u(D.signals.signal_b)+' · '+n(D.signals.signal_b),'r')}
     ${mbox('⚡ Trump Watch',v(D.signals.trump_watch),n(D.signals.trump_watch),'r')}
-    ${mbox('Dự báo TG Q2',v(D.signals.q2_du_bao_ty_gia),n(D.signals.q2_du_bao_ty_gia),'y')}
-    ${mbox('Dự báo LS Q2',v(D.signals.q2_du_bao_ls),n(D.signals.q2_du_bao_ls),'y')}
+    ${mbox('Dự báo tỷ giá (cập nhật '+u(D.signals.q2_du_bao_ty_gia)+')',v(D.signals.q2_du_bao_ty_gia),n(D.signals.q2_du_bao_ty_gia),'y')}
+    ${mbox('Dự báo lãi suất (cập nhật '+u(D.signals.q2_du_bao_ls)+')',v(D.signals.q2_du_bao_ls),n(D.signals.q2_du_bao_ls),'y')}
   </div>
-  <div class="co co-y"><strong>Dự báo CPI Q2:</strong> ${v(D.signals.q2_du_bao_cpi)}</div>
+  <div class="co co-y"><strong>Dự báo CPI (bản đặt 17/5, đối chiếu thực tế 25/8):</strong> ${v(D.signals.q2_du_bao_cpi)}</div>
   <div class="co co-b" style="margin-top:8px"><strong>📊 ĐỘ CHÍNH XÁC (tính từ bảng chấm điểm):</strong> ${(()=>{const o=calcOverall(D.scorecard.weeks);return `${o.total_hits}/${o.total_forecasts} = ${o.accuracy_pct}% · ${o.pending} dự báo chưa chấm`;})()}</div>
   <div style="color:var(--dim2);font-size:10px;margin-top:6px;line-height:1.65">Phân tích theo khung lý thuyết, viết tay ngày ${u(D.signals.khung_scorecard)}: ${v(D.signals.khung_scorecard)} · ${n(D.signals.khung_scorecard)}</div>
   <div class="co co-r" style="margin-top:8px"><strong>⭐ DỰ BÁO Q4/2026 – Q1/2027 (đặt 31/8):</strong> ${v(D.signals.q4_q1_forecast)}</div>
