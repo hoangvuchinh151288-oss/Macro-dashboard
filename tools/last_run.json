@@ -1,28 +1,28 @@
 {
-  "run_at_ict": "2026-12-13 21:30:04",
+  "run_at_ict": "2026-12-14 22:47:31",
   "ok": {
     "fx.vcb_mua": {
       "old": 25870.0,
-      "new": 25870.0,
+      "new": 25800.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "13/12/2026",
+      "ngay_quan_sat": "14/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_ban": {
       "old": 26250.0,
-      "new": 26250.0,
+      "new": 26180.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "13/12/2026",
+      "ngay_quan_sat": "14/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_tienmat": {
       "old": 25840.0,
-      "new": 25840.0,
+      "new": 25770.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "13/12/2026",
+      "ngay_quan_sat": "14/12/2026",
       "ngay_tu": "nguon"
     },
     "oil.brent": {
@@ -43,18 +43,18 @@
     },
     "gold.tg_usd": {
       "old": 3731.42,
-      "new": 3731.419922,
+      "new": 3674.719971,
       "src": "api.gold-api.com XAU giao ngay",
       "tier": "MARKET",
-      "ngay_quan_sat": "13/12/2026",
+      "ngay_quan_sat": "14/12/2026",
       "ngay_tu": "nguon"
     },
     "dxy.value": {
       "old": 105.49,
-      "new": 105.493,
+      "new": 105.898,
       "src": "CNBC .DXY (ICE)",
       "tier": "MARKET",
-      "ngay_quan_sat": "11/12/2026",
+      "ngay_quan_sat": "14/12/2026",
       "ngay_tu": "nguon"
     }
   },
@@ -94,14 +94,14 @@
   "derived": {
     "fx.ap_luc_tong_hop": {
       "old": 40.0,
-      "new": 40
+      "new": 46
     },
     "gold.premium_sjc": "BO QUA: SJC, vang the gioi, VCB khong cung ngay (lech > 1 ngay)",
-    "signals.signal_b": "Signal B 13/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 4,65 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
+    "signals.signal_b": "Signal B 14/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 4,65 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
   },
   "meta_date": {
-    "cu": "12/12/2026",
-    "moi": "13/12/2026"
+    "cu": "13/12/2026",
+    "moi": "14/12/2026"
   },
   "summary": "7 ghi / 0 bo qua"
 }
