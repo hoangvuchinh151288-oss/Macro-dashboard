@@ -235,6 +235,10 @@ ghi_luc: [
  {"id":"cpi_t11_REV","ngay_ghi":"2026-11-06","luc":"2026-11-06T08:45+07:00","commit":"8354e26","tep":"data.js","cach":"commit dau tien cua data.js co id \"cpi_t11_REV\" trong scorecard"},
  {"id":"fed_0912","ngay_ghi":"2026-11-05","luc":"2026-11-05T13:55+07:00","commit":"fbca578","tep":"data.js","cach":"commit dau tien cua data.js co id \"fed_0912\" trong scorecard"},
  {"id":"fed_0912_REV","ngay_ghi":"2026-11-06","luc":"2026-11-06T08:45+07:00","commit":"8354e26","tep":"data.js","cach":"commit dau tien cua data.js co id \"fed_0912_REV\" trong scorecard"},
- {"id":"kb_hormuz_q4_2209","ngay_ghi":"2026-09-24","luc":"2026-09-24T08:12+07:00","commit":"f653ea2","tep":"data.js","cach":"commit dau tien cua data.js co ghi chu \"HA TU 45% XUONG 30%\" (xac suat KB 22/09)"}
+ {"id":"kb_hormuz_q4_2209","ngay_ghi":"2026-09-24","luc":"2026-09-24T08:12+07:00","commit":"f653ea2","tep":"data.js","cach":"commit dau tien cua data.js co ghi chu \"HA TU 45% XUONG 30%\" (xac suat KB 22/09)"},
+ {"id":"vcb_ban_2112","ngay_ghi":"2026-12-15","luc":"2026-12-15T06:20:40+00:00","commit":"0b3b83e","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"},
+ {"id":"tc_nhnn_2112","ngay_ghi":"2026-12-15","luc":"2026-12-15T06:20:40+00:00","commit":"0b3b83e","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"},
+ {"id":"emp_2112","ngay_ghi":"2026-12-15","luc":"2026-12-15T06:20:40+00:00","commit":"0b3b83e","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"},
+ {"id":"brent_2112","ngay_ghi":"2026-12-15","luc":"2026-12-15T06:20:40+00:00","commit":"0b3b83e","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"}
 ]
 };
