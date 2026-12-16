@@ -1,44 +1,44 @@
 {
-  "run_at_ict": "2026-12-16 03:24:10",
+  "run_at_ict": "2026-12-16 19:30:45",
   "ok": {
     "fx.vcb_mua": {
-      "old": 25800.0,
-      "new": 25860.0,
+      "old": 25860.0,
+      "new": 25880.0,
       "src": "VCB XML",
       "tier": "MARKET",
       "ngay_quan_sat": "16/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_ban": {
-      "old": 26180.0,
-      "new": 26240.0,
+      "old": 26240.0,
+      "new": 26260.0,
       "src": "VCB XML",
       "tier": "MARKET",
       "ngay_quan_sat": "16/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_tienmat": {
-      "old": 25770.0,
-      "new": 25830.0,
+      "old": 25830.0,
+      "new": 25850.0,
       "src": "VCB XML",
       "tier": "MARKET",
       "ngay_quan_sat": "16/12/2026",
       "ngay_tu": "nguon"
     },
     "gold.tg_usd": {
-      "old": 3674.72,
-      "new": 3712.76001,
+      "old": 3712.76,
+      "new": 3657.620117,
       "src": "api.gold-api.com XAU giao ngay",
       "tier": "MARKET",
-      "ngay_quan_sat": "15/12/2026",
+      "ngay_quan_sat": "16/12/2026",
       "ngay_tu": "nguon"
     },
     "dxy.value": {
-      "old": 105.9,
-      "new": 105.727,
+      "old": 105.73,
+      "new": 106.375,
       "src": "CNBC .DXY (ICE)",
       "tier": "MARKET",
-      "ngay_quan_sat": "15/12/2026",
+      "ngay_quan_sat": "16/12/2026",
       "ngay_tu": "nguon"
     }
   },
@@ -80,17 +80,16 @@
   },
   "derived": {
     "fx.ap_luc_tong_hop": {
-      "old": 46.0,
-      "new": 40
+      "old": 40.0,
+      "new": 38
     },
     "gold.premium_sjc": {
-      "old": 19.0,
-      "new": 17.5
-    },
-    "signals.signal_b": "Signal B 16/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 4,61 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
+      "old": 17.5,
+      "new": 19.2
+    }
   },
   "meta_date": {
-    "cu": "14/12/2026",
+    "cu": "16/12/2026",
     "moi": "16/12/2026"
   },
   "summary": "5 ghi / 2 bo qua"
