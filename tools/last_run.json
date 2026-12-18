@@ -1,32 +1,32 @@
 {
-  "run_at_ict": "2026-12-17 14:22:17",
+  "run_at_ict": "2026-12-18 13:43:00",
   "ok": {
     "fx.vcb_mua": {
-      "old": 25880.0,
-      "new": 25940.0,
+      "old": 25940.0,
+      "new": 25850.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "17/12/2026",
+      "ngay_quan_sat": "18/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_ban": {
-      "old": 26260.0,
-      "new": 26320.0,
+      "old": 26320.0,
+      "new": 26230.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "17/12/2026",
+      "ngay_quan_sat": "18/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_tienmat": {
-      "old": 25850.0,
-      "new": 25910.0,
+      "old": 25910.0,
+      "new": 25820.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "17/12/2026",
+      "ngay_quan_sat": "18/12/2026",
       "ngay_tu": "nguon"
     },
     "oil.wti": {
-      "old": 84.21,
+      "old": 77.73,
       "new": 77.73,
       "src": "EIA RWTC giao ngay",
       "tier": "PRIMARY",
@@ -34,19 +34,19 @@
       "ngay_tu": "nguon"
     },
     "gold.tg_usd": {
-      "old": 3657.62,
-      "new": 3682.639893,
+      "old": 3682.64,
+      "new": 3672.669922,
       "src": "api.gold-api.com XAU giao ngay",
       "tier": "MARKET",
-      "ngay_quan_sat": "17/12/2026",
+      "ngay_quan_sat": "18/12/2026",
       "ngay_tu": "nguon"
     },
     "dxy.value": {
-      "old": 106.38,
-      "new": 106.474,
+      "old": 106.47,
+      "new": 105.895,
       "src": "CNBC .DXY (ICE)",
       "tier": "MARKET",
-      "ngay_quan_sat": "17/12/2026",
+      "ngay_quan_sat": "18/12/2026",
       "ngay_tu": "nguon"
     }
   },
@@ -86,15 +86,15 @@
   },
   "derived": {
     "fx.ap_luc_tong_hop": {
-      "old": 38.0,
-      "new": 33
+      "old": 33.0,
+      "new": 41
     },
     "gold.premium_sjc": "BO QUA: SJC, vang the gioi, VCB khong cung ngay (lech > 1 ngay)",
-    "signals.signal_b": "Signal B 17/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 4,26 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
+    "signals.signal_b": "Signal B 18/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 4,26 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
   },
   "meta_date": {
-    "cu": "16/12/2026",
-    "moi": "17/12/2026"
+    "cu": "17/12/2026",
+    "moi": "18/12/2026"
   },
   "summary": "6 ghi / 1 bo qua"
 }
