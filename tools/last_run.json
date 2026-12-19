@@ -1,49 +1,49 @@
 {
-  "run_at_ict": "2026-12-18 13:43:00",
+  "run_at_ict": "2026-12-19 13:24:20",
   "ok": {
     "fx.vcb_mua": {
-      "old": 25940.0,
-      "new": 25850.0,
+      "old": 25850.0,
+      "new": 25870.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "18/12/2026",
+      "ngay_quan_sat": "19/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_ban": {
-      "old": 26320.0,
-      "new": 26230.0,
+      "old": 26230.0,
+      "new": 26250.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "18/12/2026",
+      "ngay_quan_sat": "19/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_tienmat": {
-      "old": 25910.0,
-      "new": 25820.0,
+      "old": 25820.0,
+      "new": 25840.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "18/12/2026",
+      "ngay_quan_sat": "19/12/2026",
       "ngay_tu": "nguon"
     },
     "oil.wti": {
       "old": 77.73,
       "new": 77.73,
-      "src": "EIA RWTC giao ngay",
-      "tier": "PRIMARY",
+      "src": "datasets/oil-prices",
+      "tier": "DERIVED",
       "ngay_quan_sat": "15/12/2026",
       "ngay_tu": "nguon"
     },
     "gold.tg_usd": {
-      "old": 3682.64,
-      "new": 3672.669922,
+      "old": 3672.67,
+      "new": 3657.75,
       "src": "api.gold-api.com XAU giao ngay",
       "tier": "MARKET",
-      "ngay_quan_sat": "18/12/2026",
+      "ngay_quan_sat": "19/12/2026",
       "ngay_tu": "nguon"
     },
     "dxy.value": {
-      "old": 106.47,
-      "new": 105.895,
+      "old": 105.89,
+      "new": 106.441,
       "src": "CNBC .DXY (ICE)",
       "tier": "MARKET",
       "ngay_quan_sat": "18/12/2026",
@@ -51,7 +51,7 @@
     }
   },
   "skipped": {
-    "oil.brent": "LECH 17.8% so gia tri cu 101.36 (moi: 83.33, nguon EIA RBRTE giao ngay) — tu choi ghi, can kiem tra tay"
+    "oil.brent": "LECH 17.8% so gia tri cu 101.36 (moi: 83.33, nguon datasets/oil-prices) — tu choi ghi, can kiem tra tay"
   },
   "written": [
     "fx.vcb_mua",
@@ -72,10 +72,12 @@
       "VCB XML: OK"
     ],
     "oil.brent": [
-      "EIA RBRTE giao ngay: OK"
+      "EIA RBRTE giao ngay: HTTPError HTTP Error 403: Forbidden",
+      "datasets/oil-prices: OK"
     ],
     "oil.wti": [
-      "EIA RWTC giao ngay: OK"
+      "EIA RWTC giao ngay: HTTPError HTTP Error 403: Forbidden",
+      "datasets/oil-prices: OK"
     ],
     "gold.tg_usd": [
       "api.gold-api.com XAU giao ngay: OK"
@@ -86,15 +88,15 @@
   },
   "derived": {
     "fx.ap_luc_tong_hop": {
-      "old": 33.0,
-      "new": 41
+      "old": 41.0,
+      "new": 34
     },
     "gold.premium_sjc": "BO QUA: SJC, vang the gioi, VCB khong cung ngay (lech > 1 ngay)",
-    "signals.signal_b": "Signal B 18/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 4,26 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
+    "signals.signal_b": "Signal B 19/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 4,26 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
   },
   "meta_date": {
-    "cu": "17/12/2026",
-    "moi": "18/12/2026"
+    "cu": "18/12/2026",
+    "moi": "19/12/2026"
   },
   "summary": "6 ghi / 1 bo qua"
 }
