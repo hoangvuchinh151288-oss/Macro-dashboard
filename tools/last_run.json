@@ -1,28 +1,28 @@
 {
-  "run_at_ict": "2026-12-19 13:24:20",
+  "run_at_ict": "2026-12-20 13:31:33",
   "ok": {
     "fx.vcb_mua": {
-      "old": 25850.0,
+      "old": 25870.0,
       "new": 25870.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "19/12/2026",
+      "ngay_quan_sat": "20/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_ban": {
-      "old": 26230.0,
+      "old": 26250.0,
       "new": 26250.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "19/12/2026",
+      "ngay_quan_sat": "20/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_tienmat": {
-      "old": 25820.0,
+      "old": 25840.0,
       "new": 25840.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "19/12/2026",
+      "ngay_quan_sat": "20/12/2026",
       "ngay_tu": "nguon"
     },
     "oil.wti": {
@@ -34,15 +34,15 @@
       "ngay_tu": "nguon"
     },
     "gold.tg_usd": {
-      "old": 3672.67,
+      "old": 3657.75,
       "new": 3657.75,
       "src": "api.gold-api.com XAU giao ngay",
       "tier": "MARKET",
-      "ngay_quan_sat": "19/12/2026",
+      "ngay_quan_sat": "20/12/2026",
       "ngay_tu": "nguon"
     },
     "dxy.value": {
-      "old": 105.89,
+      "old": 106.44,
       "new": 106.441,
       "src": "CNBC .DXY (ICE)",
       "tier": "MARKET",
@@ -88,15 +88,15 @@
   },
   "derived": {
     "fx.ap_luc_tong_hop": {
-      "old": 41.0,
+      "old": 34.0,
       "new": 34
     },
     "gold.premium_sjc": "BO QUA: SJC, vang the gioi, VCB khong cung ngay (lech > 1 ngay)",
-    "signals.signal_b": "Signal B 19/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 4,26 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
+    "signals.signal_b": "Signal B 20/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 4,26 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
   },
   "meta_date": {
-    "cu": "18/12/2026",
-    "moi": "19/12/2026"
+    "cu": "19/12/2026",
+    "moi": "20/12/2026"
   },
   "summary": "6 ghi / 1 bo qua"
 }
