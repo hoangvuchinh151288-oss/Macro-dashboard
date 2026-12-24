@@ -1,55 +1,70 @@
 {
-  "run_at_ict": "2026-12-23 14:20:07",
+  "run_at_ict": "2026-12-24 14:29:16",
   "ok": {
     "fx.vcb_mua": {
-      "old": 25900.0,
-      "new": 25850.0,
+      "old": 25850.0,
+      "new": 25770.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "23/12/2026",
+      "ngay_quan_sat": "24/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_ban": {
-      "old": 26280.0,
-      "new": 26230.0,
+      "old": 26230.0,
+      "new": 26150.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "23/12/2026",
+      "ngay_quan_sat": "24/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_tienmat": {
-      "old": 25870.0,
-      "new": 25820.0,
+      "old": 25820.0,
+      "new": 25740.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "23/12/2026",
+      "ngay_quan_sat": "24/12/2026",
+      "ngay_tu": "nguon"
+    },
+    "oil.brent": {
+      "old": 83.33,
+      "new": 93.05,
+      "src": "datasets/oil-prices",
+      "tier": "DERIVED",
+      "ngay_quan_sat": "22/12/2026",
+      "ngay_tu": "nguon"
+    },
+    "oil.wti": {
+      "old": 77.73,
+      "new": 86.64,
+      "src": "datasets/oil-prices",
+      "tier": "DERIVED",
+      "ngay_quan_sat": "22/12/2026",
       "ngay_tu": "nguon"
     },
     "gold.tg_usd": {
-      "old": 3598.18,
-      "new": 3596.98999,
+      "old": 3596.99,
+      "new": 3654.070068,
       "src": "api.gold-api.com XAU giao ngay",
       "tier": "MARKET",
-      "ngay_quan_sat": "23/12/2026",
+      "ngay_quan_sat": "24/12/2026",
       "ngay_tu": "nguon"
     },
     "dxy.value": {
       "old": 106.28,
-      "new": 106.275,
+      "new": 106.247,
       "src": "CNBC .DXY (ICE)",
       "tier": "MARKET",
-      "ngay_quan_sat": "23/12/2026",
+      "ngay_quan_sat": "24/12/2026",
       "ngay_tu": "nguon"
     }
   },
-  "skipped": {
-    "oil.brent": "TAT CA NGUON DEU LOI",
-    "oil.wti": "TAT CA NGUON DEU LOI"
-  },
+  "skipped": {},
   "written": [
     "fx.vcb_mua",
     "fx.vcb_ban",
     "fx.vcb_tienmat",
+    "oil.brent",
+    "oil.wti",
     "gold.tg_usd",
     "dxy.value"
   ],
@@ -65,11 +80,11 @@
     ],
     "oil.brent": [
       "EIA RBRTE giao ngay: HTTPError HTTP Error 403: Forbidden",
-      "datasets/oil-prices: BO QUA, ngay quan sat 2026-12-15 da 8 ngay"
+      "datasets/oil-prices: OK"
     ],
     "oil.wti": [
       "EIA RWTC giao ngay: HTTPError HTTP Error 403: Forbidden",
-      "datasets/oil-prices: BO QUA, ngay quan sat 2026-12-15 da 8 ngay"
+      "datasets/oil-prices: OK"
     ],
     "gold.tg_usd": [
       "api.gold-api.com XAU giao ngay: OK"
@@ -79,16 +94,23 @@
     ]
   },
   "derived": {
-    "fx.ap_luc_tong_hop": {
-      "old": 52.0,
-      "new": 56
+    "ppp_war.war_premium": {
+      "old": 10.3,
+      "new": 20.0
     },
-    "gold.premium_sjc": "BO QUA: SJC, vang the gioi, VCB khong cung ngay (lech > 1 ngay)",
-    "signals.signal_b": "Signal B 23/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 2,16 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
+    "fx.ap_luc_tong_hop": {
+      "old": 56.0,
+      "new": 53
+    },
+    "gold.premium_sjc": {
+      "old": 20.7,
+      "new": 19.3
+    },
+    "signals.signal_b": "Signal B 24/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 2,38 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
   },
   "meta_date": {
-    "cu": "22/12/2026",
-    "moi": "23/12/2026"
+    "cu": "23/12/2026",
+    "moi": "24/12/2026"
   },
-  "summary": "5 ghi / 2 bo qua"
+  "summary": "7 ghi / 0 bo qua"
 }
