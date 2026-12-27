@@ -1,28 +1,28 @@
 {
-  "run_at_ict": "2026-12-26 14:21:19",
+  "run_at_ict": "2026-12-27 14:20:48",
   "ok": {
     "fx.vcb_mua": {
-      "old": 25700.0,
+      "old": 25720.0,
       "new": 25720.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "26/12/2026",
+      "ngay_quan_sat": "27/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_ban": {
-      "old": 26080.0,
+      "old": 26100.0,
       "new": 26100.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "26/12/2026",
+      "ngay_quan_sat": "27/12/2026",
       "ngay_tu": "nguon"
     },
     "fx.vcb_tienmat": {
-      "old": 25670.0,
+      "old": 25690.0,
       "new": 25690.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "26/12/2026",
+      "ngay_quan_sat": "27/12/2026",
       "ngay_tu": "nguon"
     },
     "oil.brent": {
@@ -46,7 +46,7 @@
       "new": 3636.98999,
       "src": "api.gold-api.com XAU giao ngay",
       "tier": "MARKET",
-      "ngay_quan_sat": "26/12/2026",
+      "ngay_quan_sat": "27/12/2026",
       "ngay_tu": "nguon"
     },
     "dxy.value": {
@@ -95,15 +95,15 @@
   },
   "derived": {
     "fx.ap_luc_tong_hop": {
-      "old": 53.0,
+      "old": 30.0,
       "new": 30
     },
     "gold.premium_sjc": "BO QUA: SJC, vang the gioi, VCB khong cung ngay (lech > 1 ngay)",
-    "signals.signal_b": "Signal B 26/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 2,38 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
+    "signals.signal_b": "Signal B 27/12: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 2,38 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
   },
   "meta_date": {
-    "cu": "25/12/2026",
-    "moi": "26/12/2026"
+    "cu": "26/12/2026",
+    "moi": "27/12/2026"
   },
   "summary": "7 ghi / 0 bo qua"
 }
