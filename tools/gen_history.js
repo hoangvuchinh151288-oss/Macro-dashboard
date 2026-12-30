@@ -16,7 +16,7 @@ let them=0;
 for(const k in F){const [a,b]=F[k];const f=D[a]&&D[a][b];if(!f||f.value==null||!/^\d{2}\/\d{2}\/\d{4}$/.test(f.updated||''))continue;
   const n=num(f.value);if(n==null)continue;
   const src=String(f.source||'').replace(/\s+/g,' ').slice(0,60);
-  if(k==='brent'&&!/EIA/.test(src))continue; // chi giu gia giao ngay EIA, khong tron gia ky han
+  if(k==='brent'&&!/EIA|datasets\/oil-prices/.test(src))continue; // chi giu gia giao ngay EIA (ke ca ban phat hanh lai datasets/oil-prices), khong tron gia ky han
   const d=iso(f.updated),arr=H[k]||(H[k]=[]),last=arr[arr.length-1];
   if(!last||last[0]<d){arr.push([d,n,src]);them++;}
   else if(last[0]===d&&last[1]!==n){last[1]=n;last[2]=src;them++;}}
