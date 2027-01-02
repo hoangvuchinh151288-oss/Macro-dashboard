@@ -525,6 +525,7 @@ document.getElementById('fx-bottom').innerHTML=`
     &nbsp;·&nbsp; UOB Q2 target: <strong class="b">${fmt(v(D.fx.uob_q2))}</strong>
   </div>
   <div class="co co-y" style="margin-top:8px;font-size:11px;line-height:1.6"><strong>Diễn biến TC NHNN:</strong> ${n(D.fx.nhnn_tc)}</div>
+  ${drow('USD/CNY (tham chiếu ECB, tỷ giá chéo)',v(D.fx.usd_cny),'d',u(D.fx.usd_cny)+' · '+n(D.fx.usd_cny))}
   <div class="co co-b" style="margin-top:6px;font-size:11px;line-height:1.6"><strong>🏛️ Tỷ giá tham khảo Cục QLNH:</strong> ${v(D.fx.tg_cucqlnh)}<br><span style="color:var(--dim2);font-size:10px">${n(D.fx.tg_cucqlnh)}</span></div>`;
 
 // EMP vars computed above (moved before kpi-strip)
@@ -1822,7 +1823,7 @@ function renderLedger(){
   const r=SCORE.cham(FC,H);
   const vn=iso=>iso?iso.split('-').reverse().join('/'):'';
   const so=(x,d)=>x==null?'—':x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
-  const ten={emp:'Chênh tự do − VCB (mô hình emp)',kb_hormuz:'Brent (khung KB Hormuz)',turn_basis:'O/N 31/12 (hiệu ứng chuyển năm)',cpi_passthrough:'CPI (truyền dẫn giá dầu)','du_bao_tu_dong:vcb_ban':'VCB bán (dự báo tự động hằng ngày)','du_bao_tu_dong:dxy':'DXY (dự báo tự động hằng ngày)','du_bao_tu_dong:gold':'Vàng thế giới (dự báo tự động hằng ngày)','du_bao_tu_dong:brent':'Brent (dự báo tự động hằng ngày)'};
+  const ten={emp:'Chênh tự do − VCB (mô hình emp)',kb_hormuz:'Brent (khung KB Hormuz)',turn_basis:'O/N 31/12 (hiệu ứng chuyển năm)',cpi_passthrough:'CPI (truyền dẫn giá dầu)','du_bao_tu_dong:vcb_ban':'VCB bán (dự báo tự động hằng ngày)','du_bao_tu_dong:dxy':'DXY (dự báo tự động hằng ngày)','du_bao_tu_dong:gold':'Vàng thế giới (dự báo tự động hằng ngày)','du_bao_tu_dong:brent':'Brent (dự báo tự động hằng ngày)','du_bao_tu_dong:nhnn_tc':'TC NHNN (dự báo tự động, động lực 7 ngày)'};
   const nhan=k=>ten[k]||(k.indexOf('field:')===0?k.slice(6)+' (chưa gắn mô hình)':k);
   const mauU=u=>u==null?'var(--dim2)':u<1?'var(--ok)':'var(--red)';
   const Q=SCORE.CHON_LOC;

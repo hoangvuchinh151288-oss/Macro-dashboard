@@ -51,6 +51,12 @@ function diem(s, b, dang, qt) {
     const tuan = (v - o[1]) / (soNgay(o[0], nen) / 7);
     return { v: v + qt.he_so_xu_huong * tuan * (qt.ky_han_ngay / 7), giai_thich: `xu huong ${qt.he_so_xu_huong} x thay doi BQ tuan ${tuan.toFixed(3)} tu ${o[0]}` };
   }
+  if (dang === 'dong_luc_7n') {
+    // Diem = nen + he_so_dong_luc x (nen - gia tri 7 ngay truoc). Gia tri 7 ngay truoc = quan sat cuoi <= nen-7, cu toi da 4 ngay.
+    let o = null; for (const p of s) if (p[0] <= add(nen, -7)) o = p;
+    if (!o || o[0] < add(nen, -11)) return null;
+    return { v: v + qt.he_so_dong_luc * (v - o[1]), giai_thich: `dong luc ${qt.he_so_dong_luc} x thay doi 7 ngay ${(v - o[1]).toFixed(2)} (tu ${o[0]} = ${o[1]})` };
+  }
   return null;
 }
 

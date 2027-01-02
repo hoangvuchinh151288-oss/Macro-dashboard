@@ -269,6 +269,14 @@ def ecb_dxy():
     return round(v, 2), js.get('date', '')
 
 
+def ecb_usd_cny():
+    """USD/CNY = ty gia cheo tu ty gia tham chieu ECB (EUR/CNY / EUR/USD), qua Frankfurter.
+    Them 02/01/2027 de kiem lai quan he TC NHNN voi CNY (models.json -> bien_do_nhnn.kiem_dinh_usd_cny).
+    Day khong phai ty gia trung tam CFETS cua PBoC."""
+    js = json.loads(get('https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY', 30))
+    return round(js['rates']['CNY'], 4), js.get('date', '')
+
+
 # Moi field co MOT CHUOI nguon du phong. Thu lan luot, cai nao duoc thi dung,
 # va ghi lai nguon nao da dung de lan sau biet nguon nao on dinh.
 # (ten_field): [ (ten_nguon, ham), ... ], min, max, so chu so thap phan
@@ -302,6 +310,9 @@ SOURCES = {
     # DXY: .DXY cua CNBC dung la chi so ICE. Du phong la so SUY RA tu ty gia
     # tham chieu ECB theo cong thuc DXY da cong bo (do 26/11 lech 0,24%).
     # TUYET DOI khong dung FRED DTWEXBGS: do la chi so khac, goc 2006=100, ~121.
+    # USD/CNY tham chieu ECB (ty gia cheo), them 02/01/2027. Khong phai CFETS.
+    'fx.usd_cny':  ([('ECB tham chieu qua Frankfurter [CHEO EUR]', 'PRIMARY', ecb_usd_cny)],              5.5,  9.0, 4),
+
     'dxy.value':   ([('CNBC .DXY (ICE)', 'MARKET', lambda: cnbc('.DXY')),
                      ('ECB -> cong thuc DXY [SUY RA]', 'DERIVED', ecb_dxy)],            90,  115, 2),
 }

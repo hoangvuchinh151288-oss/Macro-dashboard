@@ -801,7 +801,9 @@
       "output": [
         "fx.nhnn_tran"
       ],
-      "doi_chieu": [],
+      "doi_chieu": [
+        "fx.usd_cny"
+      ],
       "chieu_dau": "TC tang = NHNN dieu chinh huong VND yeu di; tran dich cung chieu",
       "nguong": "khong co nguong rieng; la moc cho cac mo hinh khac (emp, irp_covered)",
       "tan_suat": "CORE",
@@ -810,12 +812,21 @@
       "ghi_chu": "[11/12/2026] Tach thanh mo hinh rieng theo _quy_tac_tan_suat de dat fx.nhnn_tc o CORE (nguong 2 ngay). Truoc day TC chi nam trong doi_chieu cua emp va input_phu cua irp_covered nen bi ap nguong 35 ngay, trong khi NHNN cong bo moi ngay lam viec. TC van nhap tay (sbv.gov.vn); sang thu Hai so thu Sau da 3 ngay nen se bao do cho den khi nhap.",
       "ngung_du_bao": {
         "tu_ngay": "2027-01-02",
-        "ly_do": "Anh Chinh chon 02/01/2027. Du bao TC gan model_id nay thuc chat la giu nguyen co dai: trung 2/2, giu nguyen trung 2/2, U 1,02 (tools/score.js 02/01/2027). Mo hinh chi con tinh tran +5%. Du bao TC dat lai khi co mo hinh TC rieng (de xuat muc 4 ban ra soat 02/01/2027).",
+        "ly_do": "Anh Chinh chon 02/01/2027. Du bao TC gan model_id nay thuc chat la giu nguyen co dai: trung 2/2, giu nguyen trung 2/2, U 1,02 (tools/score.js 02/01/2027). Mo hinh chi con tinh tran +5%. Du bao TC dat lai khi co mo hinh TC rieng (de xuat muc 4 ban ra soat 02/01/2027). Tu 02/01/2027 du bao TC dat qua du_bao_tu_dong (bien nhnn_tc, dang dong_luc_7n).",
         "kiem_tra": "tools/score.js --check bao LOI neu co du bao model_id bien_do_nhnn dat tu ngay nay"
+      },
+      "kiem_dinh_usd_cny": {
+        "ngay": "02/01/2027",
+        "du_lieu": "TC history.js 07/06-25/12/2026 (49 cap thay doi 7 ngay) va USD/CNY, USD/EUR tham chieu ECB qua Frankfurter",
+        "tuong_quan_cung_tuan": {
+          "usd_cny": -0.05,
+          "usd_eur": -0.28
+        },
+        "ket_luan": "Tren mau nay TC khong di theo USD/CNY hay EUR tung tuan; chua co co so dat du bao TC tu DXY/CNY. Kiem lai khi fx.usd_cny co them 6 thang du lieu."
       }
     },
     "du_bao_tu_dong": {
-      "ten": "Du bao tu dong hang ngay cho bien da tu lay (VCB ban, DXY, vang the gioi, Brent)",
+      "ten": "Du bao tu dong cho bien da co chuoi hang ngay (VCB ban, DXY, vang the gioi, Brent, TC NHNN)",
       "nhom": "vong_phan_hoi",
       "cong_thuc": "tools/du_bao_tu_dong.js, chay trong job update-core sau fetch_core.py. Moi bien mot dang diem co dinh (quy_tac.bien.*.dang) va khoang = max(san_1_tuan x can(h/7), phan vi 80% |thay doi h ngay| trong cua_so_bien_dong_ngay truoc nen). Chi dat khi co quan sat moi hon nen cua du bao tu dong truoc.",
       "input": [],
@@ -825,7 +836,8 @@
         "fx.vcb_ban",
         "dxy.value",
         "gold.tg_usd",
-        "oil.brent"
+        "oil.brent",
+        "fx.nhnn_tc"
       ],
       "nguon_ngoai": [
         "history.js",
@@ -868,8 +880,15 @@
             "dang": "hoi_quy_tb",
             "tuoi_nen_toi_da": 10,
             "so_le": 2
+          },
+          "nhnn_tc": {
+            "field": "fx.nhnn_tc",
+            "dang": "dong_luc_7n",
+            "tuoi_nen_toi_da": 3,
+            "so_le": 0
           }
-        }
+        },
+        "he_so_dong_luc": 0.5
       },
       "kiem_tra_trong_mau": {
         "ngay": "02/01/2027",
@@ -893,11 +912,29 @@
           "brent": {
             "n": 1,
             "ghi_chu": "khong du diem; dung hoi_quy_tb mac dinh"
+          },
+          "nhnn_tc": {
+            "n": 37,
+            "du_lieu": "history.js 07/06-25/12/2026 (bo doan 04-06/2026 vi so TC lap lai 25.113 suot mot thang, co the la chep so cu), walk-forward, ky han 7 ngay",
+            "giu_nguyen_MAE_dong": 33.6,
+            "dong_luc_7n_he_so_0_5": {
+              "U": 0.917,
+              "tot_hon_giu_nguyen": "14/35 lan khac nhau"
+            },
+            "do_nhay_he_so": {
+              "0.3": 0.855,
+              "0.7": 1.048,
+              "1.0": 1.243
+            },
+            "hoi_quy_dong_luc": 1.374,
+            "hoi_quy_CNY_tre": 1.136,
+            "hoi_quy_CNY_EUR_tre": 1.132,
+            "ghi_chu": "MAE thap hon giu nguyen nhung thang it hon mot nua so lan: loi chu yeu den tu vai tuan TC di mot chieu. Chua phai bang chung ky nang."
           }
         },
         "ket_luan": "Dang cua moi bien chon SAU khi xem ket qua trong mau, mau nho, cac du bao 7 ngay chong lan nhau. Day khong phai bang chung ky nang. Ket luan chi tu du bao ngoai mau ghi dung han tu 02/01/2027."
       },
-      "ghi_chu": "Them 02/01/2027 theo de xuat muc 1 ban ra soat mo hinh (anh Chinh chon). Muc dich: du mau 20 lan cham sau khoang 4 tuan cho cac bien tu lay, thay vi 1 du bao moi tuan. Du bao chong lan (dat hang ngay, ky han 7 ngay) nen 20 lan cham khong doc lap nhu 20 tuan rieng biet. Brent: chuoi EIA cong bo tre 2-7 ngay nen nen co the cu den 10 ngay; diem dich cham khi EIA co so."
+      "ghi_chu": "Them 02/01/2027 theo de xuat muc 1 ban ra soat mo hinh (anh Chinh chon). Muc dich: du mau 20 lan cham sau khoang 4 tuan cho cac bien tu lay, thay vi 1 du bao moi tuan. Du bao chong lan (dat hang ngay, ky han 7 ngay) nen 20 lan cham khong doc lap nhu 20 tuan rieng biet. Brent: chuoi EIA cong bo tre 2-7 ngay nen nen co the cu den 10 ngay; diem dich cham khi EIA co so. [02/01/2027, muc 4] Them nhnn_tc dang dong_luc_7n (anh Chinh chon lam mo hinh TC). Quan he TC voi USD/CNY va EUR cung tuan yeu tren 49 cap 06-12/2026 (tuong quan -0,05 va -0,28), nen khong dung DXY/CNY lam bien du bao; fx.usd_cny duoc luu hang ngay de kiem lai khi du mau. TC van nhap tay, nen du bao TC chi duoc dat nhung ngay TC duoc cap nhat trong 3 ngay."
     },
     "tin_dung_m2": {
       "ten": "Tin dung, M2 va gioi han thanh khoan he thong",

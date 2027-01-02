@@ -155,6 +155,10 @@ Thay `cd_macro` và `dong_tien_rong` (đã chuyển sang `da_bo`). Bốn input n
 
 `m2.tin_dung_m2` do `fetch_core.py` tự tính (bước 7 của `derive`), `check_all.py` [7] tính lại. Chênh tín dụng − M2 chỉ tính khi hai số cùng tháng. Runner GitHub và trình duyệt cloud đều không vào được sbv.gov.vn (02/01/2027), nên chưa tự động được.
 
+## Dự báo TC NHNN (02/01/2027)
+
+TC vào `du_bao_tu_dong` với dạng `dong_luc_7n`: điểm = TC + 0,5 × (TC − TC 7 ngày trước). Chỉ đặt khi TC được nhập trong 3 ngày gần nhất (TC vẫn nhập tay). Kiểm trong mẫu 02/01/2027 trên 37 dự báo (06–12/2026): U 0,917 nhưng chỉ thắng giữ nguyên 14/35 lần; không phải bằng chứng kỹ năng. Quan hệ TC với USD/CNY và EUR cùng tuần yếu (tương quan −0,05 và −0,28), nên không dùng DXY/CNY làm biến dự báo. `fx.usd_cny` (tỷ giá chéo tham chiếu ECB qua Frankfurter) được lấy hằng ngày để kiểm lại sau 6 tháng.
+
 ## Ngừng đặt dự báo (02/01/2027)
 
 `tools/score.js --check` báo LỖI khi có dự báo mới đặt từ ngày ngừng cho: mô hình có `ngung_du_bao` (`emp`, `bien_do_nhnn`), mô hình đã chuyển sang `da_bo` có `ngay_bo` (`turn_basis`), và field trong `scorecard.ngung_du_bao_field` khi dự báo không gắn mô hình (`fed.rate_range`). Dòng cũ trong sổ giữ nguyên và vẫn được chấm.

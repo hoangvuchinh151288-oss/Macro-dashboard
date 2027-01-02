@@ -224,7 +224,7 @@
       ]
     },
     "du_bao_tu_dong": {
-      "ten": "Du bao tu dong hang ngay cho bien da tu lay (VCB ban, DXY, vang the gioi, Brent)",
+      "ten": "Du bao tu dong cho bien da co chuoi hang ngay (VCB ban, DXY, vang the gioi, Brent, TC NHNN)",
       "nhom": "vong_phan_hoi",
       "trang_thai": "NGOAI DATA",
       "do_tin_cay_tran": "do_duoc",
@@ -245,7 +245,7 @@
     }
   },
   "field": {
-    "tong": 173,
+    "tong": 174,
     "giu": [
       "bop.bop_q1",
       "bop.bop_vs_trade",
@@ -301,6 +301,7 @@
       "fx.tg_tu_do_ban",
       "fx.tg_tu_do_mua",
       "fx.uob_q2",
+      "fx.usd_cny",
       "fx.vcb_ban",
       "fx.vcb_mua",
       "fx.vcb_tienmat",
