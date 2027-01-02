@@ -1,28 +1,28 @@
 {
-  "run_at_ict": "2027-01-01 15:30:46",
+  "run_at_ict": "2027-01-02 14:49:04",
   "ok": {
     "fx.vcb_mua": {
-      "old": 25800.0,
+      "old": 25820.0,
       "new": 25820.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "01/01/2027",
+      "ngay_quan_sat": "02/01/2027",
       "ngay_tu": "nguon"
     },
     "fx.vcb_ban": {
-      "old": 26180.0,
+      "old": 26200.0,
       "new": 26200.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "01/01/2027",
+      "ngay_quan_sat": "02/01/2027",
       "ngay_tu": "nguon"
     },
     "fx.vcb_tienmat": {
-      "old": 25770.0,
+      "old": 25790.0,
       "new": 25790.0,
       "src": "VCB XML",
       "tier": "MARKET",
-      "ngay_quan_sat": "01/01/2027",
+      "ngay_quan_sat": "02/01/2027",
       "ngay_tu": "nguon"
     },
     "oil.brent": {
@@ -42,15 +42,15 @@
       "ngay_tu": "nguon"
     },
     "gold.tg_usd": {
-      "old": 3561.72,
+      "old": 3577.63,
       "new": 3577.629883,
       "src": "api.gold-api.com XAU giao ngay",
       "tier": "MARKET",
-      "ngay_quan_sat": "01/01/2027",
+      "ngay_quan_sat": "02/01/2027",
       "ngay_tu": "nguon"
     },
     "dxy.value": {
-      "old": 107.17,
+      "old": 107.44,
       "new": 107.44,
       "src": "CNBC .DXY (ICE)",
       "tier": "MARKET",
@@ -95,15 +95,15 @@
   },
   "derived": {
     "fx.ap_luc_tong_hop": {
-      "old": 40.0,
+      "old": 37.0,
       "new": 37
     },
     "gold.premium_sjc": "BO QUA: SJC, vang the gioi, VCB khong cung ngay (lech > 1 ngay)",
-    "signals.signal_b": "Signal B 01/01: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 2,84 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
+    "signals.signal_b": "Signal B 02/01: 0/3 dat (co so 3/3) · B1 cach tran<=1%: chua · B2 O/N TB 14 ngay 2,84 > OMO+1: chua · B3 ap luc>65 5 diem: chua"
   },
   "meta_date": {
-    "cu": "31/12/2026",
-    "moi": "01/01/2027"
+    "cu": "01/01/2027",
+    "moi": "02/01/2027"
   },
   "summary": "7 ghi / 0 bo qua"
 }
