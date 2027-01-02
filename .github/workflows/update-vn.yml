@@ -1,0 +1,64 @@
+name: Lay so nguon Viet Nam (runner may anh Chinh)
+
+# Chay tren runner tu dat o Viet Nam (nhan `vn`), vi sbv.gov.vn va sjc.com.vn
+# chan may cua GitHub o My. Them 02/01/2027.
+#
+# DUONG LUI khi may tat: job nay xep hang cho may bat lai (GitHub giu toi da
+# 24 gio). Job update-core.yml van chay tren may GitHub nhu cu, khong phu thuoc
+# job nay. So VN (TC, lien ngan hang, SJC) khi do giu so cu, van nhap tay duoc.
+# Nhom concurrency rieng: neu dung chung nhom update-core, mot lan chay dang
+# cho may anh se giu cho va chan luon job tren may GitHub.
+#
+# CHI chay theo lich hoac bam tay. KHONG them trigger pull_request/issue_comment:
+# repo cong khai, nguoi la mo PR co the chay code tren may anh.
+
+on:
+  schedule:
+    # 01:40 UTC = 08:40 ICT, 08:40 UTC = 15:40 ICT (lan 2 bat so lien ngan hang
+    # va TC neu sang may chua bat).
+    - cron: '40 1 * * *'
+    - cron: '40 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read          # cho_job_khac.py doc trang thai update-core
+
+concurrency:
+  group: update-vn
+  cancel-in-progress: false
+
+jobs:
+  vn:
+    runs-on: [self-hosted, vn]
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kiem tra cong cu tren may
+        # Cac lenh mot dong, chay duoc ca PowerShell (mac dinh tren Windows) lan bash.
+        run: |
+          python --version
+          node --version
+          git --version
+
+      - name: Cho job update-core (may GitHub) xong
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/cho_job_khac.py --phut 15
+
+      - name: Lay so, kiem tra, commit, day len (thu lai toi da 3 lan)
+        # Moi lan thu lam LAI TU DAU tren ban main moi nhat (tools/chay_vn.py).
+        run: python tools/chay_vn.py
+
+      - name: Chuong bao du lieu cu (lop 5, 5b, 6, 7)
+        if: always()
+        continue-on-error: true
+        run: python tools/check_all.py --pha sau-commit
+
+      - name: Bao cao
+        if: always()
+        run: python -c "import io;print(io.open('tools/last_run_vn.json',encoding='utf-8').read())"

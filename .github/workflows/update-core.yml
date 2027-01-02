@@ -81,7 +81,27 @@ jobs:
           fi
           SUM=$(python3 -c "import json;print(json.load(open('tools/last_run.json'))['summary'])")
           git commit -m "auto: cap nhat field CORE ($SUM)"
-          git push
+          # Tu 02/01/2027 job update-vn.yml (runner may anh Chinh) cung day data.js.
+          # Bi tu choi thi rebase; xung dot (hai job sua dong sat nhau) thi lam lai
+          # tu dau tren ban moi: lay so, du bao, kiem tra, commit. Toi da 3 lan.
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            if git rebase origin/main; then continue; fi
+            git rebase --abort
+            echo "::warning::Xung dot voi commit vua day (lan $i), lay lai so tren ban moi."
+            git reset --hard origin/main
+            python3 tools/fetch_core.py > /tmp/fetch_lai.log
+            if ! { node tools/du_bao_tu_dong.js && node tools/score.js --check > /tmp/score_check.log; }; then
+              git checkout -- forecasts.js
+            fi
+            python3 tools/check_all.py --pha truoc-commit
+            git add data.js history.js forecasts.js tools/last_run.json tools/models_report.json
+            if git diff --cached --quiet; then exit 0; fi
+            SUM=$(python3 -c "import json;print(json.load(open('tools/last_run.json'))['summary'])")
+            git commit -m "auto: cap nhat field CORE ($SUM)"
+          done
+          exit 1
 
       - name: Ghi moc ghi_luc cho du bao vua commit
         # Moc = commit dau tien chua id (cung ngay gio Viet Nam voi ngay_dat -> dung han).
@@ -95,7 +115,12 @@ jobs:
           fi
           node tools/score.js --check > /tmp/score_check.log || { cat /tmp/score_check.log; exit 1; }
           git commit -m "auto: ghi moc ghi_luc cho du bao tu dong"
-          git push
+          # Job update-vn.yml khong sua forecasts.js nen rebase khong xung dot.
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase origin main || { git rebase --abort; exit 1; }
+          done
+          exit 1
 
       - name: Doi chieu hop dong mo hinh (bao cao, chua chan)
         if: always()

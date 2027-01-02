@@ -1,0 +1,8 @@
+# Giu LF cho moi file van ban, ke ca khi job chay tren Windows (runner may anh Chinh,
+# them 02/01/2027). Cac regex cua tools/*.py va tools/*.js doc data.js theo "\n".
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.xls binary
+*.xlsx binary
+*.pdf binary

@@ -163,6 +163,23 @@ TC vào `du_bao_tu_dong` với dạng `dong_luc_7n`: điểm = TC + 0,5 × (TC �
 
 `tools/score.js --check` báo LỖI khi có dự báo mới đặt từ ngày ngừng cho: mô hình có `ngung_du_bao` (`emp`, `bien_do_nhnn`), mô hình đã chuyển sang `da_bo` có `ngay_bo` (`turn_basis`), và field trong `scorecard.ngung_du_bao_field` khi dự báo không gắn mô hình (`fed.rate_range`). Dòng cũ trong sổ giữ nguyên và vẫn được chấm.
 
+## Runner ở Việt Nam — `update-vn.yml`, `tools/fetch_vn.py` (02/01/2027)
+
+Job `.github/workflows/update-vn.yml` chạy trên runner tự đặt ở máy anh Chính (nhãn `vn`), 08:40 và 15:40 ICT, để lấy số từ trang gốc trong nước mà runner GitHub ở Mỹ bị chặn:
+
+| Nguồn | Field | Ghi chú |
+|---|---|---|
+| sbv.gov.vn/vi/tỷ-giá | `fx.nhnn_tc`, `fx.nhnn_san` (`fx.nhnn_tran` qua `derive`) | Bảng có sẵn trong HTML (dò 02/01/2027 bằng Chrome) |
+| sbv.gov.vn/vi/lãi-suất1 | `yield_curve.on/w1/w2/m1/m3/m6/shape`, `irp.gap_1m`, `irp.gap_vnd_usd` | Dòng có dấu (*) là số tham chiếu ngày trước: bỏ qua. Hai gap tính lại với chân USD nhập tay trong `irp.thuc_te` |
+| sjc.com.vn PriceService | `gold.sjc_mua`, `gold.sjc_ban` (premium qua `derive`) | sjc.com.vn bật kiểm tra bot Cloudflare cả với Chrome thật (02/01/2027): nhiều khả năng vẫn hỏng, hỏng thì bỏ qua |
+
+- Máy tắt thì job chờ trong hàng đợi (GitHub giữ tối đa 24 giờ), `update-core.yml` vẫn chạy trên máy GitHub như cũ. Hai job dùng nhóm concurrency riêng.
+- `tools/cho_job_khac.py` đợi `update-core` chạy xong (tối đa 15 phút). `tools/chay_vn.py` lấy số trên bản main mới nhất, kiểm `truoc-commit`, commit, đẩy; bị từ chối thì làm lại từ đầu, tối đa 3 lần. `update-core.yml` bị từ chối thì rebase, xung đột thì cũng làm lại từ đầu.
+- `.gitattributes` giữ LF cho mọi file văn bản vì Git trên Windows mặc định đổi sang CRLF, làm hỏng các regex đọc `data.js`.
+- Sbv.gov.vn có WAF (F5): gọi dồn nhiều trang liền nhau thì bị trả "Request Rejected". Mỗi lần chạy chỉ gọi 2 trang.
+- Chưa tự động: M2, LDR, BOP (trang thống kê sbv.gov.vn, chưa dò được cấu trúc vì WAF chặn), xăng (thông cáo Bộ Công Thương), TPCP 10Y, giá tự do, gap swap desk, LS huy động thực tế.
+- Thử không cần mạng: `python tools/fetch_vn.py --dry-run --tu-file tc=a.html lnh=b.html sjc=c.json`.
+
 ## Hai pha — `--pha truoc-commit` / `--pha sau-commit`
 
 ```bash
