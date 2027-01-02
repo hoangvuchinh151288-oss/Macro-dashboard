@@ -262,6 +262,10 @@ ghi_luc: [
  {"id":"vcb_ban_0601","ngay_ghi":"2026-12-30","luc":"2026-12-30T02:58:57+00:00","commit":"3a9d15c","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"},
  {"id":"tc_nhnn_0601","ngay_ghi":"2026-12-30","luc":"2026-12-30T02:58:57+00:00","commit":"3a9d15c","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"},
  {"id":"emp_0601","ngay_ghi":"2026-12-30","luc":"2026-12-30T02:58:57+00:00","commit":"3a9d15c","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"},
- {"id":"brent_0601","ngay_ghi":"2026-12-30","luc":"2026-12-30T02:58:57+00:00","commit":"3a9d15c","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"}
+ {"id":"brent_0601","ngay_ghi":"2026-12-30","luc":"2026-12-30T02:58:57+00:00","commit":"3a9d15c","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"},
+ {"id":"td_vcb_ban_20270102","ngay_ghi":"2027-01-02","luc":"2027-01-02T07:49:12Z","commit":"833dce8","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"},
+ {"id":"td_dxy_20270102","ngay_ghi":"2027-01-02","luc":"2027-01-02T07:49:12Z","commit":"833dce8","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"},
+ {"id":"td_gold_20270102","ngay_ghi":"2027-01-02","luc":"2027-01-02T07:49:12Z","commit":"833dce8","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"},
+ {"id":"td_brent_20270102","ngay_ghi":"2027-01-02","luc":"2027-01-02T07:49:12Z","commit":"833dce8","tep":"forecasts.js","cach":"commit dau tien cua forecasts.js co id nay (tools/score.js --ghi-luc)"}
 ]
 };
