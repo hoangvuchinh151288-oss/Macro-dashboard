@@ -133,6 +133,20 @@ python3 tools/check_all.py /đường/dẫn/repo
 
 Exit `0` = đủ điều kiện push. Exit `1` = có FAIL, **không được push**. Exit `2` = không tìm thấy file.
 
+## Dự báo tự động hằng ngày — `tools/du_bao_tu_dong.js` (02/01/2027)
+
+Job *Cap nhat field CORE* ghi thêm tối đa 4 dự báo khoảng mỗi ngày vào `forecasts.js` cho VCB bán, DXY, vàng thế giới và Brent (mô hình `du_bao_tu_dong`, kỳ hạn 7 ngày, nhóm chấm `du_bao_tu_dong:<biến>`). Quy tắc khai một nơi ở `tools/models.json → du_bao_tu_dong.quy_tac`; sửa ở đó là đổi mô hình, phải ghi ngày sửa.
+
+- Chỉ đặt khi biến có quan sát mới hơn nền của dự báo tự động trước, và nền không cũ quá `tuoi_nen_toi_da` (Brent 10 ngày vì EIA công bố trễ).
+- Thử không ghi file: `node tools/du_bao_tu_dong.js --thu`.
+- Sau commit đầu, job chạy `node tools/score.js --ghi-luc` rồi commit lần hai để ghi mốc. Vì vậy checkout dùng `fetch-depth: 0`.
+- Lỗi ở bước dự báo không chặn số mới: job bỏ dự báo lần đó (`git checkout -- forecasts.js`) rồi đi tiếp.
+- Dạng điểm của từng biến chọn trong mẫu ngày 02/01/2027, mẫu nhỏ; đó không phải bằng chứng kỹ năng. Kết luận chỉ từ dự báo ngoài mẫu ghi đúng hạn.
+
+## Ngừng đặt dự báo (02/01/2027)
+
+`tools/score.js --check` báo LỖI khi có dự báo mới đặt từ ngày ngừng cho: mô hình có `ngung_du_bao` (`emp`, `bien_do_nhnn`), mô hình đã chuyển sang `da_bo` có `ngay_bo` (`turn_basis`), và field trong `scorecard.ngung_du_bao_field` khi dự báo không gắn mô hình (`fed.rate_range`). Dòng cũ trong sổ giữ nguyên và vẫn được chấm.
+
 ## Hai pha — `--pha truoc-commit` / `--pha sau-commit`
 
 ```bash

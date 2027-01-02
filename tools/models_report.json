@@ -1,44 +1,54 @@
 {
-  "ngay": "26/11/2026",
+  "ngay": "02/01/2027",
   "models": {
-    "emp": {
-      "ten": "Exchange Market Pressure",
+    "ap_luc_ty_gia": {
+      "ten": "Chi so ap luc ty gia tong hop (0-100)",
       "nhom": "truc_chinh",
-      "trang_thai": "KHONG DU",
-      "do_tin_cay_tran": "do_duoc",
-      "tuoi_input_cu_nhat": 8,
+      "trang_thai": "CANH BAO",
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 3,
       "nguong_tuoi": 2,
       "input_thieu": [],
       "input_qua_han": [
-        "fx.tg_tu_do_ban(8d)"
+        "fx.nhnn_tc(3d)",
+        "fx.tg_tu_do_ban(3d)"
+      ]
+    },
+    "emp": {
+      "ten": "Chenh lech thi truong tu do (cho tu do ban - VCB ban)",
+      "nhom": "dung_thuong",
+      "trang_thai": "CANH BAO",
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 3,
+      "nguong_tuoi": 2,
+      "input_thieu": [],
+      "input_qua_han": [
+        "fx.tg_tu_do_ban(3d)"
       ]
     },
     "gap_ccs": {
-      "ten": "Gap CCS - chenh lai suat VND/USD theo ky han",
+      "ten": "Gap CCS - chenh lai suat lien ngan hang VND/USD cung ky han",
       "nhom": "truc_chinh",
-      "trang_thai": "KHONG DU",
-      "do_tin_cay_tran": "do_duoc",
-      "tuoi_input_cu_nhat": 26,
+      "trang_thai": "CHAY",
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 5,
       "nguong_tuoi": 8,
       "input_thieu": [],
-      "input_qua_han": [
-        "yield_curve.m3(12d)",
-        "yield_curve.m6(26d)"
-      ]
+      "input_qua_han": []
     },
     "cd_macro": {
       "ten": "C/D Macro - ty le tin dung tren huy dong cap he thong",
       "nhom": "truc_chinh",
-      "trang_thai": "KHONG DU",
-      "do_tin_cay_tran": "uoc_luong",
-      "tuoi_input_cu_nhat": 118,
+      "trang_thai": "CANH BAO",
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 59,
       "nguong_tuoi": 35,
       "input_thieu": [],
       "input_qua_han": [
-        "m2.abs_2025(43d)",
-        "m2.yoy_2025(43d)",
-        "rates_tt1.ldr_big4(118d)",
-        "rates_tt1.ldr_tu_nhan(118d)"
+        "m2.abs_2025(50d)",
+        "m2.yoy_2025(50d)",
+        "rates_tt1.ldr_big4(59d)",
+        "rates_tt1.ldr_tu_nhan(59d)"
       ]
     },
     "kb_hormuz": {
@@ -46,7 +56,7 @@
       "nhom": "truc_chinh",
       "trang_thai": "CHAY",
       "do_tin_cay_tran": "suy_ra",
-      "tuoi_input_cu_nhat": 2,
+      "tuoi_input_cu_nhat": 4,
       "nguong_tuoi": 8,
       "input_thieu": [],
       "input_qua_han": []
@@ -55,39 +65,48 @@
       "ten": "Phan bu chien tranh tren gia dau",
       "nhom": "dung_thuong",
       "trang_thai": "CHAY",
-      "do_tin_cay_tran": "do_duoc",
-      "tuoi_input_cu_nhat": 2,
+      "do_tin_cay_tran": "suy_ra",
+      "tuoi_input_cu_nhat": 4,
       "nguong_tuoi": 8,
       "input_thieu": [],
       "input_qua_han": []
     },
     "cpi_passthrough": {
-      "ten": "Truyen dan gia dau va cuoc van tai sang CPI (mo hinh BCT 2 kenh)",
+      "ten": "CPI - truyen dan gia dau, cuoc van tai, ty gia va hieu ung nen",
       "nhom": "dung_thuong",
-      "trang_thai": "CANH BAO",
-      "do_tin_cay_tran": "suy_ra",
-      "tuoi_input_cu_nhat": 70,
+      "trang_thai": "CHAY",
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 30,
       "nguong_tuoi": 35,
       "input_thieu": [],
-      "input_qua_han": [
-        "freight.hp_rotterdam(70d)"
-      ]
+      "input_qua_han": []
+    },
+    "cpi_nhom": {
+      "ten": "CPI mo rong theo 11 nhom hang (du phong MoM/YoY thang toi)",
+      "nhom": "truc_chinh",
+      "trang_thai": "CHAY",
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 30,
+      "nguong_tuoi": 35,
+      "input_thieu": [],
+      "input_qua_han": []
     },
     "cof_4tang": {
       "ten": "Bon tang lai suat huy dong - cau truc chi phi von",
       "nhom": "dung_thuong",
       "trang_thai": "KHONG DU",
       "do_tin_cay_tran": "bao_chi",
-      "tuoi_input_cu_nhat": 43,
+      "tuoi_input_cu_nhat": 76,
       "nguong_tuoi": 8,
       "input_thieu": [],
       "input_qua_han": [
-        "rates_tt1.big4_6_12t(39d)",
-        "rates_tt1.tn_lon_6_12t(26d)",
-        "rates_tt1.tn_vua_6_12t(26d)",
-        "rates_tt1.tn_12t_dinh(43d)",
-        "rates_tt1.nm_1_3t(39d)",
-        "rates_tt1.nm_3_6t(39d)"
+        "rates_tt1.big4_6_12t(22d)",
+        "rates_tt1.tn_lon_6_12t(22d)",
+        "rates_tt1.tn_vua_6_12t(22d)",
+        "rates_tt1.tn_12t_dinh(26d)",
+        "rates_tt1.thuc_te_6_12t(21d)",
+        "rates_tt1.nm_1_3t(76d)",
+        "rates_tt1.nm_3_6t(76d)"
       ]
     },
     "nsfr_lcr": {
@@ -95,7 +114,7 @@
       "nhom": "dung_thuong",
       "trang_thai": "CHAY",
       "do_tin_cay_tran": "do_duoc",
-      "tuoi_input_cu_nhat": 56,
+      "tuoi_input_cu_nhat": 93,
       "nguong_tuoi": 100,
       "input_thieu": [],
       "input_qua_han": []
@@ -103,160 +122,147 @@
     "signal_a": {
       "ten": "Signal A1/A2/A3 - dieu kien noi chinh sach",
       "nhom": "dung_thuong",
-      "trang_thai": "CANH BAO",
-      "do_tin_cay_tran": "suy_ra",
-      "tuoi_input_cu_nhat": 21,
+      "trang_thai": "KHONG DU",
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 30,
       "nguong_tuoi": 8,
       "input_thieu": [],
       "input_qua_han": [
-        "cpi.t3_forecast(21d)",
-        "fed.prob_hold(13d)"
+        "cpi.moi_nhat(30d)",
+        "fed.rate_range(24d)"
       ]
     },
+    "signal_b": {
+      "ten": "Signal B1/B2/B3 - dieu kien that chinh sach",
+      "nhom": "dung_thuong",
+      "trang_thai": "CHAY",
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 5,
+      "nguong_tuoi": 8,
+      "input_thieu": [],
+      "input_qua_han": []
+    },
     "irp_covered": {
-      "ten": "Interest Rate Parity co bao hiem",
+      "ten": "Do lech CIP - gap swap thi truong so voi gap lai suat lien ngan hang cung ky han",
       "nhom": "dung_thuong",
       "trang_thai": "KHONG DU",
-      "do_tin_cay_tran": "do_duoc",
-      "tuoi_input_cu_nhat": 26,
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 49,
       "nguong_tuoi": 8,
       "input_thieu": [],
       "input_qua_han": [
-        "yield_curve.m6(26d)",
-        "omo.fx_swap_182d(21d)"
+        "omo.gap_swap_mkt(49d)"
       ]
     },
     "hqla_transform": {
       "ten": "HQLA transformation - swap va OMO cung ho",
       "nhom": "dung_thuong",
       "trang_thai": "CANH BAO",
-      "do_tin_cay_tran": "do_duoc",
-      "tuoi_input_cu_nhat": 21,
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 22,
       "nguong_tuoi": 8,
       "input_thieu": [],
       "input_qua_han": [
-        "omo.fx_swap_182d(21d)",
-        "omo.trang_thai(12d)"
+        "omo.mua_spot_25500(22d)"
       ]
     },
     "bop_fx": {
       "ten": "Can can thanh toan thay can can thuong mai de du bao ty gia",
       "nhom": "dung_thuong",
-      "trang_thai": "CHAY",
+      "trang_thai": "CANH BAO",
       "do_tin_cay_tran": "bao_chi",
-      "tuoi_input_cu_nhat": 83,
+      "tuoi_input_cu_nhat": 120,
       "nguong_tuoi": 100,
       "input_thieu": [],
-      "input_qua_han": []
+      "input_qua_han": [
+        "bop.du_tru(120d)"
+      ]
     },
     "kbnn_liquidity": {
       "ten": "Co che ngan quy nha nuoc - tac dong len thanh khoan he thong",
       "nhom": "dung_thuong",
       "trang_thai": "CANH BAO",
       "do_tin_cay_tran": "bao_chi",
-      "tuoi_input_cu_nhat": 43,
+      "tuoi_input_cu_nhat": 80,
       "nguong_tuoi": 35,
       "input_thieu": [],
       "input_qua_han": [
-        "nsnn.thu_2t(43d)",
-        "nsnn.chi_2t(43d)",
-        "m2.tga_tgkb(43d)",
-        "dtc.giai_ngan_2t(39d)"
+        "m2.tga_tgkb(80d)"
       ]
     },
     "transmission_tt1": {
       "ten": "Truyen dan tren thi truong lien ngan hang",
       "nhom": "dung_thuong",
       "trang_thai": "KHONG DU",
-      "do_tin_cay_tran": "do_duoc",
-      "tuoi_input_cu_nhat": 26,
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 63,
       "nguong_tuoi": 8,
       "input_thieu": [],
       "input_qua_han": [
-        "transmission.doanh_so(26d)",
-        "transmission.ty_trong(26d)"
+        "transmission.doanh_so(33d)",
+        "transmission.ty_trong(63d)"
       ]
     },
     "dong_tien_rong": {
       "ten": "Inside/outside money - dong tien rong vao he thong",
       "nhom": "dung_thuong",
-      "trang_thai": "CANH BAO",
-      "do_tin_cay_tran": "bao_chi",
-      "tuoi_input_cu_nhat": 97,
-      "nguong_tuoi": 35,
-      "input_thieu": [],
-      "input_qua_han": [
-        "m2.outside_money_flow(43d)",
-        "m2.net_money_flow(43d)",
-        "m2.nfa_dtnh(97d)",
-        "m2.abs_2025(43d)"
-      ]
-    },
-    "turn_basis": {
-      "ten": "Hieu ung chuyen nam tren duong cong ky han",
-      "nhom": "it_dung",
       "trang_thai": "KHONG DU",
-      "do_tin_cay_tran": "do_duoc",
-      "tuoi_input_cu_nhat": 26,
-      "nguong_tuoi": 8,
-      "input_thieu": [],
-      "input_qua_han": [
-        "yield_curve.m3(12d)",
-        "yield_curve.m6(26d)"
-      ]
-    },
-    "hieu_ung_nen": {
-      "ten": "Hieu ung nen trong so sanh CPI",
-      "nhom": "it_dung",
-      "trang_thai": "TINH TAY",
       "do_tin_cay_tran": "bao_chi",
-      "tuoi_input_cu_nhat": 0,
+      "tuoi_input_cu_nhat": 134,
       "nguong_tuoi": 35,
       "input_thieu": [],
-      "input_qua_han": []
+      "input_qua_han": [
+        "m2.nfa_dtnh(134d)"
+      ]
     },
     "scorecard": {
       "ten": "Vong phan hoi - cham diem du bao",
       "nhom": "vong_phan_hoi",
-      "trang_thai": "KHONG DU",
-      "do_tin_cay_tran": "lac_hau",
-      "tuoi_input_cu_nhat": 93,
-      "nguong_tuoi": 8,
-      "input_thieu": [],
-      "input_qua_han": [
-        "signals.khung_scorecard(25d)",
-        "signals.q4_q1_forecast(25d)",
-        "signals.q2_du_bao_cpi(93d)",
-        "signals.q2_du_bao_ls(25d)",
-        "signals.q2_du_bao_ty_gia(25d)"
-      ]
-    },
-    "reer": {
-      "ten": "Ty gia thuc hieu luc theo ro thuong mai",
-      "nhom": "can_dung",
-      "trang_thai": "CHUA DUNG",
+      "trang_thai": "NGOAI DATA",
       "do_tin_cay_tran": "do_duoc",
       "tuoi_input_cu_nhat": 0,
-      "nguong_tuoi": 35,
+      "nguong_tuoi": 8,
       "input_thieu": [],
       "input_qua_han": []
     },
     "gold_premium": {
       "ten": "Chenh lech vang SJC so voi gia the gioi quy doi",
       "nhom": "dung_thuong",
-      "trang_thai": "KHONG DU",
-      "do_tin_cay_tran": "do_duoc",
-      "tuoi_input_cu_nhat": 8,
+      "trang_thai": "CANH BAO",
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 3,
       "nguong_tuoi": 2,
       "input_thieu": [],
       "input_qua_han": [
-        "gold.sjc_ban(8d)",
-        "gold.sjc_mua(8d)"
+        "gold.sjc_ban(3d)",
+        "gold.sjc_mua(3d)"
       ]
+    },
+    "bien_do_nhnn": {
+      "ten": "Bien do ty gia NHNN - ty gia trung tam va tran +5%",
+      "nhom": "dung_thuong",
+      "trang_thai": "CANH BAO",
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 3,
+      "nguong_tuoi": 2,
+      "input_thieu": [],
+      "input_qua_han": [
+        "fx.nhnn_tc(3d)"
+      ]
+    },
+    "du_bao_tu_dong": {
+      "ten": "Du bao tu dong hang ngay cho bien da tu lay (VCB ban, DXY, vang the gioi, Brent)",
+      "nhom": "vong_phan_hoi",
+      "trang_thai": "NGOAI DATA",
+      "do_tin_cay_tran": "do_duoc",
+      "tuoi_input_cu_nhat": 0,
+      "nguong_tuoi": 2,
+      "input_thieu": [],
+      "input_qua_han": []
     }
   },
   "field": {
-    "tong": 163,
+    "tong": 170,
     "giu": [
       "bop.bop_q1",
       "bop.bop_vs_trade",
@@ -269,14 +275,20 @@
       "bop.fx_flow_vs_trade",
       "bop.iip_banle",
       "bop.kieu_hoi_2025",
+      "bop.moodys_ba1",
       "bop.nk_2t",
       "bop.tong_xnk_2t",
       "bop.xk_2t",
       "cpi.bq_2t",
+      "cpi.chi_so_usd",
+      "cpi.du_phong_t12",
+      "cpi.moi_nhat",
       "cpi.muc_tieu",
+      "cpi.nhom_mom",
+      "cpi.nhom_mom_cungky",
+      "cpi.quyen_so",
       "cpi.t1_2026",
       "cpi.t2_2026",
-      "cpi.t3_forecast",
       "cpi_trans.brent_avg_t3",
       "cpi_trans.chain",
       "cpi_trans.cpi_impact_t5",
@@ -295,6 +307,7 @@
       "freight.hp_rotterdam",
       "freight.route",
       "freight.vs_2025",
+      "fx.ap_luc_tong_hop",
       "fx.forecast_ban",
       "fx.forecast_mua",
       "fx.nhnn_san",
@@ -308,6 +321,7 @@
       "fx.vcb_ban",
       "fx.vcb_mua",
       "fx.vcb_tienmat",
+      "gold.premium_sjc",
       "gold.sjc_ban",
       "gold.sjc_mua",
       "gold.tg_usd",
@@ -317,10 +331,10 @@
       "hormuz.kbc",
       "hormuz.kbd",
       "irp.du_bao_irp",
+      "irp.gap_1m",
       "irp.gap_tt1",
       "irp.gap_vnd_usd",
       "irp.ls_usd_fed",
-      "irp.reer_canhbao",
       "irp.thuc_te",
       "m2.abs_2025",
       "m2.asset_driven",
@@ -360,7 +374,9 @@
       "oil.xang_e5ron92",
       "oil.xang_ron95",
       "omo.bom_du_test",
+      "omo.co_cau_ky_han_omo",
       "omo.co_che",
+      "omo.dao_han_t12",
       "omo.fx_swap_182d",
       "omo.gap_swap_mkt",
       "omo.lailo_ngoaihoi_9t",
@@ -385,6 +401,7 @@
       "rates_tt1.nm_1_3t",
       "rates_tt1.nm_3_6t",
       "rates_tt1.real_rate",
+      "rates_tt1.thuc_te_6_12t",
       "rates_tt1.time_to_impact",
       "rates_tt1.tn_12t_dinh",
       "rates_tt1.tn_lon_6_12t",
@@ -392,11 +409,7 @@
       "rates_tt1.tran_ngan_han",
       "rates_tt1.vpbank_0611",
       "signals.khung_scorecard",
-      "signals.q2_du_bao_cpi",
-      "signals.q2_du_bao_ls",
-      "signals.q2_du_bao_ty_gia",
-      "signals.q4_q1_forecast",
-      "signals.trump_watch",
+      "signals.signal_b",
       "signals.tuan_nay",
       "transmission.cham_tuan",
       "transmission.chuoi",

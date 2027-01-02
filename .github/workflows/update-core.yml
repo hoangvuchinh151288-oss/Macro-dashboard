@@ -18,6 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Can lich su day du: tools/score.js --ghi-luc tim commit dau tien chua id du bao,
+          # va --check doi chieu moc ghi_luc voi commit that. Clone nong chi co 1 commit.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -33,6 +37,19 @@ jobs:
       - name: Lay du lieu CORE
         id: fetch
         run: python3 tools/fetch_core.py | tee /tmp/fetch.log
+
+      - name: Du bao tu dong hang ngay (mo hinh du_bao_tu_dong)
+        # Ghi them toi da 4 du bao vao forecasts.js (VCB ban, DXY, vang, Brent), chi khi
+        # co quan sat moi. Quy tac khai o tools/models.json -> du_bao_tu_dong.quy_tac.
+        # Loi o buoc nay khong duoc chan so moi fetch duoc: bao roi di tiep.
+        run: |
+          if node tools/du_bao_tu_dong.js && node tools/score.js --check > /tmp/score_check.log; then
+            echo "So du bao OK."
+          else
+            cat /tmp/score_check.log 2>/dev/null | grep -E "^LOI" || true
+            echo "::warning::du_bao_tu_dong hoac score --check loi, bo du bao lan nay"
+            git checkout -- forecasts.js
+          fi
 
       - name: Dong bo TIER_MAP voi models.json
         # Chan code: index.html phai dang dong bo voi tools/models.json.
@@ -57,13 +74,27 @@ jobs:
           # models_report.json cung phai vao: no la ban chup trang thai mo hinh,
           # check_models.py sinh lai moi lan chay. Khong commit thi ban trong repo
           # cu dan va noi sai ve tinh trang hien tai.
-          git add data.js history.js tools/last_run.json tools/models_report.json
+          git add data.js history.js forecasts.js tools/last_run.json tools/models_report.json
           if git diff --cached --quiet; then
             echo "Khong co thay doi, bo qua commit."
             exit 0
           fi
           SUM=$(python3 -c "import json;print(json.load(open('tools/last_run.json'))['summary'])")
           git commit -m "auto: cap nhat field CORE ($SUM)"
+          git push
+
+      - name: Ghi moc ghi_luc cho du bao vua commit
+        # Moc = commit dau tien chua id (cung ngay gio Viet Nam voi ngay_dat -> dung han).
+        # Phai la commit rieng vi moc tro toi commit truoc do.
+        run: |
+          node tools/score.js --ghi-luc
+          git add forecasts.js
+          if git diff --cached --quiet; then
+            echo "Khong co moc moi."
+            exit 0
+          fi
+          node tools/score.js --check > /tmp/score_check.log || { cat /tmp/score_check.log; exit 1; }
+          git commit -m "auto: ghi moc ghi_luc cho du bao tu dong"
           git push
 
       - name: Doi chieu hop dong mo hinh (bao cao, chua chan)

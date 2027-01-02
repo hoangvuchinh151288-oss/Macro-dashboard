@@ -679,7 +679,6 @@ document.getElementById('panel-yc').innerHTML=`
       ${drow('Chênh LS huy động TT1 − Fed funds (không phải Gap CCS)','+'+v(D.irp.gap_tt1)+'%','r',n(D.irp.gap_tt1).substring(0,90))}
       ${drow('Thực tế',v(D.irp.thuc_te),'g',n(D.irp.thuc_te))}
       ${drow('Độ lệch CIP (gap swap − gap LNH cùng kỳ hạn)',v(D.irp.du_bao_irp),'b',n(D.irp.du_bao_irp))}
-      ${drow('⚠️ Cảnh báo REER',v(D.irp.reer_canhbao),'r',u(D.irp.reer_canhbao)+' · '+n(D.irp.reer_canhbao))}
     </div>
   </div>
   ${drow('TPCP 10 năm',v(D.yield_curve.tpcp_10y)+'%/năm','','HNX')}`;
@@ -1436,15 +1435,9 @@ document.getElementById('panel-signals').innerHTML=`
   <div class="g4" style="gap:8px;margin-bottom:10px">
     ${mbox('Tuần theo dõi',v(D.signals.tuan_nay),n(D.signals.tuan_nay),'y')}
     ${mbox('Signal B — điều kiện thắt (tự tính)',v(D.signals.signal_b),u(D.signals.signal_b)+' · '+n(D.signals.signal_b),'r')}
-    ${mbox('⚡ Trump Watch',v(D.signals.trump_watch),n(D.signals.trump_watch),'r')}
-    ${mbox('Dự báo tỷ giá (cập nhật '+u(D.signals.q2_du_bao_ty_gia)+')',v(D.signals.q2_du_bao_ty_gia),n(D.signals.q2_du_bao_ty_gia),'y')}
-    ${mbox('Dự báo lãi suất (cập nhật '+u(D.signals.q2_du_bao_ls)+')',v(D.signals.q2_du_bao_ls),n(D.signals.q2_du_bao_ls),'y')}
   </div>
-  <div class="co co-y"><strong>Dự báo CPI (bản đặt 17/5, đối chiếu thực tế 25/8):</strong> ${v(D.signals.q2_du_bao_cpi)}</div>
   <div class="co co-b" style="margin-top:8px"><strong>📊 ĐỘ CHÍNH XÁC (tính từ bảng chấm điểm):</strong> ${(()=>{const o=calcOverall(D.scorecard.weeks);return `${o.total_hits}/${o.total_forecasts} = ${o.accuracy_pct}% · ${o.pending} dự báo chưa chấm`;})()}</div>
-  <div style="color:var(--dim2);font-size:10px;margin-top:6px;line-height:1.65">Phân tích theo khung lý thuyết, viết tay ngày ${u(D.signals.khung_scorecard)}: ${v(D.signals.khung_scorecard)} · ${n(D.signals.khung_scorecard)}</div>
-  <div class="co co-r" style="margin-top:8px"><strong>⭐ DỰ BÁO Q4/2026 – Q1/2027 (đặt 31/8):</strong> ${v(D.signals.q4_q1_forecast)}</div>
-  <div style="color:var(--dim2);font-size:10px;margin-top:6px;line-height:1.65">${n(D.signals.q4_q1_forecast)}</div>`;
+  <div style="color:var(--dim2);font-size:10px;margin-top:6px;line-height:1.65">Phân tích theo khung lý thuyết, viết tay ngày ${u(D.signals.khung_scorecard)}: ${v(D.signals.khung_scorecard)} · ${n(D.signals.khung_scorecard)}</div>`;
 
 // XI-B. BANG THEO DOI GIA DINH NEN
 document.getElementById('panel-assumptions').innerHTML = (()=>{
@@ -1833,7 +1826,7 @@ function renderLedger(){
   const r=SCORE.cham(FC,H);
   const vn=iso=>iso?iso.split('-').reverse().join('/'):'';
   const so=(x,d)=>x==null?'—':x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
-  const ten={emp:'Chênh tự do − VCB (mô hình emp)',kb_hormuz:'Brent (khung KB Hormuz)',turn_basis:'O/N 31/12 (hiệu ứng chuyển năm)',cpi_passthrough:'CPI (truyền dẫn giá dầu)'};
+  const ten={emp:'Chênh tự do − VCB (mô hình emp)',kb_hormuz:'Brent (khung KB Hormuz)',turn_basis:'O/N 31/12 (hiệu ứng chuyển năm)',cpi_passthrough:'CPI (truyền dẫn giá dầu)','du_bao_tu_dong:vcb_ban':'VCB bán (dự báo tự động hằng ngày)','du_bao_tu_dong:dxy':'DXY (dự báo tự động hằng ngày)','du_bao_tu_dong:gold':'Vàng thế giới (dự báo tự động hằng ngày)','du_bao_tu_dong:brent':'Brent (dự báo tự động hằng ngày)'};
   const nhan=k=>ten[k]||(k.indexOf('field:')===0?k.slice(6)+' (chưa gắn mô hình)':k);
   const mauU=u=>u==null?'var(--dim2)':u<1?'var(--ok)':'var(--red)';
   const Q=SCORE.CHON_LOC;
@@ -1925,8 +1918,7 @@ const TIER_MAP = {
              'omo.mua_spot_25500','omo.trang_thai','ppp_war.war_premium','rates_tt1.big4_6_12t','rates_tt1.nm_1_3t','rates_tt1.nm_3_6t',
              'rates_tt1.real_rate','rates_tt1.thuc_te_6_12t','rates_tt1.tn_12t_dinh','rates_tt1.tn_lon_6_12t','rates_tt1.tn_vua_6_12t',
              'signals.khung_scorecard','signals.signal_b','signals.tuan_nay','transmission.chuoi','transmission.doanh_so','transmission.he_so',
-             'transmission.ty_trong','transmission.vs_omo','yield_curve.m1','yield_curve.m3','yield_curve.m6','yield_curve.on',
-             'yield_curve.w1']
+             'transmission.ty_trong','transmission.vs_omo','yield_curve.m1','yield_curve.on','yield_curve.w1']
   },
   MONTHLY: {  // nguong 35 ngay — cong bo hang thang
     days: 35,
@@ -1939,7 +1931,7 @@ const TIER_MAP = {
              'omo.luu_hanh_truoc','omo.trangthai_usd_q3','ppp_war.iea_offset','rates_tt1.cv9608','rates_tt1.cv9736','rates_tt1.lc_noidia',
              'rates_tt1.ldr','rates_tt1.ldr_big4','rates_tt1.ldr_tu_nhan','rates_tt1.nhan_xet','rates_tt1.vpbank_0611','transmission.usd_shift',
              'trump.fed_signal','trump.hormuz_plan','trump.iran_policy','trump.market_risk','trump.oil_action','trump.tariff_status',
-             'trump.vector','trump.watch_next','yield_curve.shape','yield_curve.tpcp_10y','yield_curve.w2']
+             'trump.vector','trump.watch_next','yield_curve.m3','yield_curve.m6','yield_curve.shape','yield_curve.tpcp_10y','yield_curve.w2']
   },
   QUARTERLY: {  // nguong 100 ngay — cong bo theo quy
     days: 100,

@@ -16,7 +16,7 @@ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const FC = load(rd('forecasts.js'), 'FC');
 const H = load(rd('history.js'), 'H');
 const S = require(path.join(ROOT, 'score.js'));
-const models = JSON.parse(rd('tools/models.json')).models;
+const MJ = JSON.parse(rd('tools/models.json')), models = MJ.models, daBo = MJ.da_bo || {};
 const loi = [], canh = [];
 
 // ---- 1. Cau truc tung dong
@@ -29,7 +29,15 @@ for (const e of FC.du_bao) {
   if (ids.has(e.id)) loi.push(`${e.id}: trung id`); ids.add(e.id);
   if (!ISO.test(e.ngay_dat) || !ISO.test(e.ngay_dich)) loi.push(`${e.id}: ngay khong dung dang YYYY-MM-DD`);
   if (e.ngay_dich < e.ngay_dat) loi.push(`${e.id}: ngay_dich truoc ngay_dat`);
-  if (e.model_id != null && !models[e.model_id]) loi.push(`${e.id}: model_id "${e.model_id}" khong co trong tools/models.json`);
+  if (e.model_id != null && !models[e.model_id] && !daBo[e.model_id]) loi.push(`${e.id}: model_id "${e.model_id}" khong co trong tools/models.json (models hoac da_bo)`);
+  // Ngung dat du bao (02/01/2027): mo hinh co ngung_du_bao, mo hinh da chuyen sang da_bo, field trong scorecard.ngung_du_bao_field
+  { const mh = e.model_id != null ? models[e.model_id] : null, ng = mh && mh.ngung_du_bao ? mh.ngung_du_bao.tu_ngay : null;
+    if (ng && e.ngay_dat >= ng) loi.push(`${e.id}: mo hinh ${e.model_id} ngung dat du bao tu ${ng} (models.json -> ngung_du_bao)`);
+    const db = e.model_id != null && !mh ? daBo[e.model_id] : null;
+    if (db && db.ngay_bo && e.ngay_dat >= db.ngay_bo) loi.push(`${e.id}: mo hinh ${e.model_id} da chuyen sang da_bo ngay ${db.ngay_bo}, khong dat du bao moi`);
+    const nf = e.model_id == null ? (((models.scorecard || {}).ngung_du_bao_field) || {})[e.field] : null;
+    if (nf && nf.tu_ngay && e.ngay_dat >= nf.tu_ngay) loi.push(`${e.id}: field ${e.field} ngung dat du bao tu ${nf.tu_ngay} (scorecard.ngung_du_bao_field)`); }
+  if (e.nhom != null && !(typeof e.nhom === 'string' && e.model_id != null && e.nhom.indexOf(e.model_id + ':') === 0)) loi.push(`${e.id}: nhom "${e.nhom}" phai bat dau bang model_id + ":"`);
   if (e.bien != null && !H[e.bien]) loi.push(`${e.id}: bien "${e.bien}" khong co trong history.js`);
   if (e.loai === 'khoang') {
     if (!(e.thap <= e.cao)) loi.push(`${e.id}: thap > cao`);
@@ -118,18 +126,18 @@ const mc = x => (x.chi_mo_hinh + x.chi_nen) ? `${x.chi_mo_hinh}/${x.chi_nen}` : 
 console.log(`BANG DIEM SO DU BAO (${r.ngay}) — ${FC.du_bao.length} du bao, ${FC.ket_qua.length} ket qua, ${(FC.ghi_luc || []).length} moc ghi`);
 console.log(`Nen giu nguyen = gia tri history.js cuoi cung <= ngay dat. Dung han = commit dau tien <= ngay dat + ${S.CHON_LOC.tre_toi_da_ngay} ngay.`);
 const dau = 'n  cho thieu | khoang trung nen_tr phu   MAE      MAE_nen  U     IS      hep MH/nen | xs Brier chuan';
-const dong = (k, x) => k.padEnd(22) + String(x.n).padEnd(3) + String(x.cho).padEnd(4) + String(x.thieu).padEnd(6) + '| ' +
+const dong = (k, x) => k.padEnd(24) + String(x.n).padEnd(3) + String(x.cho).padEnd(4) + String(x.thieu).padEnd(6) + '| ' +
     String(x.n_khoang).padEnd(7) + String(x.trung).padEnd(6) + String(x.trung_nen).padEnd(7) + f(x.phu, 2).padEnd(6) + f(x.mae, 2).padEnd(9) + f(x.mae_nen, 2).padEnd(9) +
     f(x.u, 2).padEnd(6) + f(x.is_tb, 1).padEnd(8) + String(x.hep).padEnd(4) + mc(x).padEnd(7) + '| ' + String(x.n_xs).padEnd(3) + f(x.brier_tb, 3).padEnd(6) + f(x.brier_chuan_tb, 3).padEnd(6);
 // Dong TONG khong cong MAE/IS vi moi bien mot don vi (dong, USD, %)
 const boTong = t => Object.assign({}, t, { mae: null, mae_nen: null, u: null, is_tb: null });
 console.log('\n[A] CHI DONG GHI DUNG HAN — dung cho ket luan');
-console.log('nhom'.padEnd(22) + dau + '| ket luan');
+console.log('nhom'.padEnd(24) + dau + '| ket luan');
 const tenNhom = Object.keys(r.nhom);
 for (const k of tenNhom) { const x = r.nhom_dung_han[k] || S.cham({ meta: FC.meta, du_bao: [], ket_qua: [] }, H).tong_dung_han; console.log(dong(k, x) + '| ' + kl(k, x)); }
 console.log(dong('TONG', boTong(r.tong_dung_han)));
 console.log('\n[B] MOI DONG, KE CA GHI BU MUON — chi tham khao');
-console.log('nhom'.padEnd(22) + dau + '| ghi muon');
+console.log('nhom'.padEnd(24) + dau + '| ghi muon');
 for (const k of tenNhom) console.log(dong(k, r.nhom[k]) + '| ' + r.nhom[k].ghi_muon);
 console.log(dong('TONG', boTong(r.tong)) + '| ' + r.tong.ghi_muon);
 const lech = r.tung_dong.filter(d => d.trung_ghi_nhan != null && d.trung_ghi_nhan !== d.trung_so).map(d => d.id);

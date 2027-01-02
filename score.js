@@ -56,7 +56,7 @@
 
   function chamMot(e, kq, H, homNay, meta, gl) {
     var tt = thucTe(e, kq, H, homNay, meta), m = moc(e, gl),
-        r = { id: e.id, nhom: e.model_id || ('field:' + e.field), loai: e.loai, trang_thai: tt.trang_thai, tre_ghi: m.tre_ghi, dung_han: m.dung_han };
+        r = { id: e.id, nhom: e.nhom || e.model_id || ('field:' + e.field), loai: e.loai, trang_thai: tt.trang_thai, tre_ghi: m.tre_ghi, dung_han: m.dung_han };
     if (tt.trang_thai !== 'co') return r;
     if (e.loai === 'xac_suat') {
       if (!tt.pa) { r.trang_thai = 'thieu'; return r; }

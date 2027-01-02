@@ -103,7 +103,12 @@
       "tan_suat": "CORE",
       "cham_diem": "so bien dong fx.nhnn_tc 5 phien sau dau hieu EMP",
       "chuan_so_sanh": "giu_nguyen",
-      "ghi_chu": "[GD3 11/12] Doi ten tu \"Exchange Market Pressure\". Day la chenh gia, khong phai chi so EMP hoc thuat (Girton-Roper 1977: % thay doi ty gia + % thay doi du tru ngoai hoi). Chua dung chi so hoc thuat vi NHNN khong cong bo du tru ngoai hoi hang thang. Giu id emp va field fx.spread_emp de khong vo forecasts.js va history.js. [Kiem dinh 11/12] Ha xuong dung_thuong. Truc chinh ty gia la ap_luc_ty_gia; chenh lech nay la mot trong ba thanh phan cua no. Giu id emp vi 11 dong forecasts.js."
+      "ghi_chu": "[GD3 11/12] Doi ten tu \"Exchange Market Pressure\". Day la chenh gia, khong phai chi so EMP hoc thuat (Girton-Roper 1977: % thay doi ty gia + % thay doi du tru ngoai hoi). Chua dung chi so hoc thuat vi NHNN khong cong bo du tru ngoai hoi hang thang. Giu id emp va field fx.spread_emp de khong vo forecasts.js va history.js. [Kiem dinh 11/12] Ha xuong dung_thuong. Truc chinh ty gia la ap_luc_ty_gia; chenh lech nay la mot trong ba thanh phan cua no. Giu id emp vi 11 dong forecasts.js. [02/01/2027] Ngung dat du bao moi (ngung_du_bao).",
+      "ngung_du_bao": {
+        "tu_ngay": "2027-01-02",
+        "ly_do": "Anh Chinh chon 02/01/2027 (ra soat mo hinh). Nhom ghi dung han: trung 4/10, giu nguyen trung 6/10, U 1,12 (tools/score.js 02/01/2027). Chenh tu do - VCB van tinh hang ngay va la thanh phan cua ap_luc_ty_gia; chi ngung dat du bao moi. 14 dong cu trong forecasts.js giu nguyen.",
+        "kiem_tra": "tools/score.js --check bao LOI neu co du bao model_id emp dat tu ngay nay"
+      }
     },
     "gap_ccs": {
       "ten": "Gap CCS - chenh lai suat lien ngan hang VND/USD cung ky han",
@@ -117,7 +122,9 @@
       ],
       "input_phu": [
         "yield_curve.w2",
-        "yield_curve.shape"
+        "yield_curve.shape",
+        "yield_curve.m3",
+        "yield_curve.m6"
       ],
       "output": [
         "irp.gap_1m",
@@ -127,7 +134,7 @@
       "nguong": "Nguong chi ap cho irp.gap_1m: duoi 1,0 = ap luc chuyen sang ty gia; 1,0-3,0 = trung tinh; tren 3,0 = carry hap dan. irp.gap_vnd_usd (O/N) chi de theo doi, khong cham nguong vi O/N dao dong 0,15-3,56 trong 1 tuan (30/11-07/12).",
       "tan_suat": "WEEKLY",
       "cham_diem": "so gap 1M du bao voi gap 1M tinh tu quote phien ke tiep",
-      "ghi_chu": "Tan suat theo input cham nhat: duong cong 3M/6M chi co quote tuan, du O/N co hang ngay. Muon theo doi O/N hang ngay thi tach mo hinh gap_ccs_on rieng. [GD3 11/12] Bo irp.gap_tt1 va tham so irp.ls_usd_fed khoi mo hinh nay: chenh TT1 - Fed funds la chi phi von, chuyen sang cof_4tang. irp.thuc_te chi co USD O/N, 1 tuan, 2 tuan, 1M nen Gap CCS chi tinh duoc den 1M. [Kiem dinh 11/12] Tach irp.gap_1m khoi irp.gap_vnd_usd: truoc day nguong khai cho 1M nhung field dau ra luu O/N (0,15 ngay 07/12, doc thanh 'ap luc'), trong khi gap 1M = 7,20 - 4,07 = 3,13 (carry). Bo yield_curve.m3/m6 khoi input vi chan USD chi co den 1M; bo omo.gap_swap_mkt khoi output vi do la quote desk va la input cua irp_covered.",
+      "ghi_chu": "Tan suat theo input cham nhat: duong cong 3M/6M chi co quote tuan, du O/N co hang ngay. Muon theo doi O/N hang ngay thi tach mo hinh gap_ccs_on rieng. [GD3 11/12] Bo irp.gap_tt1 va tham so irp.ls_usd_fed khoi mo hinh nay: chenh TT1 - Fed funds la chi phi von, chuyen sang cof_4tang. irp.thuc_te chi co USD O/N, 1 tuan, 2 tuan, 1M nen Gap CCS chi tinh duoc den 1M. [Kiem dinh 11/12] Tach irp.gap_1m khoi irp.gap_vnd_usd: truoc day nguong khai cho 1M nhung field dau ra luu O/N (0,15 ngay 07/12, doc thanh 'ap luc'), trong khi gap 1M = 7,20 - 4,07 = 3,13 (carry). Bo yield_curve.m3/m6 khoi input vi chan USD chi co den 1M; bo omo.gap_swap_mkt khoi output vi do la quote desk va la input cua irp_covered. [02/01/2027] Them yield_curve.m3, m6 vao input_phu khi chuyen turn_basis sang da_bo: hai bac nay van hien tren trang va van can kiem tuoi, nhung khong vao nguong cham.",
       "chuan_so_sanh": "giu_nguyen"
     },
     "cd_macro": {
@@ -757,27 +764,6 @@
         "m2.abs_2025"
       ]
     },
-    "turn_basis": {
-      "ten": "Hieu ung chuyen nam tren duong cong ky han",
-      "nhom": "it_dung",
-      "cong_thuc": "phan bu ky han chua thoi diem 31/12",
-      "input": [
-        "yield_curve.m1",
-        "yield_curve.m3",
-        "yield_curve.m6"
-      ],
-      "input_phu": [],
-      "output": [],
-      "chieu_dau": "turn di chuyen vao bac ngan hon khi gan cuoi nam",
-      "nguong": "theo doi bac 1M tu 01/12",
-      "tan_suat": "WEEKLY",
-      "cham_diem": "cham qua forecasts.js: 3 du bao khoang O/N ngay 31/12/2026 (on_3112, on_3112_REV, on_3112_R2, model_id turn_basis), score.js cham voi yield_curve.on ngay 31/12",
-      "chuan_so_sanh": "cung_ky_nam_truoc",
-      "doi_chieu": [
-        "yield_curve.on"
-      ],
-      "ghi_chu": "[Kiem dinh 11/12] Khong xoa duoc vi 3 dong forecasts.js mang model_id nay (tools/score.js bao loi neu thieu). Giu nhom it_dung; quy tac cham da ghi."
-    },
     "scorecard": {
       "ten": "Vong phan hoi - cham diem du bao",
       "nhom": "vong_phan_hoi",
@@ -815,7 +801,14 @@
         "forecasts.js",
         "history.js",
         "score.js"
-      ]
+      ],
+      "ngung_du_bao_field": {
+        "_doc": "Du bao khong gan model_id (model_id null) cho cac field duoi day khong duoc dat tu tu_ngay. tools/score.js --check bao LOI.",
+        "fed.rate_range": {
+          "tu_ngay": "2027-01-02",
+          "ly_do": "Anh Chinh chon 02/01/2027. Du bao xac suat Fed tu dat: Brier 0,422 so voi CME cung thoi diem 0,071 tren 2 lan (tools/score.js 02/01/2027). Ky vong lai suat Fed lay tu thi truong (fed.prob_hold, CME FedWatch) lam du lieu, khong dat du bao rieng. 2 dong cu giu nguyen."
+        }
+      }
     },
     "gold_premium": {
       "ten": "Chenh lech vang SJC so voi gia the gioi quy doi",
@@ -859,9 +852,99 @@
       "chieu_dau": "TC tang = NHNN dieu chinh huong VND yeu di; tran dich cung chieu",
       "nguong": "khong co nguong rieng; la moc cho cac mo hinh khac (emp, irp_covered)",
       "tan_suat": "CORE",
-      "cham_diem": "khong cham: phep tinh co hoc, khong dua ra du bao",
+      "cham_diem": "khong cham: phep tinh co hoc. Tu 02/01/2027 khong gan du bao TC vao mo hinh nay (ngung_du_bao).",
       "chuan_so_sanh": "giu_nguyen",
-      "ghi_chu": "[11/12/2026] Tach thanh mo hinh rieng theo _quy_tac_tan_suat de dat fx.nhnn_tc o CORE (nguong 2 ngay). Truoc day TC chi nam trong doi_chieu cua emp va input_phu cua irp_covered nen bi ap nguong 35 ngay, trong khi NHNN cong bo moi ngay lam viec. TC van nhap tay (sbv.gov.vn); sang thu Hai so thu Sau da 3 ngay nen se bao do cho den khi nhap."
+      "ghi_chu": "[11/12/2026] Tach thanh mo hinh rieng theo _quy_tac_tan_suat de dat fx.nhnn_tc o CORE (nguong 2 ngay). Truoc day TC chi nam trong doi_chieu cua emp va input_phu cua irp_covered nen bi ap nguong 35 ngay, trong khi NHNN cong bo moi ngay lam viec. TC van nhap tay (sbv.gov.vn); sang thu Hai so thu Sau da 3 ngay nen se bao do cho den khi nhap.",
+      "ngung_du_bao": {
+        "tu_ngay": "2027-01-02",
+        "ly_do": "Anh Chinh chon 02/01/2027. Du bao TC gan model_id nay thuc chat la giu nguyen co dai: trung 2/2, giu nguyen trung 2/2, U 1,02 (tools/score.js 02/01/2027). Mo hinh chi con tinh tran +5%. Du bao TC dat lai khi co mo hinh TC rieng (de xuat muc 4 ban ra soat 02/01/2027).",
+        "kiem_tra": "tools/score.js --check bao LOI neu co du bao model_id bien_do_nhnn dat tu ngay nay"
+      }
+    },
+    "du_bao_tu_dong": {
+      "ten": "Du bao tu dong hang ngay cho bien da tu lay (VCB ban, DXY, vang the gioi, Brent)",
+      "nhom": "vong_phan_hoi",
+      "cong_thuc": "tools/du_bao_tu_dong.js, chay trong job update-core sau fetch_core.py. Moi bien mot dang diem co dinh (quy_tac.bien.*.dang) va khoang = max(san_1_tuan x can(h/7), phan vi 80% |thay doi h ngay| trong cua_so_bien_dong_ngay truoc nen). Chi dat khi co quan sat moi hon nen cua du bao tu dong truoc.",
+      "input": [],
+      "input_phu": [],
+      "output": [],
+      "doi_chieu": [
+        "fx.vcb_ban",
+        "dxy.value",
+        "gold.tg_usd",
+        "oil.brent"
+      ],
+      "nguon_ngoai": [
+        "history.js",
+        "forecasts.js"
+      ],
+      "chieu_dau": "khong ap dung: mo hinh thong ke, khong co co che kinh te",
+      "nguong": "khong co",
+      "tan_suat": "CORE",
+      "cham_diem": "khoang 80%, ky han 7 ngay, cham qua forecasts.js va score.js theo nhom du_bao_tu_dong:<bien>; chuan giu nguyen cung ngay dat. Ket luan theo scorecard.quy_tac_chon_loc (>= 20 lan cham dung han, U < 1, trung >= 50%).",
+      "chuan_so_sanh": "giu_nguyen",
+      "quy_tac": {
+        "_doc": "Khai mot noi. tools/du_bao_tu_dong.js doc truc tiep tu day. Sua o day la doi mo hinh: ghi ngay sua vao ghi_chu, vi cac du bao sau ngay sua khong con cung mo hinh voi du bao truoc.",
+        "ky_han_ngay": 7,
+        "cua_so_tb_ngay": 28,
+        "so_diem_toi_thieu": 5,
+        "he_so_hoi_quy": 0.3,
+        "he_so_xu_huong": 0.5,
+        "cua_so_bien_dong_ngay": 120,
+        "bien": {
+          "vcb_ban": {
+            "field": "fx.vcb_ban",
+            "dang": "hoi_quy_tb",
+            "tuoi_nen_toi_da": 3,
+            "so_le": 0
+          },
+          "dxy": {
+            "field": "dxy.value",
+            "dang": "xu_huong",
+            "tuoi_nen_toi_da": 3,
+            "so_le": 2
+          },
+          "gold": {
+            "field": "gold.tg_usd",
+            "dang": "hoi_quy_tb",
+            "tuoi_nen_toi_da": 3,
+            "so_le": 2
+          },
+          "brent": {
+            "field": "oil.brent",
+            "dang": "hoi_quy_tb",
+            "tuoi_nen_toi_da": 10,
+            "so_le": 2
+          }
+        }
+      },
+      "kiem_tra_trong_mau": {
+        "ngay": "02/01/2027",
+        "du_lieu": "history.js den 31/12/2026, ky han 7 ngay, diem dich trong [t+4, t+7]",
+        "ket_qua_U": {
+          "vcb_ban": {
+            "n": 104,
+            "hoi_quy_tb": 0.989,
+            "xu_huong": 1.132
+          },
+          "dxy": {
+            "n": 30,
+            "hoi_quy_tb": 1.322,
+            "xu_huong": 0.813
+          },
+          "gold": {
+            "n": 35,
+            "hoi_quy_tb": 0.896,
+            "xu_huong": 0.928
+          },
+          "brent": {
+            "n": 1,
+            "ghi_chu": "khong du diem; dung hoi_quy_tb mac dinh"
+          }
+        },
+        "ket_luan": "Dang cua moi bien chon SAU khi xem ket qua trong mau, mau nho, cac du bao 7 ngay chong lan nhau. Day khong phai bang chung ky nang. Ket luan chi tu du bao ngoai mau ghi dung han tu 02/01/2027."
+      },
+      "ghi_chu": "Them 02/01/2027 theo de xuat muc 1 ban ra soat mo hinh (anh Chinh chon). Muc dich: du mau 20 lan cham sau khoang 4 tuan cho cac bien tu lay, thay vi 1 du bao moi tuan. Du bao chong lan (dat hang ngay, ky han 7 ngay) nen 20 lan cham khong doc lap nhu 20 tuan rieng biet. Brent: chuoi EIA cong bo tre 2-7 ngay nen nen co the cu den 10 ngay; diem dich cham khi EIA co so."
     }
   },
   "da_bo": {
@@ -915,6 +998,32 @@
         "cham_diem": "chua co",
         "trang_thai": "THIEU NGUON - da hai lan phai dung ty gia song phuong VND/USD thay the va phai tu dinh chinh",
         "chuan_so_sanh": "giu_nguyen"
+      }
+    },
+    "turn_basis": {
+      "ly_do": "Anh Chinh chon 02/01/2027. Mo hinh khong co output va khong co quy tac cham rieng ngoai 3 du bao O/N ngay 31/12/2026 (on_3112, on_3112_REV, on_3112_R2). Ba du bao nay can dung so O/N ngay 31/12 (sai_lech_ngay 0); history.js moi co den 28/12 nen dang thieu ket qua. 3 dong giu nguyen trong forecasts.js va van cham duoc khi nhap so O/N 31/12. tools/score.js chap nhan model_id nam trong da_bo nhung bao LOI neu co du bao moi dat tu ngay_bo.",
+      "ngay_bo": "2027-01-02",
+      "field_lien_quan": [],
+      "ban_khai_cu": {
+        "ten": "Hieu ung chuyen nam tren duong cong ky han",
+        "nhom": "it_dung",
+        "cong_thuc": "phan bu ky han chua thoi diem 31/12",
+        "input": [
+          "yield_curve.m1",
+          "yield_curve.m3",
+          "yield_curve.m6"
+        ],
+        "input_phu": [],
+        "output": [],
+        "chieu_dau": "turn di chuyen vao bac ngan hon khi gan cuoi nam",
+        "nguong": "theo doi bac 1M tu 01/12",
+        "tan_suat": "WEEKLY",
+        "cham_diem": "cham qua forecasts.js: 3 du bao khoang O/N ngay 31/12/2026 (on_3112, on_3112_REV, on_3112_R2, model_id turn_basis), score.js cham voi yield_curve.on ngay 31/12",
+        "chuan_so_sanh": "cung_ky_nam_truoc",
+        "doi_chieu": [
+          "yield_curve.on"
+        ],
+        "ghi_chu": "[Kiem dinh 11/12] Khong xoa duoc vi 3 dong forecasts.js mang model_id nay (tools/score.js bao loi neu thieu). Giu nhom it_dung; quy tac cham da ghi."
       }
     }
   },

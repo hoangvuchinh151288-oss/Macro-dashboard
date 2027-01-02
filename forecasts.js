@@ -38,8 +38,11 @@ meta: {
   "tudo_ban": 270,
   "emp": 259,
   "brent": 8,
-  "on": 3.29
+  "on": 3.29,
+  "dxy": 1.11,
+  "gold": 118
  },
+ "_san_them": "dxy va gold them 02/01/2027 cung cach tinh (phan vi 80% |thay doi 7 ngay| tren history.js den 31/12/2026: dxy 40 cap, gold 42 cap) khi bat dau du bao tu dong (models.json du_bao_tu_dong).",
  "_san": "Nua do rong khoang phai >= san_1_tuan x can(so ngay tu ngay_dat den ngay_dich / 7). San = phan vi 80% cua |thay doi 1 tuan| tren chuoi lich su git cua data.js 03-12/2026 (tinh 11/12/2026). Ap cho du bao dat tu ngay hieu_luc; hep hon san phai ghi ly_do_hep.",
  "hieu_luc": "2026-12-12",
  "sai_lech_ngay_mac_dinh": 3,
