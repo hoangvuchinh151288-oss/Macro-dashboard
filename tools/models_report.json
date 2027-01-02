@@ -36,21 +36,6 @@
       "input_thieu": [],
       "input_qua_han": []
     },
-    "cd_macro": {
-      "ten": "C/D Macro - ty le tin dung tren huy dong cap he thong",
-      "nhom": "truc_chinh",
-      "trang_thai": "CANH BAO",
-      "do_tin_cay_tran": "bao_chi",
-      "tuoi_input_cu_nhat": 59,
-      "nguong_tuoi": 35,
-      "input_thieu": [],
-      "input_qua_han": [
-        "m2.abs_2025(50d)",
-        "m2.yoy_2025(50d)",
-        "rates_tt1.ldr_big4(59d)",
-        "rates_tt1.ldr_tu_nhan(59d)"
-      ]
-    },
     "kb_hormuz": {
       "ten": "Khung kich ban Iran - Hormuz (KB-A/B/C/D)",
       "nhom": "truc_chinh",
@@ -203,18 +188,6 @@
         "transmission.ty_trong(63d)"
       ]
     },
-    "dong_tien_rong": {
-      "ten": "Inside/outside money - dong tien rong vao he thong",
-      "nhom": "dung_thuong",
-      "trang_thai": "KHONG DU",
-      "do_tin_cay_tran": "bao_chi",
-      "tuoi_input_cu_nhat": 134,
-      "nguong_tuoi": 35,
-      "input_thieu": [],
-      "input_qua_han": [
-        "m2.nfa_dtnh(134d)"
-      ]
-    },
     "scorecard": {
       "ten": "Vong phan hoi - cham diem du bao",
       "nhom": "vong_phan_hoi",
@@ -259,10 +232,20 @@
       "nguong_tuoi": 2,
       "input_thieu": [],
       "input_qua_han": []
+    },
+    "tin_dung_m2": {
+      "ten": "Tin dung, M2 va gioi han thanh khoan he thong",
+      "nhom": "truc_chinh",
+      "trang_thai": "CHAY",
+      "do_tin_cay_tran": "bao_chi",
+      "tuoi_input_cu_nhat": 10,
+      "nguong_tuoi": 35,
+      "input_thieu": [],
+      "input_qua_han": []
     }
   },
   "field": {
-    "tong": 170,
+    "tong": 173,
     "giu": [
       "bop.bop_q1",
       "bop.bop_vs_trade",
@@ -336,22 +319,23 @@
       "irp.gap_vnd_usd",
       "irp.ls_usd_fed",
       "irp.thuc_te",
-      "m2.abs_2025",
       "m2.asset_driven",
       "m2.bds_co_cau",
+      "m2.chi_tieu_tin_dung",
       "m2.co_che",
       "m2.fed_framework",
       "m2.global_bond",
       "m2.lcr_nsfr",
       "m2.multi_mismatch",
-      "m2.net_money_flow",
       "m2.nfa_dtnh",
       "m2.outside_money_flow",
-      "m2.room_tindung",
       "m2.tga_tgkb",
+      "m2.tien_gui_tctd",
+      "m2.tin_dung_m2",
+      "m2.tin_dung_ytd",
+      "m2.tong_ptt",
       "m2.tt50_dunno",
       "m2.wf_gtcg",
-      "m2.yoy_2025",
       "nsnn.chi_2t",
       "nsnn.co_che",
       "nsnn.dong_kbnn",
@@ -396,6 +380,7 @@
       "rates_tt1.lc_noidia",
       "rates_tt1.ldr",
       "rates_tt1.ldr_big4",
+      "rates_tt1.ldr_nhnn",
       "rates_tt1.ldr_tu_nhan",
       "rates_tt1.nhan_xet",
       "rates_tt1.nm_1_3t",
@@ -407,6 +392,7 @@
       "rates_tt1.tn_lon_6_12t",
       "rates_tt1.tn_vua_6_12t",
       "rates_tt1.tran_ngan_han",
+      "rates_tt1.von_nh_tdh",
       "rates_tt1.vpbank_0611",
       "signals.khung_scorecard",
       "signals.signal_b",

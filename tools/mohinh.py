@@ -14,6 +14,7 @@ Mo hinh trong file:
   premium_sjc    chenh vang SJC so gia the gioi quy doi (models.json -> gold_premium)
   cpi_nhom       tong hop CPI tu 11 nhom theo quyen so GSO (models.json -> cpi_nhom)
   signal_b       dieu kien that chinh sach B1/B2/B3 (models.json -> signal_b)
+  tin_dung_m2    tin dung, M2, LDR, von ngan han cho vay TDH (models.json -> tin_dung_m2)
 """
 import datetime
 
@@ -222,6 +223,67 @@ def backtest(H, buoc=5, nguong_tang=0.1):
         trung += (du_bao == tang)
         trung_rw += (not tang)
     return {'n': n, 'trung': trung, 'trung_buoc_ngau_nhien': trung_rw, 'so_lan_bao_cao': co_tin_hieu}
+
+
+# ------------------------------------------------------------ Tin dung va M2
+# Tran phap ly dung de tinh du dia. Sua o day phai sua models.json -> tin_dung_m2.tham_so_phap_ly.
+TRAN_LDR = 85.0       # ty le du no cho vay / tong tien gui, TT22/2019 (NHTM)
+TRAN_VON_TDH = 40.0   # ty le von ngan han cho vay trung dai han, TT25/2026 tu 01/07/2026
+
+
+def doc_ty_le_ky(txt):
+    """'+9,73% (T10/2026)' -> (9.73, (2026, 10)); '+15,5% (21/12/2026)' -> (15.5, (2026, 12)).
+    Khong doc duoc -> (None, None)."""
+    import re
+    m = re.search(r'([+\-\u2212]?\d+(?:,\d+)?)\s*%\s*\((?:T(\d{1,2})/(\d{4})|(\d{1,2})/(\d{1,2})/(\d{4}))\)', str(txt or ''))
+    if not m:
+        return None, None
+    v = float(m.group(1).replace('\u2212', '-').replace(',', '.'))
+    ky = (int(m.group(3)), int(m.group(2))) if m.group(2) else (int(m.group(6)), int(m.group(5)))
+    return v, ky
+
+
+def doc_chi_tieu(txt, nam):
+    """'2026: ~15% · 2027: chua cong bo' -> 15.0 voi nam 2026, None voi nam 2027."""
+    import re
+    m = re.search(r'%d:\s*~?\s*(\d+(?:,\d+)?)\s*%%' % nam, str(txt or ''))
+    return float(m.group(1).replace(',', '.')) if m else None
+
+
+def tin_dung_m2(td, m2, ldr, von, chi_tieu_txt=''):
+    """td, m2, ldr, von: chuoi dang '+15,5% (21/12/2026)'. Tra ve dict va cau mo ta.
+    Chenh tin dung - M2 chi tinh khi hai so cung thang; khac thang thi None."""
+    td_v, td_k = doc_ty_le_ky(td)
+    m2_v, m2_k = doc_ty_le_ky(m2)
+    ldr_v, ldr_k = doc_ty_le_ky(ldr)
+    von_v, von_k = doc_ty_le_ky(von)
+    kq = {'td': td_v, 'td_ky': td_k, 'm2': m2_v, 'm2_ky': m2_k,
+          'chenh': round(td_v - m2_v, 2) if (td_v is not None and m2_v is not None and td_k == m2_k) else None,
+          'du_dia_ldr': round(TRAN_LDR - ldr_v, 2) if ldr_v is not None else None,
+          'du_dia_von': round(TRAN_VON_TDH - von_v, 2) if von_v is not None else None,
+          'chi_tieu': doc_chi_tieu(chi_tieu_txt, td_k[0]) if td_k else None}
+    kq['con_lai'] = round(kq['chi_tieu'] - td_v, 2) if (kq['chi_tieu'] is not None and td_v is not None) else None
+    f = lambda x, d=2: ('%+.*f' % (d, x)).replace('.', ',')
+    g = lambda x, d=2: ('%.*f' % (d, x)).replace('.', ',')
+    ky = lambda k: '%02d/%d' % (k[1], k[0]) if k else '?'
+    p = []
+    p.append('Tin dung %s%% YTD (%s)' % (f(td_v), ky(td_k)) if td_v is not None else 'Tin dung: khong doc duoc')
+    p.append('M2 %s%% YTD (%s)' % (f(m2_v), ky(m2_k)) if m2_v is not None else 'M2: khong doc duoc')
+    if kq['chenh'] is not None:
+        p.append('Chenh TD - M2 %s dpt cung ky' % f(kq['chenh']))
+    elif td_v is not None and m2_v is not None:
+        p.append('Chenh TD - M2: chua tinh, hai so khac ky (%s va %s)' % (ky(td_k), ky(m2_k)))
+    if kq['chi_tieu'] is not None:
+        p.append('Chi tieu %d ~%s%%, %s %s dpt' % (td_k[0], g(kq['chi_tieu'], 1),
+                                                  'con' if kq['con_lai'] >= 0 else 'da vuot', g(abs(kq['con_lai']))))
+    elif td_k:
+        p.append('Chi tieu tin dung %d: chua co so' % td_k[0])
+    if ldr_v is not None:
+        p.append('LDR bang NHNN %s%% (%s), so tran %s%% TT22: %s dpt' % (g(ldr_v), ky(ldr_k), g(TRAN_LDR, 0), g(kq['du_dia_ldr'])))
+    if von_v is not None:
+        p.append('Von NH cho vay TDH %s%% (%s), cach tran %s%%: %s dpt' % (g(von_v), ky(von_k), g(TRAN_VON_TDH, 0), g(kq['du_dia_von'])))
+    kq['mo_ta'] = ' · '.join(p)
+    return kq
 
 
 if __name__ == '__main__':

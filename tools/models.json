@@ -137,30 +137,6 @@
       "ghi_chu": "Tan suat theo input cham nhat: duong cong 3M/6M chi co quote tuan, du O/N co hang ngay. Muon theo doi O/N hang ngay thi tach mo hinh gap_ccs_on rieng. [GD3 11/12] Bo irp.gap_tt1 va tham so irp.ls_usd_fed khoi mo hinh nay: chenh TT1 - Fed funds la chi phi von, chuyen sang cof_4tang. irp.thuc_te chi co USD O/N, 1 tuan, 2 tuan, 1M nen Gap CCS chi tinh duoc den 1M. [Kiem dinh 11/12] Tach irp.gap_1m khoi irp.gap_vnd_usd: truoc day nguong khai cho 1M nhung field dau ra luu O/N (0,15 ngay 07/12, doc thanh 'ap luc'), trong khi gap 1M = 7,20 - 4,07 = 3,13 (carry). Bo yield_curve.m3/m6 khoi input vi chan USD chi co den 1M; bo omo.gap_swap_mkt khoi output vi do la quote desk va la input cua irp_covered. [02/01/2027] Them yield_curve.m3, m6 vao input_phu khi chuyen turn_basis sang da_bo: hai bac nay van hien tren trang va van can kiem tuoi, nhung khong vao nguong cham.",
       "chuan_so_sanh": "giu_nguyen"
     },
-    "cd_macro": {
-      "ten": "C/D Macro - ty le tin dung tren huy dong cap he thong",
-      "nhom": "truc_chinh",
-      "cong_thuc": "du no tin dung / tien gui khach hang, cap he thong",
-      "input": [
-        "m2.room_tindung",
-        "m2.abs_2025",
-        "m2.yoy_2025",
-        "rates_tt1.ldr_big4",
-        "rates_tt1.ldr_tu_nhan"
-      ],
-      "input_phu": [
-        "m2.co_che",
-        "m2.bds_co_cau"
-      ],
-      "output": [
-        "rates_tt1.ldr"
-      ],
-      "chieu_dau": "C/D tang -> ap luc huy dong -> COF len",
-      "nguong": "KHONG dong nhat voi LDR phap ly TT22 (85%); C/D macro tren 100% la binh thuong",
-      "tan_suat": "MONTHLY",
-      "cham_diem": "so uoc tinh voi so NHNN cong bo quy sau",
-      "chuan_so_sanh": "giu_nguyen"
-    },
     "kb_hormuz": {
       "ten": "Khung kich ban Iran - Hormuz (KB-A/B/C/D)",
       "nhom": "truc_chinh",
@@ -675,7 +651,10 @@
         "bop.kieu_hoi_2025"
       ],
       "chuan_so_sanh": "cung_ky_nam_truoc",
-      "ghi_chu": "[Kiem dinh 11/12] bop.du_tru la so BOP Q1/2026 (04/09): NHNN khong cong bo du tru ngoai hoi hang thang, nen day la input thieu, khong cap nhat duoc theo tan suat mo hinh."
+      "ghi_chu": "[Kiem dinh 11/12] bop.du_tru la so BOP Q1/2026 (04/09): NHNN khong cong bo du tru ngoai hoi hang thang, nen day la input thieu, khong cap nhat duoc theo tan suat mo hinh.",
+      "doi_chieu": [
+        "m2.nfa_dtnh"
+      ]
     },
     "kbnn_liquidity": {
       "ten": "Co che ngan quy nha nuoc - tac dong len thanh khoan he thong",
@@ -737,32 +716,6 @@
         "omo.ls_omo"
       ],
       "chuan_so_sanh": "giu_nguyen"
-    },
-    "dong_tien_rong": {
-      "ten": "Inside/outside money - dong tien rong vao he thong",
-      "nhom": "dung_thuong",
-      "cong_thuc": "inside money (tin dung) + outside money (DTC, NFA) - rut rong",
-      "input": [
-        "m2.room_tindung",
-        "m2.outside_money_flow",
-        "m2.nfa_dtnh"
-      ],
-      "input_phu": [
-        "m2.wf_gtcg",
-        "m2.yoy_2025"
-      ],
-      "output": [
-        "m2.net_money_flow"
-      ],
-      "chieu_dau": "dong rong am -> thanh khoan he thong co lai du tin dung tang",
-      "nguong": "tham hut tren 1.000k ty luy ke = can bom bu qua OMO hoac mua ngoai te",
-      "tan_suat": "MONTHLY",
-      "cham_diem": "so huong du bao thanh khoan voi O/N thang sau",
-      "ghi_chu": "GIOI HAN DU LIEU (chuyen tu field m2.data_limit, bo 23/11): NHNN cong bo M2 va co cau tien gui theo QUY, khong real-time. So chinh thuc gan nhat T3/2026 (dan cu 10.560k + TCKT 6.010k = 16.570k ty). Moi so M2 trong ky hien hanh deu la uoc tinh. [Kiem dinh 11/12] Bo m2.net_money_flow khoi input: day la ket qua cua mo hinh, de o ca hai phia thi mo hinh tu xac nhan. Ve inside money lay tu m2.room_tindung (tin dung tang tu dau nam), dung nhu cach tinh ghi trong note cua m2.net_money_flow.",
-      "chuan_so_sanh": "giu_nguyen",
-      "lich_su": [
-        "m2.abs_2025"
-      ]
     },
     "scorecard": {
       "ten": "Vong phan hoi - cham diem du bao",
@@ -945,6 +898,54 @@
         "ket_luan": "Dang cua moi bien chon SAU khi xem ket qua trong mau, mau nho, cac du bao 7 ngay chong lan nhau. Day khong phai bang chung ky nang. Ket luan chi tu du bao ngoai mau ghi dung han tu 02/01/2027."
       },
       "ghi_chu": "Them 02/01/2027 theo de xuat muc 1 ban ra soat mo hinh (anh Chinh chon). Muc dich: du mau 20 lan cham sau khoang 4 tuan cho cac bien tu lay, thay vi 1 du bao moi tuan. Du bao chong lan (dat hang ngay, ky han 7 ngay) nen 20 lan cham khong doc lap nhu 20 tuan rieng biet. Brent: chuoi EIA cong bo tre 2-7 ngay nen nen co the cu den 10 ngay; diem dich cham khi EIA co so."
+    },
+    "tin_dung_m2": {
+      "ten": "Tin dung, M2 va gioi han thanh khoan he thong",
+      "nhom": "truc_chinh",
+      "cong_thuc": "tools/mohinh.py tin_dung_m2(): (1) chenh tang truong tin dung - M2 YTD, chi tinh khi hai so cung thang; (2) phan con lai cua chi tieu tin dung nam; (3) khoang cach ty le du no cho vay / tong tien gui trong bang NHNN toi tran 85% cua TT22 (bang NHNN khong ghi la ty le theo cach tinh TT22, nen day la so sanh gan dung); (4) khoang cach ty le von ngan han cho vay TDH toi tran 40%. fetch_core.py ghi m2.tin_dung_m2 moi lan chay, check_all.py [7] tinh lai.",
+      "input": [
+        "m2.tin_dung_ytd",
+        "m2.tong_ptt",
+        "rates_tt1.ldr_nhnn",
+        "rates_tt1.von_nh_tdh"
+      ],
+      "input_phu": [
+        "m2.tien_gui_tctd"
+      ],
+      "tham_so": [
+        "m2.chi_tieu_tin_dung"
+      ],
+      "output": [
+        "m2.tin_dung_m2"
+      ],
+      "doi_chieu": [
+        "rates_tt1.ldr",
+        "rates_tt1.ldr_big4",
+        "rates_tt1.ldr_tu_nhan",
+        "m2.outside_money_flow",
+        "m2.co_che",
+        "m2.bds_co_cau",
+        "m2.wf_gtcg"
+      ],
+      "tham_so_phap_ly": {
+        "tran_ldr": 85.0,
+        "_tran_ldr": "TT22/2019, NHTM",
+        "tran_von_ngan_han_cho_vay_tdh": 40.0,
+        "_tran_von": "TT25/2026 tu 01/07/2026",
+        "_doc": "Sua o day phai sua hang so TRAN_LDR, TRAN_VON_TDH dau phan Tin dung va M2 trong tools/mohinh.py"
+      },
+      "chieu_dau": "tin dung tang nhanh hon M2 cung ky -> NH phai tim nguon von ngoai tien gui -> ap luc lai suat huy dong; LDR hoac ty le von ngan han cho vay TDH sat tran -> NH han che cho vay trung dai han",
+      "nguong": "chua dat nguong canh bao so: chuoi cung ky moi co 1 diem tin dung NHNN (30/9/2026) va chua co M2 30/9 trong data. Dat nguong khi co it nhat 6 thang cung ky.",
+      "tan_suat": "MONTHLY",
+      "cham_diem": "chua cham: chi so trang thai, khong dat du bao",
+      "chuan_so_sanh": "khong_ap_dung",
+      "nguon": {
+        "tin_dung": "NHNN hop bao hoac thong cao (so trong thang thuong chi co qua bao dan lai); bang Du no tin dung theo nganh tren sbv.gov.vn dung o T10/2025",
+        "m2_tien_gui": "sbv.gov.vn > Du lieu thong ke > Tong phuong tien thanh toan, tre khoang 2 thang",
+        "ldr_von": "sbv.gov.vn > Thong ke mot so chi tieu co ban, tre khoang 1 thang",
+        "tu_dong": "Khong: runner GitHub khong vao duoc sbv.gov.vn; trinh duyet cloud cung bi tu choi (02/01/2027). Nhap tay moi thang."
+      },
+      "ghi_chu": "Them 02/01/2027, gop cd_macro va dong_tien_rong (anh Chinh chon muc 3 ban ra soat). So 02/01/2027: tin dung +15,5% den 21/12 (NHNN hop bao, qua bao); M2 +9,73% cuoi T10 (NHNN); LDR 76,53% va von ngan han cho vay TDH 28,07% cuoi T11 (NHNN). Chenh tin dung - M2 chua tinh duoc vi chua co hai so cung thang."
     }
   },
   "da_bo": {
@@ -1024,6 +1025,73 @@
           "yield_curve.on"
         ],
         "ghi_chu": "[Kiem dinh 11/12] Khong xoa duoc vi 3 dong forecasts.js mang model_id nay (tools/score.js bao loi neu thieu). Giu nhom it_dung; quy tac cham da ghi."
+      }
+    },
+    "cd_macro": {
+      "ly_do": "Anh Chinh chon 02/01/2027 (muc 3 ban ra soat): gop vao tin_dung_m2. C/D macro dung so tin dung va tien gui lech ky (tu so 30/9, mau so cuoi T8) va LDR Big4 khong co nguon cong khai; input cu 59 ngay khi ra soat. Thay bang ty le du no cho vay / tong tien gui NHNN cong bo theo loai hinh TCTD (rates_tt1.ldr_nhnn). Field rates_tt1.ldr giu lam doi chieu.",
+      "ngay_bo": "2027-01-02",
+      "field_lien_quan": [
+        "rates_tt1.ldr",
+        "rates_tt1.ldr_big4",
+        "rates_tt1.ldr_tu_nhan"
+      ],
+      "ban_khai_cu": {
+        "ten": "C/D Macro - ty le tin dung tren huy dong cap he thong",
+        "nhom": "truc_chinh",
+        "cong_thuc": "du no tin dung / tien gui khach hang, cap he thong",
+        "input": [
+          "m2.room_tindung",
+          "m2.abs_2025",
+          "m2.yoy_2025",
+          "rates_tt1.ldr_big4",
+          "rates_tt1.ldr_tu_nhan"
+        ],
+        "input_phu": [
+          "m2.co_che",
+          "m2.bds_co_cau"
+        ],
+        "output": [
+          "rates_tt1.ldr"
+        ],
+        "chieu_dau": "C/D tang -> ap luc huy dong -> COF len",
+        "nguong": "KHONG dong nhat voi LDR phap ly TT22 (85%); C/D macro tren 100% la binh thuong",
+        "tan_suat": "MONTHLY",
+        "cham_diem": "so uoc tinh voi so NHNN cong bo quy sau",
+        "chuan_so_sanh": "giu_nguyen"
+      }
+    },
+    "dong_tien_rong": {
+      "ly_do": "Anh Chinh chon 02/01/2027 (muc 3 ban ra soat): gop vao tin_dung_m2. Dong tien rong = tin dung tang - (DTC + FDI) la hieu cua hai so gross, lech ngay chot, va NFA moi nhat 18/6/2026 (134 ngay khi ra soat); trang thai KHONG DU tu 11/12/2026. Thay bang M2 va co cau tien gui NHNN cong bo hang thang (m2.tong_ptt, m2.tien_gui_tctd). Field m2.net_money_flow da xoa; m2.outside_money_flow giu lam doi chieu.",
+      "ngay_bo": "2027-01-02",
+      "field_lien_quan": [
+        "m2.outside_money_flow",
+        "m2.nfa_dtnh"
+      ],
+      "ban_khai_cu": {
+        "ten": "Inside/outside money - dong tien rong vao he thong",
+        "nhom": "dung_thuong",
+        "cong_thuc": "inside money (tin dung) + outside money (DTC, NFA) - rut rong",
+        "input": [
+          "m2.room_tindung",
+          "m2.outside_money_flow",
+          "m2.nfa_dtnh"
+        ],
+        "input_phu": [
+          "m2.wf_gtcg",
+          "m2.yoy_2025"
+        ],
+        "output": [
+          "m2.net_money_flow"
+        ],
+        "chieu_dau": "dong rong am -> thanh khoan he thong co lai du tin dung tang",
+        "nguong": "tham hut tren 1.000k ty luy ke = can bom bu qua OMO hoac mua ngoai te",
+        "tan_suat": "MONTHLY",
+        "cham_diem": "so huong du bao thanh khoan voi O/N thang sau",
+        "ghi_chu": "GIOI HAN DU LIEU (chuyen tu field m2.data_limit, bo 23/11): NHNN cong bo M2 va co cau tien gui theo QUY, khong real-time. So chinh thuc gan nhat T3/2026 (dan cu 10.560k + TCKT 6.010k = 16.570k ty). Moi so M2 trong ky hien hanh deu la uoc tinh. [Kiem dinh 11/12] Bo m2.net_money_flow khoi input: day la ket qua cua mo hinh, de o ca hai phia thi mo hinh tu xac nhan. Ve inside money lay tu m2.room_tindung (tin dung tang tu dau nam), dung nhu cach tinh ghi trong note cua m2.net_money_flow.",
+        "chuan_so_sanh": "giu_nguyen",
+        "lich_su": [
+          "m2.abs_2025"
+        ]
       }
     }
   },

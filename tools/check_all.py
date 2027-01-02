@@ -311,6 +311,16 @@ if _M:
             if abs(_p2 - _pr) > 0.051:
                 fail.append('[7] gold.premium_sjc = %s nhung SJC %s - XAU %s x 1,20565 x VCB %s = %s'
                             % (_pr, _sjc, _xau, _vcb, _p2))
+    # tin_dung_m2: m2.tin_dung_m2 phai bang tinh lai tu input hien tai
+    _tdm = str(_field_value('m2', 'tin_dung_m2') or '')
+    if _tdm:
+        _k = _M.tin_dung_m2(*[str(_field_value(a, b) or '') for a, b in (('m2', 'tin_dung_ytd'), ('m2', 'tong_ptt'),
+                             ('rates_tt1', 'ldr_nhnn'), ('rates_tt1', 'von_nh_tdh'))],
+                            chi_tieu_txt=str(_field_value('m2', 'chi_tieu_tin_dung') or ''))
+        if _k['td'] is None or _k['m2'] is None:
+            fail.append('[7] tin_dung_m2: khong doc duoc m2.tin_dung_ytd hoac m2.tong_ptt (dang "+x,xx%% (T10/2026)" hoac "(dd/mm/yyyy)")')
+        elif _tdm != _k['mo_ta']:
+            fail.append('[7] m2.tin_dung_m2 khac tinh lai tu input hien tai: %s' % _k['mo_ta'][:160])
     # CPI theo nhom: quyen so khop, tong quyen so x MoM nhom ~ MoM chung GSO, he so du phong khop
     _qs = _M.doc_nhom(str(_field_value('cpi', 'quyen_so') or ''))
     if _qs and _qs != _M.QUYEN_SO:

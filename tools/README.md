@@ -143,6 +143,18 @@ Job *Cap nhat field CORE* ghi thêm tối đa 4 dự báo khoảng mỗi ngày v
 - Lỗi ở bước dự báo không chặn số mới: job bỏ dự báo lần đó (`git checkout -- forecasts.js`) rồi đi tiếp.
 - Dạng điểm của từng biến chọn trong mẫu ngày 02/01/2027, mẫu nhỏ; đó không phải bằng chứng kỹ năng. Kết luận chỉ từ dự báo ngoài mẫu ghi đúng hạn.
 
+## Tín dụng và M2 — mô hình `tin_dung_m2` (02/01/2027)
+
+Thay `cd_macro` và `dong_tien_rong` (đã chuyển sang `da_bo`). Bốn input nhập tay mỗi tháng, giá trị viết dạng `"+9,73% (T10/2026)"` hoặc `"+15,5% (21/12/2026)"` vì mô hình đọc cả kỳ chốt từ ngoặc:
+
+| Field | Nguồn | Độ trễ |
+|---|---|---|
+| `m2.tin_dung_ytd` | NHNN họp báo/thông cáo (thường qua báo) | theo họp báo |
+| `m2.tong_ptt`, `m2.tien_gui_tctd` | sbv.gov.vn → Dữ liệu thống kê → Tổng phương tiện thanh toán | ~2 tháng |
+| `rates_tt1.ldr_nhnn`, `rates_tt1.von_nh_tdh` | sbv.gov.vn → Thống kê một số chỉ tiêu cơ bản | ~1 tháng |
+
+`m2.tin_dung_m2` do `fetch_core.py` tự tính (bước 7 của `derive`), `check_all.py` [7] tính lại. Chênh tín dụng − M2 chỉ tính khi hai số cùng tháng. Runner GitHub và trình duyệt cloud đều không vào được sbv.gov.vn (02/01/2027), nên chưa tự động được.
+
 ## Ngừng đặt dự báo (02/01/2027)
 
 `tools/score.js --check` báo LỖI khi có dự báo mới đặt từ ngày ngừng cho: mô hình có `ngung_du_bao` (`emp`, `bien_do_nhnn`), mô hình đã chuyển sang `da_bo` có `ngay_bo` (`turn_basis`), và field trong `scorecard.ngung_du_bao_field` khi dự báo không gắn mô hình (`fed.rate_range`). Dòng cũ trong sổ giữ nguyên và vẫn được chấm.

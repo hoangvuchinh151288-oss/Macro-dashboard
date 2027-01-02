@@ -541,6 +541,28 @@ def derive(d):
                               'TU DONG tinh. Dat 2/3 -> xac suat that chinh sach tang. B0 (tin phieu, ban ngoai te, van ban) ghi tay, khong tinh vao 2/3. Chuoi B3: %s.'
                               % sb['b3_chuoi'])
             rep['signals.signal_b'] = txt
+
+    # 7. Tin dung va M2 (models.json -> tin_dung_m2). Input nhap tay hang thang; tinh lai moi lan
+    #    chay de m2.tin_dung_m2 luon khop input hien tai. Ngay ghi = ngay updated moi nhat cua input.
+    def _txt(dom, fn):
+        loc = field_block(d, dom, fn)
+        m = re.search(r'value:\s*"((?:[^"\\]|\\.)*)"', loc[4][loc[2]:loc[3]]) if loc else None
+        return m.group(1) if m else ''
+    vao = [('m2', 'tin_dung_ytd'), ('m2', 'tong_ptt'), ('rates_tt1', 'ldr_nhnn'), ('rates_tt1', 'von_nh_tdh')]
+    try:
+        kq = M.tin_dung_m2(*[_txt(a, b) for a, b in vao], chi_tieu_txt=_txt('m2', 'chi_tieu_tin_dung'))
+        ngs = [x for x in (field_updated(d, a, b) for a, b in vao) if x]
+        if kq['td'] is not None and kq['m2'] is not None and ngs:
+            ng = max(ngs)
+            if _txt('m2', 'tin_dung_m2') != kq['mo_ta'] or field_updated(d, 'm2', 'tin_dung_m2') != ng:
+                d = write_derived(d, 'm2', 'tin_dung_m2', kq['mo_ta'], ddmm(ng), 'tools/mohinh.py tin_dung_m2()',
+                                  'TU DONG tinh tu m2.tin_dung_ytd, m2.tong_ptt, rates_tt1.ldr_nhnn, rates_tt1.von_nh_tdh, m2.chi_tieu_tin_dung. '
+                                  'Chenh tin dung - M2 chi tinh khi hai so cung thang.')
+                rep['m2.tin_dung_m2'] = kq['mo_ta']
+        else:
+            rep['m2.tin_dung_m2'] = 'BO QUA: khong doc duoc tin dung hoac M2'
+    except KeyError as ex:
+        rep['m2.tin_dung_m2'] = 'BO QUA: thieu field %s' % ex
     return d
 
 
