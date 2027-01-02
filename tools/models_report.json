@@ -10,7 +10,6 @@
       "nguong_tuoi": 2,
       "input_thieu": [],
       "input_qua_han": [
-        "fx.nhnn_tc(3d)",
         "fx.tg_tu_do_ban(3d)"
       ]
     },
@@ -108,7 +107,7 @@
       "ten": "Signal A1/A2/A3 - dieu kien noi chinh sach",
       "nhom": "dung_thuong",
       "trang_thai": "KHONG DU",
-      "do_tin_cay_tran": "bao_chi",
+      "do_tin_cay_tran": "suy_ra",
       "tuoi_input_cu_nhat": 30,
       "nguong_tuoi": 8,
       "input_thieu": [],
@@ -121,8 +120,8 @@
       "ten": "Signal B1/B2/B3 - dieu kien that chinh sach",
       "nhom": "dung_thuong",
       "trang_thai": "CHAY",
-      "do_tin_cay_tran": "bao_chi",
-      "tuoi_input_cu_nhat": 5,
+      "do_tin_cay_tran": "suy_ra",
+      "tuoi_input_cu_nhat": 3,
       "nguong_tuoi": 8,
       "input_thieu": [],
       "input_qua_han": []
@@ -130,14 +129,12 @@
     "irp_covered": {
       "ten": "Do lech CIP - gap swap thi truong so voi gap lai suat lien ngan hang cung ky han",
       "nhom": "dung_thuong",
-      "trang_thai": "KHONG DU",
+      "trang_thai": "CHAY",
       "do_tin_cay_tran": "bao_chi",
-      "tuoi_input_cu_nhat": 49,
+      "tuoi_input_cu_nhat": 5,
       "nguong_tuoi": 8,
       "input_thieu": [],
-      "input_qua_han": [
-        "omo.gap_swap_mkt(49d)"
-      ]
+      "input_qua_han": []
     },
     "hqla_transform": {
       "ten": "HQLA transformation - swap va OMO cung ho",
@@ -154,14 +151,12 @@
     "bop_fx": {
       "ten": "Can can thanh toan thay can can thuong mai de du bao ty gia",
       "nhom": "dung_thuong",
-      "trang_thai": "CANH BAO",
+      "trang_thai": "CHAY",
       "do_tin_cay_tran": "bao_chi",
-      "tuoi_input_cu_nhat": 120,
+      "tuoi_input_cu_nhat": 21,
       "nguong_tuoi": 100,
       "input_thieu": [],
-      "input_qua_han": [
-        "bop.du_tru(120d)"
-      ]
+      "input_qua_han": []
     },
     "kbnn_liquidity": {
       "ten": "Co che ngan quy nha nuoc - tac dong len thanh khoan he thong",
@@ -214,14 +209,12 @@
     "bien_do_nhnn": {
       "ten": "Bien do ty gia NHNN - ty gia trung tam va tran +5%",
       "nhom": "dung_thuong",
-      "trang_thai": "CANH BAO",
-      "do_tin_cay_tran": "bao_chi",
-      "tuoi_input_cu_nhat": 3,
+      "trang_thai": "CHAY",
+      "do_tin_cay_tran": "do_duoc",
+      "tuoi_input_cu_nhat": 0,
       "nguong_tuoi": 2,
       "input_thieu": [],
-      "input_qua_han": [
-        "fx.nhnn_tc(3d)"
-      ]
+      "input_qua_han": []
     },
     "du_bao_tu_dong": {
       "ten": "Du bao tu dong cho bien da co chuoi hang ngay (VCB ban, DXY, vang the gioi, Brent, TC NHNN)",
@@ -245,7 +238,7 @@
     }
   },
   "field": {
-    "tong": 174,
+    "tong": 175,
     "giu": [
       "bop.bop_q1",
       "bop.bop_vs_trade",
@@ -257,7 +250,7 @@
       "bop.flow_proxies",
       "bop.fx_flow_vs_trade",
       "bop.iip_banle",
-      "bop.kieu_hoi_2025",
+      "bop.kieu_hoi",
       "bop.moodys_ba1",
       "bop.nk_2t",
       "bop.tong_xnk_2t",
@@ -365,6 +358,7 @@
       "omo.fx_swap_182d",
       "omo.gap_swap_mkt",
       "omo.lailo_ngoaihoi_9t",
+      "omo.ls_cho_vay_qua_dem",
       "omo.ls_omo",
       "omo.luu_hanh_moi",
       "omo.luu_hanh_truoc",

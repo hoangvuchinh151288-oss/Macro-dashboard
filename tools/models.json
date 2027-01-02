@@ -59,7 +59,7 @@
           "diem_100": "+200d"
         },
         "swap_points": {
-          "trang_thai": "LOAI: omo.gap_swap_mkt la bao gia desk 14/11, khong co nguon cong khai cap nhat"
+          "trang_thai": "LOAI: omo.gap_swap_mkt la bao gia desk, khong co nguon cong khai. Tu 02/01/2027 anh gui bang desk hang ngay (moc dau 30/12/2026) nhung chua dua lai vao chi so: can kiem dinh trong so va nguong truoc."
         }
       },
       "chieu_dau": "chi so len = ap luc mat gia VND tang",
@@ -443,7 +443,8 @@
       "cham_diem": "so trang thai tin hieu voi hanh dong NHNN trong 30 ngay sau: ha LS OMO hoac LS dieu hanh, ngung phat hanh hay dao han rong tin phieu, bom rong OMO/swap tang, mua ngoai te, van ban hanh chinh ve LS hoac room tin dung. Dat 2/3 ma khong co hanh dong noi nao trong 30 ngay = MISS; duoi 2/3 ma NHNN noi = MISS. Signal B (that) cham rieng.",
       "tham_so": [
         "cpi.muc_tieu",
-        "omo.ls_omo"
+        "omo.ls_omo",
+        "omo.ls_cho_vay_qua_dem"
       ],
       "chuan_so_sanh": "giu_nguyen",
       "nguong_cau_truc": {
@@ -578,7 +579,7 @@
       "tan_suat": "WEEKLY",
       "cham_diem": "so do lech du bao voi do lech tinh tu quote desk va duong cong LNH phien ke tiep",
       "chuan_so_sanh": "giu_nguyen",
-      "ghi_chu": "[GD3 11/12] Bo cach tinh cu: forward ly thuyet 1 nam tu Fed funds va LS VND tuy chon (6,01% / 4,83% / 9,0-9,6%) roi goi phan con lai la risk premium. Ba mau so cho ba ket qua 26.350-27.600 nen khong kiem dinh duoc. CIP chi so hai gia cung ky han, cung thi truong. Moc 13/11: 1M gap swap desk 1,80 vs gap tien mat 1,44 = +0,36dpt (04-05/11 lech 0,01-0,06). Chua co LS USD LNH 3M/6M nen chua tinh ky han dai."
+      "ghi_chu": "[GD3 11/12] Bo cach tinh cu: forward ly thuyet 1 nam tu Fed funds va LS VND tuy chon (6,01% / 4,83% / 9,0-9,6%) roi goi phan con lai la risk premium. Ba mau so cho ba ket qua 26.350-27.600 nen khong kiem dinh duoc. CIP chi so hai gia cung ky han, cung thi truong. Moc 13/11: 1M gap swap desk 1,80 vs gap tien mat 1,44 = +0,36dpt (04-05/11 lech 0,01-0,06). Chua co LS USD LNH 3M/6M nen chua tinh ky han dai. [02/01/2027] Anh gui bang gap swap desk hang ngay (moc dau 30/12/2026), nhap tay vao omo.gap_swap_mkt; irp.gap_1m van la gap lai suat LNH (mo hinh gap_ccs), khong thay bang gap desk, vi do lech CIP chinh la hieu hai so nay."
     },
     "hqla_transform": {
       "ten": "HQLA transformation - swap va OMO cung ho",
@@ -608,7 +609,8 @@
       "tan_suat": "WEEKLY",
       "cham_diem": "O/N binh quan ky thue so voi nguong tren",
       "tham_so": [
-        "omo.ls_omo"
+        "omo.ls_omo",
+        "omo.ls_cho_vay_qua_dem"
       ],
       "ghi_chu": "Tan suat theo input cham nhat: omo.trang_thai la so tuan va omo.fx_swap_182d la su kien, du O/N va OMO luu hanh co hang ngay. Dat CORE o ban khai dau la sai quy tac chinh minh dat ra.",
       "chuan_so_sanh": "khong_ap_dung",
@@ -648,10 +650,10 @@
       "tan_suat": "QUARTERLY",
       "cham_diem": "so huong BOP du bao voi so NHNN cong bo quy sau",
       "lich_su": [
-        "bop.kieu_hoi_2025"
+        "bop.kieu_hoi"
       ],
       "chuan_so_sanh": "cung_ky_nam_truoc",
-      "ghi_chu": "[Kiem dinh 11/12] bop.du_tru la so BOP Q1/2026 (04/09): NHNN khong cong bo du tru ngoai hoi hang thang, nen day la input thieu, khong cap nhat duoc theo tan suat mo hinh.",
+      "ghi_chu": "[Kiem dinh 11/12] bop.du_tru la so BOP Q1/2026 (04/09): NHNN khong cong bo du tru ngoai hoi hang thang, nen day la input thieu, khong cap nhat duoc theo tan suat mo hinh. [02/01/2027] bop.du_tru doi sang so IMF thang (T8/2026, 82,65 ty USD, qua Trading Economics, nhap tay); bop.bop_q1 cap nhat Q3/2026 NHNN; bop.kieu_hoi_2025 doi ten bop.kieu_hoi.",
       "doi_chieu": [
         "m2.nfa_dtnh"
       ]
